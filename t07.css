@@ -1,0 +1,12 @@
+/* 07 Sage & Ivory — garden tones, linen texture, curtain reveal */
+:root{
+  --inv-bg:#4C5A46; --inv-bg-2:#65775D; --inv-surface:#F3F1E7; --inv-surface-2:#FBF9F1;
+  --inv-ink:#2E3A29; --inv-ink-soft:#6A7563; --inv-accent:#A8B99A; --inv-accent-2:#DCE5D2;
+  --inv-line:rgba(168,185,154,.6); --inv-line-soft:rgba(168,185,154,.25); --inv-radius:6px;
+  --inv-serif:'Noto Naskh Arabic','Amiri',serif;
+}
+.inv-sec{background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.012) 0 1px,transparent 1px 4px)}
+.inv-card{border-radius:14px}
+.inv-cd-cell{border-radius:12px}
+.inv-btn{border-radius:14px}
+.inv-tl-item::after{border-radius:50%;transform:none;background:var(--inv-accent-2);box-shadow:0 0 0 2px var(--inv-accent)}

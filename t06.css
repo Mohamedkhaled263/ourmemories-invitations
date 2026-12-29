@@ -1,0 +1,14 @@
+/* 06 Noir & Gold — matte black, one gold seal, wide letterspacing, no frame */
+:root{
+  --inv-bg:#0A0A0A; --inv-bg-2:#1A1A1A; --inv-surface:#F5F1E8; --inv-surface-2:#FCFAF4;
+  --inv-ink:#141414; --inv-ink-soft:#5E5A52; --inv-accent:#D4AF37; --inv-accent-2:#F0DFA0;
+  --inv-line:rgba(212,175,55,.5); --inv-line-soft:rgba(212,175,55,.14); --inv-radius:0px;
+  --inv-serif:'Noto Kufi Arabic','Noto Sans Arabic',sans-serif;
+}
+.inv-frame{border:none}
+.inv-frame::after{border:none}
+.inv-eyebrow,.inv-names .inv-dline{letter-spacing:.42em}
+.inv-names h1{letter-spacing:.02em;font-size:clamp(26px,8.6vw,38px)}
+.inv-crest{border-radius:0;border:none;border-bottom:1px solid var(--inv-accent);width:auto;height:auto;padding:0 6px 6px}
+.inv-cd-cell{background:none;border-width:1px 0 0 0;border-radius:0;padding-top:18px}
+.inv-btn{border-radius:0;letter-spacing:.14em}

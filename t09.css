@@ -1,0 +1,21 @@
+/* 09 Marble & Gold — white marble ground, gold didone, envelope reveal */
+:root{
+  --inv-bg:#EDE9E2; --inv-bg-2:#F7F5F0; --inv-surface:#FFFFFF; --inv-surface-2:#FFFFFF;
+  --inv-ink:#232323; --inv-ink-soft:#6B6B6B; --inv-accent:#B99A5B; --inv-accent-2:#E7D6AE;
+  --inv-line:rgba(185,154,91,.55); --inv-line-soft:rgba(185,154,91,.2); --inv-radius:1px;
+  --inv-serif:'Noto Naskh Arabic','Amiri',serif;
+}
+.inv-cover{color:#232323;background:
+  radial-gradient(60% 40% at 20% 10%,rgba(255,255,255,.9),transparent 60%),
+  radial-gradient(40% 30% at 80% 30%,rgba(226,220,208,.8),transparent 60%),
+  linear-gradient(160deg,#F7F5F0,#E6E1D7 70%,#EFEBE3)}
+.inv-cover .inv-cover-copy span{color:#8B6F3A}
+.inv-cover .inv-cover-copy{color:#4A4A4A}
+.inv-cover .inv-btn{color:#3A2E14;border-color:#B99A5B}
+.inv-cover .inv-hint{color:#6B6B6B}
+.inv-crest{color:#8B6F3A;border-color:#B99A5B;background:rgba(255,255,255,.5)}
+.inv-sec--dark{background:linear-gradient(160deg,#F7F5F0,#E6E1D7 70%,#EFEBE3);color:#232323}
+.inv-cd-cell b{color:#8B6F3A}
+.inv-note,.inv-music{color:#3A3A3A}
+.inv-music{background:rgba(255,255,255,.85);border-color:rgba(185,154,91,.6)}
+.inv-names h1{font-weight:400;letter-spacing:.01em}

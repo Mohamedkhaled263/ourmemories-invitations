@@ -1,0 +1,14 @@
+/* 05 Terracotta & Sand — desert boho, a sun arc over the arch, no gold */
+:root{
+  --inv-bg:#8C3B22; --inv-bg-2:#B4552F; --inv-surface:#F6E9DC; --inv-surface-2:#FCF4EA;
+  --inv-ink:#4A2A1C; --inv-ink-soft:#8A6650; --inv-accent:#C97B4A; --inv-accent-2:#F2CFAE;
+  --inv-line:rgba(201,123,74,.6); --inv-line-soft:rgba(201,123,74,.22); --inv-radius:0px;
+  --inv-serif:'Noto Naskh Arabic','Amiri',serif;
+}
+.inv-cover::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;
+  left:50%;top:-140px;transform:translateX(-50%);
+  background:radial-gradient(circle,rgba(242,207,174,.22),transparent 62%)}
+.inv-h{letter-spacing:.04em}
+.inv-card{border-radius:0;border-style:dashed;border-width:1px}
+.inv-orn b{font-size:0;width:8px;height:8px;border-radius:50%;background:var(--inv-accent);display:block}
+.inv-btn{border-radius:0}

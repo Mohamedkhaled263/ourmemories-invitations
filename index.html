@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قوالب الدعوات — ١٠ اتجاهات</title>
+<style>
+:root{--bg:#2A0A12;--cream:#F8F0E4;--gold:#C8A24A;--ink:#EFDCC4}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#4E0B1B,#2A0A12 60%);color:var(--ink);
+  font-family:'Noto Naskh Arabic','Amiri',serif;padding:28px 18px 60px}
+header{max-width:900px;margin:0 auto 26px;text-align:center}
+h1{font-size:22px;font-weight:400;color:var(--gold);margin:0 0 8px}
+p{font-size:13.5px;line-height:1.9;opacity:.8;margin:0}
+code{background:rgba(200,162,74,.14);padding:2px 8px;border-radius:3px;font-size:11.5px;
+  direction:ltr;unicode-bidi:isolate;display:inline-block;text-align:left;max-width:100%;
+  white-space:normal;word-break:break-all;line-height:1.6}
+.paths{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:5px;align-items:center}
+.paths li{display:flex;flex-direction:column;gap:4px;align-items:center;font-size:12.5px;opacity:.85}
+.paths .lbl{color:var(--gold);opacity:.85}
+.grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(5,1fr)}}
+.card{display:block;text-decoration:none;color:inherit;border:1px solid rgba(200,162,74,.3);border-radius:4px;
+  overflow:hidden;background:rgba(255,253,248,.04)}
+.card img{width:100%;display:block;aspect-ratio:390/844;object-fit:cover}
+.meta{padding:10px 10px 12px;display:flex;flex-direction:column;gap:2px}
+.meta b{font-size:13.5px;color:var(--gold)}
+.meta span{font-family:'Noto Serif Display',Georgia,serif;font-size:11px;letter-spacing:.06em;opacity:.7}
+.meta em{font-style:normal;font-size:11px;opacity:.55;margin-top:3px}
+footer{max-width:900px;margin:28px auto 0;font-size:12px;line-height:2;opacity:.7;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <h1>عشرة اتجاهات للدعوة الإلكترونية</h1>
+  <p>كلهم بيقروا نفس ملف البيانات، ومفيش أي نص جوه القالب.
+  غيّر الاسم أو التاريخ أو اللون في الملف، والعشرة كلهم بيتغيروا.</p>
+  <ul class="paths">
+    <li><span class="lbl">ملف البيانات</span><code dir="ltr">data/ahmed-sara.json</code></li>
+    <li><span class="lbl">جرّب ملف تاني</span><code dir="ltr">?data=../../data/sample-omar-nour.json</code></li>
+  </ul>
+</header>
+<div class="grid">
+    <a class="card" href="t01.html">
+      <img src="01-burgundy-gold.png" alt="عنابي وذهبي" loading="lazy">
+      <div class="meta"><b>عنابي وذهبي</b><span>Burgundy & Gold</span><em>الظرف يفتح والكارت يطلع</em></div>
+    </a>
+    <a class="card" href="t02.html">
+      <img src="02-ivory-rose.png" alt="عاجي وروز جولد" loading="lazy">
+      <div class="meta"><b>عاجي وروز جولد</b><span>Ivory & Rose Gold</span><em>قوس بيطلع</em></div>
+    </a>
+    <a class="card" href="t03.html">
+      <img src="03-emerald-gold.png" alt="زمردي وذهبي" loading="lazy">
+      <div class="meta"><b>زمردي وذهبي</b><span>Emerald & Gold</span><em>ستارة بتتفتح</em></div>
+    </a>
+    <a class="card" href="t04.html">
+      <img src="04-midnight-silver.png" alt="ليلي وفضي" loading="lazy">
+      <div class="meta"><b>ليلي وفضي</b><span>Midnight & Silver</span><em>مونوجرام بدون ظرف</em></div>
+    </a>
+    <a class="card" href="t05.html">
+      <img src="05-terracotta-sand.png" alt="طيني ورملي" loading="lazy">
+      <div class="meta"><b>طيني ورملي</b><span>Terracotta & Sand</span><em>قوس صحراوي</em></div>
+    </a>
+    <a class="card" href="t06.html">
+      <img src="06-noir-gold.png" alt="أسود وذهبي" loading="lazy">
+      <div class="meta"><b>أسود وذهبي</b><span>Noir & Gold</span><em>شمع بيشيل نفسه</em></div>
+    </a>
+    <a class="card" href="t07.html">
+      <img src="07-sage-ivory.png" alt="سيج وعاجي" loading="lazy">
+      <div class="meta"><b>سيج وعاجي</b><span>Sage & Ivory</span><em>ستارة بتتفتح</em></div>
+    </a>
+    <a class="card" href="t08.html">
+      <img src="08-dusty-blue.png" alt="أزرق باهت" loading="lazy">
+      <div class="meta"><b>أزرق باهت</b><span>Dusty Blue</span><em>قوس ساحلي</em></div>
+    </a>
+    <a class="card" href="t09.html">
+      <img src="09-marble-gold.png" alt="رخام وذهبي" loading="lazy">
+      <div class="meta"><b>رخام وذهبي</b><span>Marble & Gold</span><em>ظرف على رخام</em></div>
+    </a>
+    <a class="card" href="t10.html">
+      <img src="10-kraft-wax.png" alt="كرافت وشمع" loading="lazy">
+      <div class="meta"><b>كرافت وشمع</b><span>Kraft & Wax</span><em>شمع أحمر</em></div>
+    </a>
+</div>
+<footer>الصور من نفس القوالب على مقاس موبايل ٣٩٠ بكسل · لا يوجد أي تصميم من تصميمات المحلات، الشكل والفكرة بس.</footer>
+</body>
+</html>

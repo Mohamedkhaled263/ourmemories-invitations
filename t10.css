@@ -1,0 +1,26 @@
+/* 10 Kraft & Wax — kraft paper, red wax, stamp corners, a seal that lifts */
+:root{
+  --inv-bg:#C8B08A; --inv-bg-2:#D9C4A2; --inv-surface:#F1E8D8; --inv-surface-2:#F8F1E3;
+  --inv-ink:#3B2A1E; --inv-ink-soft:#7A6450; --inv-accent:#8E2F2A; --inv-accent-2:#C46A5E;
+  --inv-line:rgba(142,47,42,.45); --inv-line-soft:rgba(142,47,42,.16); --inv-radius:2px;
+  --inv-serif:'Noto Naskh Arabic','Amiri',serif;
+}
+.inv-sec--dark{background:
+  repeating-linear-gradient(0deg,rgba(0,0,0,.015) 0 2px,transparent 2px 5px),
+  linear-gradient(160deg,#D9C4A2,#C8B08A);color:#3B2A1E}
+.inv-cover .inv-cover-copy span{color:#8E2F2A}
+.inv-cover .inv-cover-copy{color:#4A3626}
+.inv-cover .inv-btn{color:#3B2A1E;border-color:#8E2F2A}
+.inv-cover .inv-hint{color:#5A4433}
+.inv-crest{border-color:#8E2F2A;color:#8E2F2A;background:rgba(255,255,255,.35);border-style:dashed}
+.inv-seal{background:radial-gradient(circle at 35% 30%,#C46A5E,#8E2F2A 60%,#5E1B18)}
+.inv-seal span{color:#F8E9E2}
+.inv-seal::after{border-color:rgba(94,27,24,.5)}
+.inv-cd-cell{border-color:rgba(142,47,42,.4);background:none}
+.inv-cd-cell b{color:#8E2F2A}
+.inv-note{color:#4A3626}
+.inv-h{color:#8E2F2A}
+.inv-names h1{letter-spacing:.01em}
+.inv-tl-item::after{background:#8E2F2A;border-radius:50%;transform:none}
+.inv-btn{border-radius:2px}
+.inv-frame{border-style:dashed}

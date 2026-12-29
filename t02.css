@@ -1,0 +1,13 @@
+/* 02 Ivory & Rose Gold — soft blush, an arch that grows, rose-gold hairlines */
+:root{
+  --inv-bg:#7E4038; --inv-bg-2:#9C5449; --inv-surface:#FBF3EE; --inv-surface-2:#FFFCFA;
+  --inv-ink:#4A2E2B; --inv-ink-soft:#8A6B65; --inv-accent:#C08A7E; --inv-accent-2:#F0D7CE;
+  --inv-line:rgba(192,138,126,.55); --inv-line-soft:rgba(192,138,126,.22); --inv-radius:2px;
+  --inv-serif:'Noto Naskh Arabic','Amiri',serif;
+}
+body{background:#FBF3EE}
+.inv-sec--dark{background:radial-gradient(120% 80% at 50% -10%,var(--inv-bg-2),var(--inv-bg) 65%);color:#FBF3EE}
+.inv-cover{color:#FBF3EE}
+.inv-h{letter-spacing:.02em}
+.inv-card{border-radius:0;border-left:0;border-right:0}
+.inv-tl-item::after{border-radius:50%;transform:none}

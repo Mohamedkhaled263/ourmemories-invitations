@@ -1,0 +1,9 @@
+/* 01 Burgundy & Gold — the deck's own palette: cream stock, gold hairlines, wax seal */
+:root{
+  --inv-bg:#33060F; --inv-bg-2:#6B1226; --inv-surface:#F8F0E4; --inv-surface-2:#FFFDF8;
+  --inv-ink:#2A0A12; --inv-ink-soft:#5A4038; --inv-accent:#C8A24A; --inv-accent-2:#EBD59B;
+  --inv-line:rgba(200,162,74,.5); --inv-line-soft:rgba(200,162,74,.18); --inv-radius:4px;
+}
+.inv-frame{border-width:1px}
+.inv-crest{box-shadow:inset 0 0 0 4px rgba(200,162,74,.08)}
+.inv-btn{letter-spacing:.02em}

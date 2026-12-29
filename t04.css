@@ -1,0 +1,18 @@
+/* 04 Midnight & Silver — night sky, silver type, a monogram reveal with no envelope */
+:root{
+  --inv-bg:#0B1524; --inv-bg-2:#16263C; --inv-surface:#F2F3F5; --inv-surface-2:#FFFFFF;
+  --inv-ink:#101826; --inv-ink-soft:#5A6472; --inv-accent:#C9CFD8; --inv-accent-2:#F4F7FA;
+  --inv-line:rgba(201,207,216,.45); --inv-line-soft:rgba(201,207,216,.16); --inv-radius:1px;
+  --inv-serif:'Noto Sans Arabic','Noto Kufi Arabic',sans-serif;
+}
+.inv-cover{background:
+  radial-gradient(1.2px 1.2px at 20% 22%,#fff 40%,transparent 41%),
+  radial-gradient(1px 1px at 72% 12%,#fff 40%,transparent 41%),
+  radial-gradient(1.4px 1.4px at 84% 62%,#fff 40%,transparent 41%),
+  radial-gradient(1px 1px at 34% 74%,#fff 40%,transparent 41%),
+  radial-gradient(1.6px 1.6px at 58% 38%,#fff 40%,transparent 41%),
+  radial-gradient(120% 80% at 50% -10%,var(--inv-bg-2),var(--inv-bg) 70%)}
+.inv-crest{border:none;border-radius:0;position:relative;background:transparent}
+.inv-crest::before{content:"";position:absolute;inset:0;border:1px solid var(--inv-accent);transform:rotate(45deg)}
+.inv-reveal .inv-rc-names{font-family:'Noto Serif Display',Georgia,serif;letter-spacing:.06em}
+.inv-btn{border-radius:2px}

@@ -1,0 +1,12 @@
+/* 03 Emerald & Gold — deep green, gold curtain that parts, geometric corners */
+:root{
+  --inv-bg:#052B23; --inv-bg-2:#0C4A3A; --inv-surface:#F4EFE2; --inv-surface-2:#FBF7EC;
+  --inv-ink:#12281F; --inv-ink-soft:#4C6157; --inv-accent:#C9A227; --inv-accent-2:#E8D48A;
+  --inv-line:rgba(201,162,39,.55); --inv-line-soft:rgba(201,162,39,.2); --inv-radius:0px;
+  --inv-serif:'Noto Kufi Arabic','Noto Naskh Arabic',sans-serif;
+}
+.inv-h{font-weight:400;letter-spacing:.06em}
+.inv-card{border-radius:0}
+.inv-cd-cell{background:none;border-radius:0}
+.inv-tl-item::after{width:7px;height:7px;transform:none}
+.inv-names h1{letter-spacing:.04em}

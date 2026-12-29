@@ -1,0 +1,12 @@
+/* 08 Dusty Blue — coastal wash, thin rules, cream cards */
+:root{
+  --inv-bg:#2E4A5A; --inv-bg-2:#41667A; --inv-surface:#F2F0EA; --inv-surface-2:#FBFAF6;
+  --inv-ink:#22323B; --inv-ink-soft:#5F7078; --inv-accent:#9DB4C0; --inv-accent-2:#DCE7EC;
+  --inv-line:rgba(157,180,192,.65); --inv-line-soft:rgba(157,180,192,.28); --inv-radius:3px;
+  --inv-serif:'Noto Sans Arabic','Noto Kufi Arabic',sans-serif;
+}
+.inv-cover{background:linear-gradient(180deg,#2E4A5A 0%,#41667A 52%,#8FA9B4 100%)}
+.inv-h{font-weight:400;letter-spacing:.08em}
+.inv-names h1{font-family:'Noto Serif Display',Georgia,serif;font-weight:400}
+.inv-cd-cell{border:none;background:rgba(220,231,236,.1);border-radius:999px;width:64px}
+.inv-card{box-shadow:none;border-color:rgba(157,180,192,.5)}
