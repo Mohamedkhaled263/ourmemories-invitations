@@ -13,7 +13,28 @@
       if (location.hash === '#track') { S.tab = 'track'; }
       if (S.profile) return loadOrders();
       renderAuth();
-    }).catch(function () { });
+    }).catch(function (why) {
+      /* شاشة الصيانة بتتبني في core.js وبترفض بـ 'maint' — سيبها زي ما هي */
+      if (why === 'maint') return;
+      /* جلسة قديمة أو النت وقع: مينفعش نسيب الشاشة على السكلتون للأبد */
+      clearSessionAndShowLogin(why);
+    });
+  }
+
+  /* لو التوكن بتاعها بقى قديم (أو الحساب اتشال)، بنمسح الجلسة على الجهاز
+     وبنرجّعها لشاشة الدخول بدل ما تفضل مستنية. */
+  function clearSessionAndShowLogin(why) {
+    var done = function () {
+      S.profile = null;
+      S.orders = [];
+      renderAuth();
+      if (why !== 'offline') OM.toast('الجلسة انتهت، سجّلي دخول تاني');
+    };
+    try {
+      var r = OM.db.signOut();
+      if (r && r.then) r.then(done, done);
+      else done();
+    } catch (e) { done(); }
   }
 
   /* ---------------- داخل الحساب ---------------- */
@@ -24,8 +45,12 @@
       renderApp();
     }).catch(function (e) {
       main('<div class="om-empty"><b>مش قادرين نجيب طلباتك</b>' + OM.esc(e.message || '') +
-        '<div style="margin-top:14px"><button class="om-btn om-btn--ghost" id="retry">جرّب تاني</button></div></div>');
+        '<div class="om-btn-row" style="margin-top:14px;justify-content:center">' +
+        '<button class="om-btn om-btn--ghost" id="retry">جرّب تاني</button>' +
+        '<button class="om-btn om-btn--ghost" id="relogin">خروج ودخول تاني</button></div></div>');
       $('#retry').onclick = loadOrders;
+      /* لو المشكلة في الجلسة نفسها، الخروج والدخول هو الحل الوحيد */
+      $('#relogin').onclick = function () { clearSessionAndShowLogin(); };
     });
   }
 
