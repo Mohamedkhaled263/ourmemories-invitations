@@ -60,3 +60,10 @@ html.inv-palette #schedule,html.inv-palette #story,html.inv-palette #rsvp,html.i
 .inv-sec--light.has-photo .inv-dline,.inv-sec--light.has-photo .inv-pre{color:var(--inv-accent-2)}
 .inv-sec--light.has-photo .inv-names h1{text-shadow:0 1px 0 rgba(0,0,0,.25)}
 .inv-sec--light.has-photo .inv-frame::before{filter:none}
+
+/* a section heading is English term over Arabic title, like the cover's eyebrow */
+.inv-h{line-height:1.4}
+.inv-h-en{display:block;font-family:var(--inv-latin);font-size:9px;letter-spacing:.3em;
+  text-transform:uppercase;opacity:.8;margin-bottom:5px}
+.inv-h-ar{display:block}
+.inv-sec--light .inv-h-en{opacity:.85}

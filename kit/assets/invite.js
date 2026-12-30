@@ -24,6 +24,21 @@
   }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
 
+  /* section headings carry the English term over the Arabic, the way the cover
+     already carries WEDDING INVITATION over the names */
+  var HEAD_EN = {
+    details: 'Time & Place', countdown: 'Countdown', schedule: 'The Day',
+    photos: 'Album', story: 'Our Story', guestinfo: 'Guest Info',
+    rsvp: 'RSVP', verse: 'Verse'
+  };
+  function heading(sec, ar, en) {
+    var h = el('h2', 'inv-h');
+    if (en) h.appendChild(el('span', 'inv-h-en', esc(en)));
+    h.appendChild(el('span', 'inv-h-ar', esc(ar)));
+    sec.appendChild(h);
+    return h;
+  }
+
   function dataPath() {
     var q = new URLSearchParams(location.search).get('data');
     if (q) return q;
@@ -129,7 +144,7 @@
     var sec = el('section', 'inv-sec inv-sec--light');
     sec.id = 'details';
     sec.appendChild(el('div', 'inv-frame'));
-    sec.appendChild(el('h2', 'inv-h', esc(d.copy.detailsTitleAr)));
+    heading(sec, d.copy.detailsTitleAr, d.copy.detailsTitleEn || HEAD_EN.details);
     var t = el('div', 'inv-card');
     t.appendChild(el('div', 'inv-k', esc(d.copy.timeLabelAr)));
     t.appendChild(el('div', 'inv-v', esc(d.event.dateAr)));
@@ -180,7 +195,7 @@
     var sec = el('section', 'inv-sec inv-sec--light inv-photos-sec');
     sec.id = 'photos';
     sec.appendChild(el('div', 'inv-frame'));
-    sec.appendChild(el('h2', 'inv-h', esc((d.copy && d.copy.photosTitleAr) || 'ألبوم الصور')));
+    heading(sec, (d.copy && d.copy.photosTitleAr) || 'ألبوم الصور', d.copy.photosTitleEn || HEAD_EN.photos);
     var grid = el('div', 'inv-gallery');
     d.photos.forEach(function (p, i) {
       var b = el('button', 'inv-shot');
@@ -216,7 +231,7 @@
     var s = d.story, sec = el('section', 'inv-sec inv-sec--dark inv-story');
     sec.id = 'story';
     sec.appendChild(el('div', 'inv-frame'));
-    sec.appendChild(el('h2', 'inv-h', esc(s.titleAr)));
+    heading(sec, s.titleAr, s.titleEn || HEAD_EN.story);
     if (s.introAr) sec.appendChild(el('p', 'inv-story-intro', esc(s.introAr)));
     var list = el('div', 'inv-miles');
     (s.milestones || []).forEach(function (m) {
@@ -247,7 +262,7 @@
     var g = d.guestInfo, sec = el('section', 'inv-sec inv-sec--light inv-info');
     sec.id = 'guestinfo';
     sec.appendChild(el('div', 'inv-frame'));
-    sec.appendChild(el('h2', 'inv-h', esc(g.titleAr)));
+    heading(sec, g.titleAr, g.titleEn || HEAD_EN.guestinfo);
     var wrap = el('div', 'inv-info-list');
     var icons = {
       dress: '<path d="M12 3l3 4-3 3 3 4-3 7-3-7 3-4-3-3z"/>',
@@ -298,7 +313,7 @@
     var sec = el('section', 'inv-sec inv-sec--dark');
     sec.id = 'countdown';
     sec.appendChild(el('div', 'inv-frame'));
-    sec.appendChild(el('h2', 'inv-h', esc(d.copy.countdownTitleAr)));
+    heading(sec, d.copy.countdownTitleAr, d.copy.countdownTitleEn || HEAD_EN.countdown);
     var units = d.copy.countdownUnitsAr || ['days', 'hours', 'minutes', 'seconds'];
     var cd = el('div', 'inv-cd');
     cd.innerHTML = '<div class="inv-cd-cell"><b id="inv-d">00</b><i>' + esc(units[0]) + '</i></div>' +
@@ -329,7 +344,7 @@
     var sec = el('section', 'inv-sec inv-sec--light');
     sec.id = 'schedule';
     sec.appendChild(el('div', 'inv-frame'));
-    sec.appendChild(el('h2', 'inv-h', esc(d.copy.scheduleTitleAr)));
+    heading(sec, d.copy.scheduleTitleAr, d.copy.scheduleTitleEn || HEAD_EN.schedule);
     var tl = el('div', 'inv-tl');
     d.schedule.forEach(function (s) {
       var item = el('div', 'inv-tl-item');
@@ -346,7 +361,7 @@
     var c = d.copy, sec = el('section', 'inv-sec inv-sec--dark');
     sec.id = 'rsvp';
     sec.appendChild(el('div', 'inv-frame'));
-    sec.appendChild(el('h2', 'inv-h', esc(c.rsvpTitleAr)));
+    heading(sec, c.rsvpTitleAr, c.rsvpTitleEn || HEAD_EN.rsvp);
 
     var form = el('form', 'inv-form');
     form.id = 'inv-form';

@@ -128,7 +128,10 @@
   function openSheet(kind) {
     var body = $('#ed-body');
     body.innerHTML = '';
-    $('#ed-title').textContent = { occasion: 'المناسبة', bg: 'الخلفية', music: 'الموسيقى', text: 'الكلام والأفكار', colors: 'الألوان', save: 'حفظ ومشاركة' }[kind] || '';
+    $('#ed-title').textContent = {
+      occasion: 'Occasion · المناسبة', bg: 'Background · الخلفية', music: 'Music · الموسيقى',
+      text: 'Text · الكلام والأفكار', colors: 'Colours · الألوان', save: 'Save · حفظ ومشاركة'
+    }[kind] || '';
     ({ occasion: sheetOccasion, bg: sheetBg, music: sheetMusic, text: sheetText, colors: sheetColors, save: sheetSave }[kind] || function () {})(body);
     $('#ed-sheet').hidden = false;
     $('#ed-veil').hidden = false;
@@ -148,7 +151,7 @@
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'ed-occ';
       b.setAttribute('aria-pressed', state.doc.occasion === o.id ? 'true' : 'false');
-      b.innerHTML = '<b>' + o.nameAr + '</b><span>' + (o.typeAr || o.nameEn) + '</span>';
+      b.innerHTML = '<b dir="ltr">' + o.nameEn + ' | ' + o.nameAr + '</b><span>' + (o.typeAr || '') + '</span>';
       b.addEventListener('click', function () {
         var keep = { couple: D.clone(state.doc.couple), event: D.clone(state.doc.event), venue: D.clone(state.doc.venue), rsvp: D.clone(state.doc.rsvp) };
         var d = D.fromOccasion(o, keep);
@@ -220,7 +223,7 @@
 
   /* ---------- music ---------- */
   function sheetMusic(body) {
-    var moods = [['grand', 'وقور'], ['soft', 'هادي'], ['bright', 'مبهج'], ['quiet', 'ساكن']];
+    var moods = [['grand', 'Grand · وقور'], ['soft', 'Soft · هادي'], ['bright', 'Bright · مبهج'], ['quiet', 'Quiet · ساكن']];
     var g = group('نغمة الدعوة');
     var row = document.createElement('div');
     row.className = 'ed-row';
@@ -677,7 +680,7 @@
     state.occasions.forEach(function (o) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'ed-occ';
-      b.innerHTML = '<b>' + o.nameAr + '</b><span>' + (o.typeAr || o.nameEn) + '</span>';
+      b.innerHTML = '<b dir="ltr">' + o.nameEn + ' | ' + o.nameAr + '</b><span>' + (o.typeAr || '') + '</span>';
       b.addEventListener('click', function () { start(o); });
       grid.appendChild(b);
     });

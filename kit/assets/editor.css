@@ -119,3 +119,8 @@ body.ed .inv-music{bottom:var(--ed-h)}
 body.ed .inv *,body.ed .inv *::before,body.ed .inv *::after{
   animation-duration:.001s!important;animation-delay:0s!important}
 body.ed .inv-sec:not(.inv-cover){opacity:1!important;transform:none!important}
+/* chips: the English term over the Arabic word */
+.ed-chip b{font-family:'Noto Serif Display',Georgia,serif;font-weight:400;font-size:8.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:#C8A24A;opacity:.9;line-height:1}
+.ed-chip span{font-size:11px;line-height:1.1}
+.ed-chip--save b{color:#3A1D06;font-weight:700}
