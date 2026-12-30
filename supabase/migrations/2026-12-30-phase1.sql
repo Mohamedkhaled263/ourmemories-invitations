@@ -51,5 +51,7 @@ begin
   return jsonb_build_object('ok', true, 'id', o.id, 'code', o.code);
 end $$;
 
-revoke all on function public.om_claim_order(text, text) from anon;
+-- Postgres بيدي EXECUTE لـ PUBLIC على أي دالة جديدة، و anon واخد منها.
+-- فالسطر ده هو اللي بيقفلها فعلاً؛ revoke from anon لوحده مش كفاية.
+revoke all on function public.om_claim_order(text, text) from public;
 grant execute on function public.om_claim_order(text, text) to authenticated;
