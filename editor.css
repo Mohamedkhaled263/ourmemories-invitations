@@ -1,0 +1,202 @@
+/* The editor: a dock under the invitation, sheets that slide over it.
+   Nothing here touches the invitation's own look except the space it leaves. */
+:root{--ed-h:62px;--ed-gold:#C8A24A;--ed-ink:#F4E7CE;--ed-bg:#1B0409;--ed-bg2:#2A0710}
+html,body{background:var(--ed-bg)}
+body.ed{overflow:hidden}
+body.ed #invite{height:calc(100dvh - var(--ed-h) - 52px)}
+body.ed .inv-music{bottom:var(--ed-h)}
+
+/* ---------- the dock ---------- */
+.ed-bar{position:fixed;left:0;right:0;bottom:0;height:var(--ed-h);z-index:60;display:flex;
+  align-items:stretch;gap:2px;padding:0 6px;background:linear-gradient(180deg,#2A0710,#150307);
+  border-top:1px solid rgba(200,162,74,.45);box-shadow:0 -12px 28px -18px #000}
+.ed-chip{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  background:none;border:0;color:#E9D6AE;font-family:'Noto Naskh Arabic','Amiri',serif;font-size:11.5px;
+  padding:6px 2px;cursor:pointer;border-radius:8px}
+.ed-chip i{font-style:normal;font-size:15px;color:var(--ed-gold);line-height:1}
+.ed-chip:active{background:rgba(200,162,74,.12)}
+.ed-chip--save{color:#1B0409;background:linear-gradient(180deg,#F0DCA2,#C8A24A);margin:8px 4px;
+  border-radius:999px;font-weight:700}
+.ed-chip--save i{color:#3A1D06}
+
+/* ---------- sheets ---------- */
+.ed-veil{position:fixed;inset:0;z-index:70;background:rgba(10,2,5,.62)}
+/* no backdrop-filter: on Android Chrome it can paint above the sheet it is meant to sit
+   under, which dimmed every field in the sheet until it looked empty */
+.ed-sheet{isolation:isolate}
+.ed-sheet{position:fixed;left:0;right:0;bottom:0;z-index:80;max-height:82dvh;display:flex;flex-direction:column;
+  background:linear-gradient(180deg,#230610,#120206);border-top:1px solid rgba(200,162,74,.5);
+  border-radius:16px 16px 0 0;box-shadow:0 -24px 60px -20px #000;
+  animation:edUp .28s cubic-bezier(.22,.8,.3,1) both;padding-bottom:env(safe-area-inset-bottom)}
+@keyframes edUp{from{transform:translateY(28px);opacity:.4}to{transform:none;opacity:1}}
+.ed-sheet-head{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;
+  border-bottom:1px solid rgba(200,162,74,.18)}
+.ed-sheet-head span{font-size:15px;color:var(--ed-gold);letter-spacing:.02em}
+.ed-x{margin-inline-start:auto;width:34px;height:34px;border-radius:50%;border:1px solid rgba(200,162,74,.4);
+  background:transparent;color:#E9D6AE;font-size:14px;cursor:pointer}
+.ed-sheet-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:14px 14px 22px;color:var(--ed-ink);font-family:'Noto Naskh Arabic','Amiri',serif}
+.ed-hint{font-size:12px;line-height:1.9;opacity:.62;margin:0 0 12px}
+.ed-group{border:1px solid rgba(200,162,74,.22);border-radius:10px;padding:12px;margin-bottom:12px;
+  background:rgba(255,253,248,.03)}
+.ed-group>h3{margin:0 0 10px;font-size:13px;font-weight:400;color:var(--ed-gold);display:flex;align-items:center;gap:8px}
+.ed-group>h3 .ed-tools{margin-inline-start:auto;display:flex;gap:6px}
+.ed-mini{width:28px;height:28px;border-radius:7px;border:1px solid rgba(200,162,74,.35);background:transparent;
+  color:#E9D6AE;font-size:12px;cursor:pointer;line-height:1}
+.ed-mini[disabled]{opacity:.25}
+.ed-field{margin-bottom:10px}
+.ed-field label{display:block;font-size:11.5px;opacity:.68;margin-bottom:4px}
+.ed-field input,.ed-field textarea,.ed-field select{width:100%;background:rgba(255,253,248,.05);
+  border:1px solid rgba(200,162,74,.3);border-radius:8px;padding:10px 11px;color:#F7EBD3;
+  font-family:inherit;font-size:14px;outline:none}
+.ed-field textarea{min-height:70px;resize:vertical;line-height:1.7}
+.ed-field input:focus,.ed-field textarea:focus{border-color:var(--ed-gold)}
+.ed-row{display:flex;gap:8px}
+.ed-row>*{flex:1;min-width:0}
+.ed-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 16px;border-radius:999px;
+  border:1px solid rgba(200,162,74,.5);background:rgba(200,162,74,.08);color:#F0DCA2;font-family:inherit;
+  font-size:13.5px;cursor:pointer}
+.ed-btn--solid{background:linear-gradient(180deg,#F0DCA2,#C8A24A);color:#2A1004;border-color:transparent;font-weight:700}
+.ed-btn--wide{width:100%;margin-top:4px}
+.ed-add{width:100%;margin-top:6px;border-style:dashed;opacity:.9}
+
+/* occasion grid */
+.ed-occs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 8px}
+.ed-occ{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px 12px;border-radius:12px;
+  border:1px solid rgba(200,162,74,.3);background:rgba(255,253,248,.04);color:var(--ed-ink);cursor:pointer;
+  font-family:inherit;text-align:right}
+.ed-occ b{font-size:15px;font-weight:500}
+.ed-occ span{font-size:11px;opacity:.6;letter-spacing:.06em}
+.ed-occ[aria-pressed="true"]{border-color:var(--ed-gold);background:rgba(200,162,74,.14)}
+
+/* backgrounds */
+.ed-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;margin-bottom:4px}
+.ed-tab{white-space:nowrap;padding:8px 13px;border-radius:999px;border:1px solid rgba(200,162,74,.3);
+  background:transparent;color:#E9D6AE;font-family:inherit;font-size:12.5px;cursor:pointer}
+.ed-tab[aria-pressed="true"]{background:rgba(200,162,74,.18);border-color:var(--ed-gold);color:#FFF3D6}
+.ed-bgs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ed-bg{position:relative;aspect-ratio:1/1.25;border-radius:8px;overflow:hidden;border:1px solid rgba(200,162,74,.3);
+  background:#2A0710 center/cover no-repeat;cursor:pointer;padding:0}
+.ed-bg[aria-pressed="true"]{outline:2px solid var(--ed-gold);outline-offset:1px}
+.ed-bg span{position:absolute;inset:auto 0 0 0;font-size:10px;padding:3px 4px;background:rgba(12,2,6,.7);
+  color:#F0DCA2;font-family:inherit}
+.ed-bg--none{display:grid;place-items:center;font-size:11px;color:#E9D6AE;background:
+  repeating-linear-gradient(45deg,#2A0710 0 8px,#22050C 8px 16px)}
+
+/* palettes */
+.ed-pals{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+.ed-pal{display:flex;align-items:center;gap:9px;padding:9px;border-radius:10px;border:1px solid rgba(200,162,74,.28);
+  background:rgba(255,253,248,.03);cursor:pointer;color:var(--ed-ink);font-family:inherit;font-size:12.5px}
+.ed-pal[aria-pressed="true"]{border-color:var(--ed-gold);background:rgba(200,162,74,.12)}
+.ed-dots{display:flex;gap:0;border-radius:6px;overflow:hidden;border:1px solid rgba(255,255,255,.15)}
+.ed-dots i{width:12px;height:22px;display:block}
+
+/* save sheet */
+.ed-link{width:100%;min-height:76px;font-size:11.5px;direction:ltr;text-align:left;word-break:break-all;
+  font-family:ui-monospace,monospace;line-height:1.5}
+.ed-note{font-size:11.5px;line-height:1.85;opacity:.66;margin-top:10px}
+
+/* start screen */
+.ed-start{position:fixed;inset:0;z-index:90;overflow-y:auto;background:
+  radial-gradient(120% 70% at 50% 0%,#4A0B18,#1B0409 70%);color:var(--ed-ink);
+  font-family:'Noto Naskh Arabic','Amiri',serif;padding:32px 18px 40px}
+.ed-start-in{max-width:420px;margin:0 auto}
+.ed-start-kicker{font-family:'Noto Serif Display',Georgia,serif;font-size:10.5px;letter-spacing:.34em;
+  color:var(--ed-gold);text-align:center;margin-bottom:14px}
+.ed-start h1{font-size:22px;font-weight:400;color:#F5E7C6;text-align:center;margin:0 0 10px}
+.ed-start p{font-size:13px;line-height:1.95;opacity:.75;text-align:center;margin:0 0 8px}
+.ed-linkbtn{display:block;margin:14px auto 0;background:none;border:0;color:var(--ed-gold);font-family:inherit;
+  font-size:12.5px;text-decoration:underline;cursor:pointer;opacity:.9}
+
+/* toast */
+.ed-toast{position:fixed;left:50%;bottom:calc(var(--ed-h) + 62px);transform:translate(-50%,10px);
+  background:rgba(20,4,9,.95);border:1px solid rgba(200,162,74,.55);color:#F5E7C6;padding:10px 16px;
+  border-radius:999px;font-family:'Noto Naskh Arabic',serif;font-size:12.5px;z-index:100;opacity:0;
+  pointer-events:none;transition:opacity .25s,transform .25s}
+.ed-toast.on{opacity:1;transform:translate(-50%,0)}
+
+[hidden]{display:none!important}
+
+/* while editing, the invitation shows its settled state: no replaying the reveal
+   on every keystroke, and no half-finished frame under the controls */
+body.ed .inv *,body.ed .inv *::before,body.ed .inv *::after{
+  animation-duration:.001s!important;animation-delay:0s!important}
+body.ed .inv-sec:not(.inv-cover){opacity:1!important;transform:none!important}
+/* chips: the English term over the Arabic word */
+.ed-chip b{font-family:'Noto Serif Display',Georgia,serif;font-weight:400;font-size:8.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:#C8A24A;opacity:.9;line-height:1}
+.ed-chip span{font-size:11px;line-height:1.1}
+.ed-chip--save b{color:#3A1D06;font-weight:700}
+
+/* ---------- the first screen: a finished invitation first, the choice second ---------- */
+.ed-start{padding:18px 16px 44px}
+.ed-start-in{max-width:420px}
+.ed-hero{position:relative;width:100%;max-width:326px;margin:0 auto;aspect-ratio:390/600;overflow:hidden;
+  border-radius:18px;border:1px solid rgba(200,162,74,.35);box-shadow:0 26px 60px -30px #000;
+  background:#1B0409}
+.ed-hero iframe{position:absolute;top:-26px;left:50%;width:390px;height:844px;border:0;
+  transform:translateX(-50%) scale(.836);transform-origin:top center;pointer-events:none}
+.ed-hero::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(15,3,8,.72))}
+.ed-hero-line{text-align:center;font-size:14px;line-height:1.9;margin:16px 6px 10px;color:#F3E6CB}
+.ed-start-cta{display:block;width:100%;max-width:326px;margin:0 auto 12px;padding:15px 20px;border:0;
+  border-radius:999px;background:linear-gradient(180deg,#F2DFAA,#C8A24A);color:#2A1004;font-family:inherit;
+  font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 14px 30px -18px rgba(200,162,74,.9)}
+.ed-hero-sub{text-align:center;font-size:12px;line-height:1.95;opacity:.62;margin:0 8px 18px}
+.ed-occs{grid-template-columns:1fr 1fr;gap:12px}
+.ed-occ{padding:0;overflow:hidden;background:rgba(255,253,248,.03);display:block;text-align:center}
+.ed-art{position:relative;display:block;width:100%;aspect-ratio:3/4;overflow:hidden;
+  background:var(--mini-bg,#2A0710) center/cover no-repeat}
+.ed-mini::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(10,2,6,.10),rgba(10,2,6,.62))}
+.ed-art-frame{position:absolute;inset:7px;border:1px solid var(--mini-accent,rgba(200,162,74,.7));opacity:.75;z-index:2}
+.ed-art-names{position:absolute;z-index:3;left:8px;right:8px;top:50%;transform:translateY(-58%);
+  text-align:center;font-family:'Noto Naskh Arabic','Amiri',serif;font-size:15px;line-height:1.35;
+  color:var(--mini-accent2,#F6E6B4);text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.ed-art-date{position:absolute;z-index:3;left:8px;right:8px;bottom:9px;text-align:center;font-size:9.5px;
+  letter-spacing:.04em;color:#F6E9CF;opacity:.9;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.ed-occ b{display:block;padding:8px 6px 9px;text-align:center;font-size:12.5px;font-weight:400;
+  color:#EBD9B4;background:rgba(12,2,6,.5)}
+.ed-occ[aria-pressed="true"]{border-color:var(--ed-gold)}
+
+/* ---------- the lock: a price and a way to pay, not a wall ---------- */
+.ed-lock{max-width:400px;margin:0 auto;text-align:center;padding:8px 4px 30px}
+.ed-lock-kicker{font-family:'Noto Serif Display',Georgia,serif;font-size:10px;letter-spacing:.34em;color:var(--ed-gold);margin-bottom:14px}
+.ed-lock h2{font-size:21px;font-weight:400;color:#F5E7C6;margin:0 0 12px}
+.ed-lock p{font-size:13px;line-height:1.95;opacity:.82;margin:0 0 14px}
+.ed-lock p b{color:var(--ed-gold);font-size:15px}
+.ed-lock-list{list-style:none;padding:0;margin:0 0 18px;font-size:13px;line-height:2.1;opacity:.85}
+.ed-lock-list li::before{content:"◆";color:var(--ed-gold);font-size:8px;margin-inline-end:8px;vertical-align:middle}
+.ed-lock-pay{display:flex;flex-direction:column;gap:4px;padding:14px;border:1px solid rgba(200,162,74,.4);
+  border-radius:12px;background:rgba(200,162,74,.07);margin-bottom:16px}
+.ed-lock-pay span{font-size:11.5px;opacity:.7}
+.ed-lock-pay b{font-family:'Noto Serif Display',Georgia,serif;font-size:20px;color:#F5E7C6;letter-spacing:.08em}
+.ed-lock .ed-start-cta{display:block;text-decoration:none;margin-bottom:20px}
+.ed-lock-code{text-align:right;margin-bottom:14px}
+.ed-lock-code label{display:block;font-size:11.5px;opacity:.7;margin-bottom:6px}
+.ed-lock-code input{flex:1;background:rgba(255,253,248,.05);border:1px solid rgba(200,162,74,.3);
+  border-radius:8px;padding:11px;color:#F7EBD3;font-family:inherit;font-size:15px;letter-spacing:.2em;text-align:center}
+.ed-lock-err{display:block;margin-top:8px;font-size:11.5px;color:#E8A79B;min-height:14px}
+.ed-lock-honest{font-size:10.5px;line-height:1.9;opacity:.45;margin-top:6px}
+
+/* ---------- the ten designs ---------- */
+.ed-designs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:6px}
+.ed-design{display:block;width:100%;padding:6px;border:1px solid rgba(200,162,74,.28);border-radius:4px;
+  background:rgba(255,253,248,.04);color:inherit;cursor:pointer;text-align:center;font-family:inherit}
+.ed-design img{width:100%;display:block;aspect-ratio:390/844;object-fit:cover;border-radius:2px}
+.ed-design span{display:block;margin-top:6px;font-size:11.5px;line-height:1.5;opacity:.85}
+.ed-design[aria-pressed="true"]{border-color:#C8A24A;background:rgba(200,162,74,.14)}
+.ed-design[aria-pressed="true"] span{opacity:1;color:#F0DCA2}
+
+/* ---------- the text sheet: a list of sections, one open at a time ---------- */
+.ed-editor-head{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.ed-back{font-size:12.5px;padding:9px 15px;opacity:.92}
+.ed-nav-row{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.ed-nav{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:13px 14px;
+  border:1px solid rgba(200,162,74,.28);border-radius:10px;background:rgba(255,253,248,.03);
+  color:var(--ed-ink);font-family:inherit;font-size:14px;text-align:right;cursor:pointer}
+.ed-nav:active{background:rgba(200,162,74,.14)}
+.ed-nav-t{flex:0 0 auto}
+.ed-nav-s{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-size:11.5px;opacity:.55}
+.ed-nav b{color:var(--ed-gold);font-weight:400;font-size:17px;line-height:1;transform:scaleX(-1)}
