@@ -230,3 +230,6 @@ body{background:var(--inv-bg);color:var(--inv-surface);font-family:var(--inv-ser
 @media (prefers-reduced-motion:reduce){
   .inv *{animation-duration:.001s!important;animation-delay:0s!important}
 }
+
+/* one instruction per action: the cover button is the instruction */
+.inv-cover .inv-hint{display:none}

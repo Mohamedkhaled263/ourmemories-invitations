@@ -14,6 +14,49 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var state = { doc: null, occ: null, occasions: [], tab: 'cover', busy: false };
 
+  /* ---------- the ten designs ---------- */
+  var TEMPLATES = [
+    { id: '01-burgundy-gold', cover: 'envelope', n: 'عنابي وذهبي', c: { bg: '#2E050E', bg2: '#5E1022', surface: '#F8F0E4', surface2: '#FFFDF7', ink: '#2A0A12', inkSoft: '#5A4038', accent: '#C8A24A', accent2: '#F0DCA2' } },
+    { id: '02-ivory-rose', cover: 'arch', n: 'عاجي وروز جولد', c: { bg: '#3E2422', bg2: '#6B3A34', surface: '#FBF3EE', surface2: '#FFFCFA', ink: '#3A2320', inkSoft: '#7A5A54', accent: '#C08A7E', accent2: '#F0D7CE' } },
+    { id: '03-emerald-gold', cover: 'curtain', n: 'زمردي وذهبي', c: { bg: '#04211B', bg2: '#0C4A3A', surface: '#F4EFE2', surface2: '#FBF7EC', ink: '#12281F', inkSoft: '#4C6157', accent: '#C9A227', accent2: '#E8D48A' } },
+    { id: '04-midnight-silver', cover: 'monogram', n: 'ليلي وفضي', c: { bg: '#070E1A', bg2: '#16263C', surface: '#F2F3F5', surface2: '#FFFFFF', ink: '#101826', inkSoft: '#5A6472', accent: '#A9B6C4', accent2: '#E6EDF3' } },
+    { id: '05-terracotta-sand', cover: 'arch', n: 'طيني ورملي', c: { bg: '#4A1F12', bg2: '#8A3D24', surface: '#F6E9DC', surface2: '#FCF4EA', ink: '#3E2317', inkSoft: '#7C5A45', accent: '#C97B4A', accent2: '#F2CFAE' } },
+    { id: '06-noir-gold', cover: 'seal', n: 'أسود وذهبي', c: { bg: '#070707', bg2: '#1A1A1A', surface: '#F5F1E8', surface2: '#FCFAF4', ink: '#141414', inkSoft: '#5E5A52', accent: '#D4AF37', accent2: '#F0DFA0' } },
+    { id: '07-sage-ivory', cover: 'curtain', n: 'سيج وعاجي', c: { bg: '#2C3628', bg2: '#4A5A42', surface: '#F3F1E7', surface2: '#FBF9F1', ink: '#26301F', inkSoft: '#626B58', accent: '#8A9A78', accent2: '#DCE5D2' } },
+    { id: '08-dusty-blue', cover: 'arch', n: 'أزرق باهت', c: { bg: '#1B2E38', bg2: '#3A5A6B', surface: '#F2F0EA', surface2: '#FBFAF6', ink: '#1F2E36', inkSoft: '#5C6B72', accent: '#9DB4C0', accent2: '#DCE7EC' } },
+    { id: '09-marble-gold', cover: 'envelope', n: 'رخام وذهبي', c: { bg: '#1C1A16', bg2: '#3A362E', surface: '#FAF7F0', surface2: '#FFFFFF', ink: '#24211B', inkSoft: '#6B6558', accent: '#B99647', accent2: '#EBDCAE' } },
+    { id: '10-kraft-wax', cover: 'seal', n: 'كرافت وشمع', c: { bg: '#2A2018', bg2: '#4A3A28', surface: '#F1E8D8', surface2: '#F8F1E3', ink: '#33261A', inkSoft: '#6E5A46', accent: '#8E2F2A', accent2: '#C97A66' } }
+  ];
+  function tplId() {
+    var q = new URLSearchParams(location.search).get('t');
+    return (state.doc && state.doc.template) || q || '01-burgundy-gold';
+  }
+  function tplLink() {
+    return [].slice.call(document.querySelectorAll('link[rel=stylesheet]')).filter(function (l) {
+      return /templates\//.test(l.getAttribute('href') || '');
+    })[0];
+  }
+  function syncTemplate() {
+    var id = tplId(), link = tplLink();
+    if (link && (link.getAttribute('href') || '').indexOf('/' + id + '/') === -1) link.href = KIT + 'templates/' + id + '/theme.css';
+    document.body.dataset.theme = id;
+    var t = TEMPLATES.filter(function (x) { return x.id === id; })[0];
+    if (t && t.cover) document.body.dataset.cover = t.cover;
+  }
+  function setTemplate(id, quiet) {
+    if (!id) return;
+    state.doc.template = id;
+    var t = TEMPLATES.filter(function (x) { return x.id === id; })[0];
+    if (t) {
+      state.doc.theme = state.doc.theme || {};
+      state.doc.theme.colors = D.clone(t.c);
+      /* the design brings its own photographic grounds; her own picks start fresh */
+      state.doc.backgrounds = {};
+    }
+    syncTemplate();
+    if (!quiet) { touch(); toast('التصميم: ' + (t ? t.n : id)); }
+  }
+
   var SEC = {
     cover: 'الغلاف', names: 'الأسماء', details: 'الزمان والمكان', countdown: 'العد التنازلي',
     schedule: 'ترتيب اليوم', photos: 'ألبوم الصور', story: 'الحكاية', verse: 'آية أو اقتباس',
@@ -85,6 +128,12 @@
     }, 120);
   }
   function repaint() {
+    syncTemplate();
+    document.documentElement.classList.remove('inv-palette');
+    ['--inv-bg','--inv-bg-2','--inv-surface','--inv-surface-2','--inv-ink','--inv-ink-soft',
+     '--inv-accent','--inv-accent-2','--inv-line','--inv-line-soft'].forEach(function (n) {
+      document.documentElement.style.removeProperty(n);
+    });
     var box = $('#invite');
     var top = box ? box.scrollTop : 0;
     window.InviteRender(state.doc);
@@ -152,9 +201,10 @@
     body.innerHTML = '';
     $('#ed-title').textContent = {
       occasion: 'Occasion · المناسبة', bg: 'Background · الخلفية', music: 'Music · الموسيقى',
-      text: 'Text · الكلام والأفكار', colors: 'Colours · الألوان', save: 'Save · حفظ ومشاركة'
+      text: 'Text · الكلام والأفكار', colors: 'Colours · الألوان', save: 'Save · حفظ ومشاركة',
+      design: 'Design · التصميم'
     }[kind] || '';
-    ({ occasion: sheetOccasion, bg: sheetBg, music: sheetMusic, text: sheetText, colors: sheetColors, save: sheetSave }[kind] || function () {})(body);
+    ({ occasion: sheetOccasion, bg: sheetBg, music: sheetMusic, text: sheetText, colors: sheetColors, save: sheetSave, design: sheetDesign }[kind] || function () {})(body);
     $('#ed-sheet').hidden = false;
     $('#ed-veil').hidden = false;
     $('#ed-sheet').scrollTop = 0;
@@ -182,6 +232,30 @@
         state.doc = d;
         touch(); closeSheet(); openSheet('occasion');
         toast('اتغيّرت لمناسبة ' + o.nameAr);
+      });
+      grid.appendChild(b);
+    });
+    body.appendChild(grid);
+  }
+
+  /* ---------- design ---------- */
+  function sheetDesign(body) {
+    var p = document.createElement('p');
+    p.className = 'ed-hint';
+    p.textContent = 'عشرة تصاميم. اختار واحد، ودعوتك بتفتح بيه بنفس الأسماء والتاريخ والكلام. التصميم بيمشي مع الدعوة في اللينك وفي الطلب.';
+    body.appendChild(p);
+    var grid = document.createElement('div');
+    grid.className = 'ed-designs';
+    TEMPLATES.forEach(function (t) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ed-design';
+      b.setAttribute('aria-pressed', tplId() === t.id ? 'true' : 'false');
+      b.innerHTML = '<img src="' + KIT + 'assets/thumbs/' + t.id + '.png" alt="" loading="lazy">' +
+        '<span>' + t.n + '</span>';
+      b.addEventListener('click', function () {
+        setTemplate(t.id);
+        closeSheet();
       });
       grid.appendChild(b);
     });
@@ -382,16 +456,10 @@
     body.appendChild(g2);
 
     var g3 = group('السعر');
-    var pr = document.createElement('p');
-    pr.className = 'ed-note';
-    pr.style.opacity = '.85';
-    pr.textContent = 'الدعوة كاملة بـ ' + PRICE_AR + '. الدفع فودافون كاش أو إنستاباي على ' + PAY_NUMBER +
-      '، وبعد التحويل بنبعتلك كود التفعيل.';
-    g3.appendChild(pr);
     body.appendChild(g3);
 
     D.encode(state.doc).then(function (packed) {
-      var base = KIT + 'templates/01-burgundy-gold/index.html';
+      var base = KIT + 'templates/' + tplId() + '/index.html';
       var link = base + '#d=' + packed;
       ta.value = link;
       var len = link.length;
@@ -751,7 +819,7 @@
     box.appendChild(wrap);
 
     D.encode(doc || {}).then(function (packed) {
-      var pub = KIT + 'templates/01-burgundy-gold/index.html#d=' + packed;
+      var pub = KIT + 'templates/' + tplId() + '/index.html#d=' + packed;
       var msg = 'عايزة أفعّل دعوتي على OUR MEMORIES. اللينك: ' + pub;
       $('#ed-lock-wa').href = 'https://wa.me/2' + PAY_NUMBER.replace(/^0/, '') + '?text=' + encodeURIComponent(msg);
     });
@@ -793,6 +861,7 @@
 
   function start(o) {
     var d = D.fromOccasion(o, null);
+    d.template = new URLSearchParams(location.search).get('t') || '01-burgundy-gold';
     d.id = 'inv-' + Date.now().toString(36);
     state.doc = d;
     state.tab = 'cover';
@@ -805,6 +874,7 @@
 
   function begin(doc) {
     state.doc = doc;
+    if (!doc.template) doc.template = new URLSearchParams(location.search).get('t') || '01-burgundy-gold';
     state.tab = (doc.layout && doc.layout[0]) || 'cover';
     $('#ed-start').hidden = true;
     $('#ed-bar').hidden = false;
@@ -831,10 +901,23 @@
     });
   }
 
+  function addDesignChip() {
+    var bar = $('#ed-bar');
+    if (!bar || bar.querySelector('[data-sheet="design"]')) return;
+    var c = document.createElement('button');
+    c.type = 'button';
+    c.className = 'ed-chip';
+    c.dataset.sheet = 'design';
+    c.innerHTML = '<i>\u25C8</i><b>Design</b><span>التصميم</span>';
+    c.addEventListener('click', function () { openSheet('design'); });
+    bar.insertBefore(c, bar.firstChild);
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.ed-chip').forEach(function (c) {
       c.addEventListener('click', function () { openSheet(c.dataset.sheet); });
     });
+    addDesignChip();
     $('#ed-close').addEventListener('click', closeSheet);
     $('#ed-veil').addEventListener('click', closeSheet);
     init();
