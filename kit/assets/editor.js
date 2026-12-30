@@ -200,9 +200,9 @@
     var body = $('#ed-body');
     body.innerHTML = '';
     $('#ed-title').textContent = {
-      occasion: 'Occasion · المناسبة', bg: 'Background · الخلفية', music: 'Music · الموسيقى',
-      text: 'Text · الكلام والأفكار', colors: 'Colours · الألوان', save: 'Save · حفظ ومشاركة',
-      design: 'Design · التصميم'
+      occasion: 'المناسبة', bg: 'الخلفية', music: 'الموسيقى',
+      text: 'الكلام والأفكار', colors: 'الألوان', save: 'حفظ ومشاركة',
+      design: 'التصميم'
     }[kind] || '';
     ({ occasion: sheetOccasion, bg: sheetBg, music: sheetMusic, text: sheetText, colors: sheetColors, save: sheetSave, design: sheetDesign }[kind] || function () {})(body);
     $('#ed-sheet').hidden = false;
@@ -420,24 +420,59 @@
 
   /* ---------- save ---------- */
   function sheetSave(body) {
-    var g = group('لينك الدعوة');
+    var g = group('ابعتي دعوتك');
     var ta = document.createElement('textarea');
     ta.className = 'ed-link'; ta.readOnly = true; ta.value = '…';
+    ta.hidden = true;                       /* اللينك الطويل مش بنوريه للعميلة */
     g.appendChild(ta);
+
+    /* رسالة واتساب جاهزة بالعربي: المناسبة والأسماء وبعدها اللينك */
+    function shareMsg() {
+      var d = state.doc || {}, c = d.couple || {};
+      var n = [c.groom && c.groom.ar, c.bride && c.bride.ar].filter(Boolean).join(' و ');
+      var occ = (state.occ && state.occ.nameAr) || (d.event && d.event.invitationTypeAr) || 'دعوة';
+      var head = n ? (occ + ' ' + n) : occ;
+      return head + ' — دي دعوتنا، مستنيينك ❤️\n' + ta.value;
+    }
+    var share = btn('شاركيها على واتساب', function () {
+      if (!ta.value || ta.value === '…') { toast('استنى ثانية واللينك بيجهز'); return; }
+      var url = 'https://wa.me/?text=' + encodeURIComponent(shareMsg());
+      try { window.open(url, '_blank'); } catch (e) { location.href = url; }
+    }, 'ed-btn--solid ed-btn--wide');
+    g.appendChild(share);
+
     var row = document.createElement('div');
     row.className = 'ed-row';
     row.style.marginTop = '8px';
-    row.appendChild(btn('انسخ اللينك', function () {
+    row.appendChild(btn('اعرضي الدعوة', function () { if (ta.value) window.open(ta.value, '_blank'); }));
+
+    /* خيارات تانية: النسخ واللينك نفسه لمين عايز تشوفه */
+    var more = document.createElement('details');
+    more.className = 'ed-more';
+    more.style.cssText = 'flex:1;min-width:0';
+    var sum = document.createElement('summary');
+    sum.textContent = 'خيارات تانية';
+    sum.style.cssText = 'cursor:pointer;font-size:13px;opacity:.75;padding:10px 2px;list-style:none';
+    more.appendChild(sum);
+    var box = document.createElement('div');
+    box.style.marginTop = '8px';
+    box.appendChild(btn('انسخي اللينك', function () {
       ta.select();
       if (navigator.clipboard) navigator.clipboard.writeText(ta.value).then(function () { toast('اتنسخ'); }, fallback);
       else fallback();
-      function fallback() { try { document.execCommand('copy'); toast('اتنسخ'); } catch (e) { toast('اختار اللينك وانسخه'); } }
-    }, 'ed-btn--solid'));
-    row.appendChild(btn('افتح الدعوة', function () { window.open(ta.value, '_blank'); }));
+      function fallback() { try { document.execCommand('copy'); toast('اتنسخ'); } catch (e) { toast('اختاري اللينك وانسخيه'); } }
+    }));
+    var ta2 = document.createElement('textarea');
+    ta2.className = 'ed-link'; ta2.readOnly = true; ta2.value = '…';
+    ta2.style.marginTop = '8px';
+    box.appendChild(ta2);
+    more.appendChild(box);
+    row.appendChild(more);
     g.appendChild(row);
+
     var note = document.createElement('p');
     note.className = 'ed-note';
-    note.textContent = 'اللينك ده هو الدعوة نفسها: كل تعديلاتك جواه. ابعته لنفسك على الواتس واحفظه.';
+    note.textContent = 'اللينك هو الدعوة نفسها، وكل تعديل بتعمليه بيبقى جواه. ابعتيها لنفسك على واتساب كنسخة.';
     g.appendChild(note);
     body.appendChild(g);
 
@@ -456,16 +491,31 @@
     body.appendChild(g2);
 
     var g3 = group('السعر');
-    body.appendChild(g3);
+    if (window.OM_PRICING) {
+      var occId = (state.occ && state.occ.id) || (state.doc && state.doc.occasion);
+      var priceTxt = window.OM_PRICING.priceText(occId);
+      var line = document.createElement('p');
+      line.className = 'ed-note';
+      line.style.cssText = 'font-size:13.5px;line-height:1.9;margin:0 0 6px';
+      var free5 = window.OM_PRICING.model === 'after5';
+      line.innerHTML = (priceTxt
+        ? (free5
+            ? 'مجانًا لحد أول ' + window.OM_PRICING.arNum(window.OM_PRICING.freeReplies) + ' ردود، وبعدها <b style="color:#F0DCA2">' + priceTxt + '</b> مرة واحدة للمناسبة. '
+            : '<b style="color:#F0DCA2">' + priceTxt + '</b> مرة واحدة للمناسبة. ')
+        : '') + window.OM_PRICING.ruleShort();
+      g3.appendChild(line);
+      var rule = document.createElement('p');
+      rule.className = 'ed-note';
+      rule.textContent = window.OM_PRICING.rule();
+      g3.appendChild(rule);
+      body.appendChild(g3);
+    }
 
     D.encode(state.doc).then(function (packed) {
       var base = KIT + 'templates/' + tplId() + '/index.html';
       var link = base + '#d=' + packed;
       ta.value = link;
-      var len = link.length;
-      note.textContent = 'طول اللينك ' + len + ' حرف. ' + (len > 6000
-        ? 'ده طويل: الواتس والتليجرام بيفتحوه، لكن الرسائل القصيرة (SMS) ممكن تقطعه. لو حصل، ابعت ملف الدعوة بدل اللينك.'
-        : 'الواتس والتليجرام والتليفون بيفتحوه عادي.');
+      if (ta2) ta2.value = link;
     });
   }
   window.__edSheetSave = sheetSave;
@@ -774,7 +824,9 @@
   /* ---------- the free-open gate: built, tested, and OFF ----------
      Turn it on by setting enabled to true (or by opening the editor with ?gate=1).
      freeOpens is how many times she may open the editor before the lock appears. */
-  var GATE = { enabled: false, freeOpens: 3, priceAr: '٢٠٠ جنيه', payNumber: '01012814869' };
+  /* رقم الدفع الحقيقي في إعدادات الموقع (public.settings) ومش بيتكتب في الريبو.
+     لو فاضي، الشاشة بتخفي الرقم وبتقول للعميلة تكلم الدعم. */
+  var GATE = { enabled: false, freeOpens: 3, priceAr: '', payNumber: '' };
   if (location.search.indexOf('gate=1') > -1) GATE.enabled = true;
 
   var OPEN_KEY = 'inv:opens', PAID_KEY = 'inv:paid';
@@ -808,7 +860,7 @@
       '<li>تعديلات لحد يوم الفرح</li>' +
       '<li>ردود الضيوف توصل على واتسابك</li></ul>' +
       '<div class="ed-lock-pay">' +
-      '<span>فودافون كاش أو إنستاباي</span><b dir="ltr">' + PAY_NUMBER + '</b></div>' +
+      (PAY_NUMBER ? '<span>فودافون كاش أو إنستاباي</span><b dir="ltr">' + PAY_NUMBER + '</b></div>' : '<span>الدفع بيتم من صفحة الطلب</span>') +
       '<a class="ed-start-cta" id="ed-lock-wa" target="_blank" rel="noopener">بعد التحويل، ابعتيلنا على واتساب</a>' +
       '<div class="ed-lock-code"><label>عندك كود التفعيل؟</label>' +
       '<div class="ed-row"><input id="ed-code" type="text" dir="ltr" placeholder="XXXXXX">' +
@@ -821,7 +873,8 @@
     D.encode(doc || {}).then(function (packed) {
       var pub = KIT + 'templates/' + tplId() + '/index.html#d=' + packed;
       var msg = 'عايزة أفعّل دعوتي على OUR MEMORIES. اللينك: ' + pub;
-      $('#ed-lock-wa').href = 'https://wa.me/2' + PAY_NUMBER.replace(/^0/, '') + '?text=' + encodeURIComponent(msg);
+      if (PAY_NUMBER) $('#ed-lock-wa').href = 'https://wa.me/2' + PAY_NUMBER.replace(/^0/, '') + '?text=' + encodeURIComponent(msg);
+      else $('#ed-lock-wa').hidden = true;
     });
 
     $('#ed-code-go').addEventListener('click', function () {
@@ -894,6 +947,11 @@
           begin(hd); return;
         }
         if (locked) { showLock(saved || null); return; }
+        var wantOcc = new URLSearchParams(location.search).get('occ');
+        if (wantOcc) {
+          var picked = state.occasions.filter(function (o) { return o.id === wantOcc; })[0];
+          if (picked) { start(picked); return; }
+        }
         showStart(!!saved, function () { begin(saved); });
       });
     }).catch(function () {

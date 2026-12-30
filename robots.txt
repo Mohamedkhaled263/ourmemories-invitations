@@ -1,2 +1,8 @@
 User-agent: *
+Disallow: /dashboard/
+Disallow: /developer/
+Disallow: /account/
+Disallow: /order/
 Disallow: /admin/
+
+Sitemap: https://mohamedkhaled263.github.io/ourmemories-invitations/sitemap.xml

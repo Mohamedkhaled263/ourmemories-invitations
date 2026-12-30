@@ -102,10 +102,10 @@
       occasions: OCCS,
       settings: {
         site_name: 'OUR MEMORIES',
-        vodafone_cash: '01012814869',
-        instapay: 'mody@instapay',
+        vodafone_cash: '01000000000',   /* placeholder — الأرقام الحقيقية في قاعدة البيانات بس */
+        instapay: 'example@instapay',
         pay_name: 'محمد خالد',
-        support_whatsapp: '201012814869',
+        support_whatsapp: '200000000000',
         banner: '',
         price_from: 150,
         default_template: '01-burgundy-gold',

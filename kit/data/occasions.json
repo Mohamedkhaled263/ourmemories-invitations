@@ -757,6 +757,210 @@
       }
     },
     {
+      "id": "henna",
+      "nameAr": "حنة",
+      "nameEn": "Henna",
+      "typeAr": "دعوة حنة",
+      "eyebrowEn": "HENNA NIGHT",
+      "palette": {
+        "bg": "#3A1408",
+        "bg2": "#6B2A12",
+        "surface": "#F8EFE1",
+        "surface2": "#FDF7EC",
+        "ink": "#3A2014",
+        "inkSoft": "#7A5842",
+        "accent": "#C08A3E",
+        "accent2": "#EBC98F"
+      },
+      "layout": [
+        "cover",
+        "names",
+        "details",
+        "countdown",
+        "schedule",
+        "photos",
+        "story",
+        "guestinfo",
+        "rsvp"
+      ],
+      "backgrounds": {
+        "cover": "terra-arches.webp",
+        "names": "photos-silk.webp",
+        "details": "info-marble.webp",
+        "countdown": "countdown-bokeh.webp",
+        "schedule": "names-crystal.webp",
+        "photos": "photos-silk.webp",
+        "story": "story-candle.webp",
+        "guestinfo": "details-onyx.webp",
+        "rsvp": "rsvp-velvet.webp"
+      },
+      "music": {
+        "mode": "generated",
+        "mood": "soft",
+        "labelAr": "موسيقى"
+      },
+      "doc": {
+        "couple": {
+          "groom": {
+            "ar": "هبة",
+            "en": "Heba"
+          },
+          "bride": {
+            "ar": "",
+            "en": ""
+          },
+          "monogram": "ه"
+        },
+        "event": {
+          "type": "henna",
+          "dateISO": "2027-05-19T20:00:00+02:00",
+          "dateAr": "الأربعاء ١٩ مايو ٢٠٢٧",
+          "dateEn": "Wednesday · 19 May 2027",
+          "timeAr": "استقبال ٨:٠٠ مساءً · الحنة ٩:٣٠",
+          "dateShort": "19 · 05 · 2027",
+          "invitationTypeAr": "حنة",
+          "invitationTypeEn": "HENNA NIGHT"
+        },
+        "venue": {
+          "nameAr": "فيلا العيلة، مدينة نصر",
+          "nameEn": "Family Villa, Nasr City",
+          "addressAr": "شارع عباس العقاد، مدينة نصر، القاهرة",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=Nasr+City+Cairo"
+        },
+        "schedule": [
+          {
+            "time": "8:00 PM",
+            "titleAr": "استقبال",
+            "noteAr": "فوانيس وشاي وحنة"
+          },
+          {
+            "time": "9:30 PM",
+            "titleAr": "ليلة الحنة",
+            "noteAr": "الحنة والرقص وسط الأهل"
+          },
+          {
+            "time": "10:30 PM",
+            "titleAr": "عشاء",
+            "noteAr": "بوفيه مفتوح"
+          }
+        ],
+        "rsvp": {
+          "whatsapp": "",
+          "maxGuests": 5,
+          "deadlineAr": "١٢ مايو"
+        },
+        "photos": [
+          {
+            "src": "photos/02.jpg",
+            "alt": "صورة",
+            "focus": [
+              50,
+              1.45
+            ]
+          },
+          {
+            "src": "photos/04.jpg",
+            "alt": "صورة",
+            "focus": [
+              50,
+              1.45
+            ]
+          },
+          {
+            "src": "photos/06.jpg",
+            "alt": "صورة",
+            "focus": [
+              50,
+              1.45
+            ]
+          }
+        ],
+        "story": {
+          "titleAr": "حكايتنا",
+          "introAr": "من أول فنجان شاي لحد ليلة الحنة.",
+          "milestones": [
+            {
+              "date": "٢٠٢٤",
+              "titleAr": "أول مرة",
+              "textAr": "اتقابلنا في فرح صاحبتنا، وقعدنا نتكلم لآخر الليل."
+            },
+            {
+              "date": "٢٠٢٦",
+              "titleAr": "الطلب",
+              "textAr": "جه البيت، وقال الكلام اللي اتقال."
+            },
+            {
+              "date": "٢٠٢٧",
+              "titleAr": "الحنة",
+              "textAr": "الليلة اللي بنستناها كلنا."
+            }
+          ]
+        },
+        "guestInfo": {
+          "titleAr": "معلومات للضيوف",
+          "items": [
+            {
+              "icon": "dress",
+              "titleAr": "الزي",
+              "textAr": "لبس كاجوال شيك، الدنيا في الحديقة."
+            },
+            {
+              "icon": "parking",
+              "titleAr": "الباركينج",
+              "textAr": "الشارع الجانبي فيه أماكن، وفاليه متاح."
+            },
+            {
+              "icon": "camera",
+              "titleAr": "التصوير",
+              "textAr": "صوروا معانا، وابعتوا الصور على الواتس."
+            }
+          ]
+        },
+        "copy": {
+          "greetingAr": "بكل الحب",
+          "inviteLineAr": "نوّرينا في ليلة الحنة",
+          "honorAr": "تتشرف بدعوتكم",
+          "openCtaAr": "افتح الدعوة",
+          "scrollHintAr": "أو اسحب لأسفل",
+          "detailsTitleAr": "الزمان والمكان",
+          "timeLabelAr": "الزمان",
+          "venueLabelAr": "المكان",
+          "mapCtaAr": "افتح الخريطة",
+          "countdownTitleAr": "باقي على الحنة",
+          "countdownUnitsAr": [
+            "يوم",
+            "ساعة",
+            "دقيقة",
+            "ثانية"
+          ],
+          "countdownNoteAr": "وجودكم هو أحلى هدية.",
+          "scheduleTitleAr": "ترتيب الليلة",
+          "photosTitleAr": "صورنا",
+          "rsvpTitleAr": "تأكيد الحضور",
+          "nameLabelAr": "الاسم",
+          "namePlaceholderAr": "اكتب اسمك",
+          "attendQAr": "هل ستحضر؟",
+          "yesAr": "سأحضر",
+          "noAr": "أعتذر",
+          "guestsLabelAr": "عدد الأشخاص",
+          "messageLabelAr": "رسالة (اختياري)",
+          "messagePlaceholderAr": "مبروك مقدماً",
+          "submitAr": "أرسل التأكيد",
+          "thanksTitleAr": "تم استلام تأكيدك",
+          "thanksYesAr": "شكراً {name}، سجلنا حضور {n} أفراد.",
+          "thanksNoAr": "شكراً {name}، وصلنا اعتذارك.",
+          "thanksSubAr": "نشوفكم يوم ١٩ مايو.",
+          "brandAr": "OUR MEMORIES"
+        },
+        "actions": {
+          "calendarAr": "أضف إلى التقويم",
+          "shareAr": "شارك الدعوة",
+          "copiedAr": "تم نسخ الرابط",
+          "shareTitleAr": "خطوبة أحمد وسارة"
+        }
+      }
+    },
+    {
       "id": "sebou",
       "nameAr": "سبوع",
       "nameEn": "Sebou",

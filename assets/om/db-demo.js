@@ -18,7 +18,9 @@
       discounts: clone(seed.discounts),
       occasions: clone(seed.occasions),
       settings: clone(seed.settings),
-      users: [{ id: 'demo-dev', name: 'محمد خالد', phone: '01012814869', password: 'demo1234',
+      /* حساب الوضع التجريبي — على الجهاز بس، ومش بيوصل لأي سيرفر.
+         الرقم والكلمة بيتغيروا من هنا لو حبيت. */
+      users: [{ id: 'demo-dev', name: 'حساب تجريبي', phone: '01000000000', password: 'demo1234',
                 role: 'developer', blocked: false }],
       audit: [], errors: [], sessions: [], seq: 100
     };
@@ -164,6 +166,21 @@
       if (!o) return Promise.resolve({ found: false });
       return Promise.resolve({ found: true, order: strip(o),
         events: eventsOf(st, o.id).map(function (e) { return { status: e.status, note: e.note, at: e.created_at }; }) });
+    },
+
+    claimOrder: function (code, phone) {
+      var st = load(), s = session(st);
+      if (!s) return Promise.reject(new Error('لازم تدخلي الأول'));
+      var ph = OM.normPhone(phone);
+      if (OM.normPhone(s.phone) !== ph) return Promise.reject(new Error('الرقم ده مش رقم حسابك'));
+      var o = st.orders.filter(function (x) {
+        return x.code === String(code || '').trim().toUpperCase() && x.guest_phone === ph;
+      })[0];
+      if (!o) return Promise.resolve({ ok: false, reason: 'not_found' });
+      if (o.customer_id && o.customer_id !== s.id) return Promise.resolve({ ok: false, reason: 'taken' });
+      o.customer_id = s.id;
+      save(st);
+      return Promise.resolve({ ok: true, id: o.id, code: o.code });
     },
 
     signUp: function (p) {

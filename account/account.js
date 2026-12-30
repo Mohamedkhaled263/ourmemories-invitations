@@ -258,7 +258,7 @@
       '<div class="om-field"><label for="s-name">الاسم</label><input id="s-name" type="text" autocomplete="name"></div>' +
       '<div class="om-field"><label for="s-phone">رقم الموبايل</label>' +
       '<input id="s-phone" class="ltr" type="tel" inputmode="numeric" maxlength="13" placeholder="01xxxxxxxxx">' +
-      '<div class="om-hint">نفس الرقم اللي عملتي بيه الطلبات، عشان تظهر في حسابك.</div></div>' +
+      '<div class="om-hint">حسابك بيتعمل برقمك. لو عندك طلب قديم عملتيه من غير حساب، هتضيفيه لحسابك من «تابعي طلب بالكود».</div></div>' +
       '<div class="om-field"><label for="s-pass">كلمة السر</label>' +
       '<input id="s-pass" type="password" autocomplete="new-password" placeholder="٦ حروف على الأقل"></div>' +
       '<div class="om-err" id="s-err"></div>' +
@@ -331,7 +331,22 @@
           h += '<div style="margin-top:12px"><a class="om-btn om-btn--solid om-btn--wide" href="' +
             OM.esc(OM.absLink(o.delivered_link)) + '" target="_blank" rel="noopener">افتحي دعوتك</a></div>';
         }
+        if (S.profile && !o.customer_id) {
+          h += '<button class="om-btn om-btn--ghost om-btn--wide" id="t-claim" style="margin-top:12px">ضيفي الطلب ده لحسابي</button>';
+        }
         $('#t-res').innerHTML = h;
+        var cl = $('#t-claim');
+        if (cl) cl.onclick = function () {
+          cl.disabled = true; cl.innerHTML = '<span class="om-spin"></span> بنضيفه…';
+          OM.db.claimOrder(code, phone).then(function (r) {
+            if (r && r.ok) { OM.toast('الطلب بقى في حسابك'); location.href = '../account/'; }
+            else if (r && r.reason === 'taken') { cl.disabled = false; cl.textContent = 'الطلب ده مربوط بحساب تاني'; OM.toast('الطلب ده مربوط بحساب تاني، كلمينا على واتساب'); }
+            else { cl.disabled = false; cl.textContent = 'ضيفي الطلب ده لحسابي'; OM.toast('مقدرناش نضيفه، جرّبي تاني'); }
+          }).catch(function (e) {
+            cl.disabled = false; cl.textContent = 'ضيفي الطلب ده لحسابي';
+            OM.toast(e.message || 'مقدرناش نضيفه، جرّبي تاني');
+          });
+        };
       }).catch(function (e) {
         b.disabled = false; b.textContent = 'هاتي طلبي';
         err('#t-err', e.message || 'حصلت مشكلة، جرّبي تاني');

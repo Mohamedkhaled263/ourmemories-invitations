@@ -13,7 +13,15 @@
     return i > -1 ? v.slice(i + 3) : null;
   }
 
+  /* الموديل الجديد: التصميم والنشر مجانًا والدفع بعد أول ٥ ردود،
+     فزرار «اطلب الدعوة» مش بيظهر في شاشة الحفظ. */
+  function payNow() {
+    var P = window.OM_PRICING;
+    return !P || P.model !== 'after5';
+  }
+
   function addButton() {
+    if (!payNow()) return;
     var body = document.getElementById('ed-body');
     if (!body) return;
     var ta = body.querySelector('textarea.ed-link');

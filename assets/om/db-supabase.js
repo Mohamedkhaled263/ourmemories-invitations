@@ -86,6 +86,10 @@
       });
     },
 
+    claimOrder: function (code, phone) {
+      return q(client.rpc('om_claim_order', { p_code: String(code || '').trim(), p_phone: OM.normPhone(phone) }));
+    },
+
     track: function (code, phone) {
       return q(client.rpc('om_track', { p_code: code, p_phone: OM.normPhone(phone) }));
     },
