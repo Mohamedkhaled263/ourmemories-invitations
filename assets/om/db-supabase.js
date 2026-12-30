@@ -79,7 +79,7 @@
 
     attachReceipt: function (orderId, token, blob, name) {
       var path = orderId + '/' + Date.now() + '-' + (name || 'receipt.jpg').replace(/[^\w.\-]/g, '_');
-      var up = client.storage.from('receipts').upload(path, blob, { contentType: blob.type || 'image/jpeg', upsert: true });
+      var up = client.storage.from('receipts').upload(path, blob, { contentType: blob.type || 'image/jpeg', upsert: false });
       return up.then(function (r) {
         if (r.error) throw fail(r.error);
         return q(client.rpc('om_attach_receipt', { p_order: orderId, p_path: path, p_token: token || null }));
