@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14030A">
+<meta name="robots" content="noindex">
+<title>اطلب دعوتك — OUR MEMORIES</title>
+<link rel="stylesheet" href="../assets/om/ui.css">
+</head>
+<body>
+<div class="om-app">
+
+  <div class="om-top">
+    <span class="om-brand"><b>OUR MEMORIES</b></span>
+    <a class="om-btn om-btn--sm om-btn--ghost" href="../edit/" id="om-back-edit">رجوع للتعديل</a>
+  </div>
+
+  <div id="om-demo-note"></div>
+  <div id="om-banner" class="om-banner" hidden></div>
+
+  <div id="om-steps" class="om-tabs" style="gap:6px">
+    <span class="om-tab on" data-step="1">١ · الدعوة</span>
+    <span class="om-tab" data-step="2">٢ · بياناتك</span>
+    <span class="om-tab" data-step="3">٣ · الدفع</span>
+  </div>
+
+  <main id="om-main">
+    <div class="om-skel" style="height:340px"></div>
+    <div class="om-skel"></div>
+  </main>
+
+</div>
+<div id="om-toast-host"></div>
+
+<script src="../assets/om/config.js"></script>
+<script src="../assets/om/core.js"></script>
+<script src="../assets/om/vendor/supabase.js"></script>
+<script src="../assets/om/demo-seed.js"></script>
+<script src="../assets/om/db-supabase.js"></script>
+<script src="../assets/om/db-demo.js"></script>
+<script src="../assets/om/db.js"></script>
+<script src="../kit/assets/doc.js"></script>
+<script src="order.js"></script>
+</body>
+</html>
