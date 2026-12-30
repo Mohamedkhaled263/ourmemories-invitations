@@ -1,23 +1,77 @@
-# Fix package — editor sheets (text sheet going blank, edits not coming back)
+# OUR MEMORIES — دفعة المرحلة الأولى (٣٠ ديسمبر)
 
-Three files, replace as-is:
+## ١. إيه اللي في الدفعة
 
-- `kit/assets/editor.js` — text sheet rebuilt as a list + one section open at a time; the resume button wired up again.
-- `kit/assets/editor.css` — sheet body scrolls inside the sheet; styles for the new list rows; veil no longer uses backdrop-filter.
-- `kit/assets/invite.js` — only one music pill exists at a time.
+**صفحة رئيسية جديدة بالكامل** — مبنية على نفس منطق مواقع الدعوات الجاهزة، بتصميمنا وكلامنا:
+أول شاشة فيها إيه الخدمة ولمين وبكام، ظرف حقيقي بيتسحب بالصوت، بعدها التلات خطوات،
+بعدها التصميمات، بعدها السعر، بعدها الأسئلة، وبعدها فوتر كامل.
 
-Nothing else changes. No schema, no links, no templates touched.
+**هيدر واحد في كل صفحة** (ثابت فوق): اللوجو، الرئيسية / التصميمات / الأسعار / اطلب دعوة / حسابي،
+وزرار «ابدأ دلوقتي». على الموبايل فيه زرار قائمة بيفتح قائمة كاملة، مش صف مضغوط.
 
-## What was wrong
-1. The text sheet rendered all 9 sections' fields in one 8,349px scroll container. The sheet body stopped painting once the content passed a few hundred pixels, so the sheet looked empty while the fields were there.
-2. The "افتح آخر دعوة عدّلتها" button called a boolean instead of a function (`showStart(resume)` vs `showStart(!!saved, fn)`), so reopening a saved invitation threw and showed nothing. Edits were saved all along; nothing could load them back.
+**صفحات جديدة:** `/designs/` (التصميمات العشرة)، `/pricing/` (الأسعار)، `/faq/` (الأسئلة)،
+والصفحات القانونية `/terms/` `/privacy/` `/refund/` بقت بنفس الهيدر والفوتر ومعاها breadcrumb
+وزرار رجوع.
 
-## What it does now
-- الكلام والأفكار opens a list: أسماء العروسين، التاريخ والمكان، then one line per section showing what it says now.
-- Tapping a line opens just that section; "‹ كل الأقسام" goes back; reorder and delete live at the bottom of the section they belong to.
-- Values save on every keystroke and come back after closing the browser and reopening the editor.
+**قاعدة السعر واحدة:** الموديل بقى: التصميم والنشر وأول ٥ ردود مجانًا، وبعدها دفعة واحدة
+من ١٥٠ لـ ٢٥٠ جنيه حسب المناسبة. الجملة دي بتتكتب من ملف واحد (`assets/om/pricing.js`)
+فبتظهر بنفس الكلام في الرئيسية والأسعار والأسئلة والشروط وشاشة الحفظ في المحرر.
 
-## Test on the phone in two minutes
-1. Open /edit/, pick a design, open الكلام والأفكار — you see the list, readable.
-2. Tap أسماء العروسين, change the name, close the sheet: the invitation behind shows the new name.
-3. Reload the page, tap "افتح آخر دعوة عدّلتها": the name is still there.
+## ٢. ملفات جديدة
+
+```
+index.html                     (اتبدلت — الصفحة الرئيسية الجديدة)
+assets/om/site.css             شكل الموقع كله (هيدر، فوتر، أقسام، صفحات داخلية)
+assets/om/site.js              القائمة، الظرف والصوت، رقم الدعم، السعر
+assets/om/pricing.js           السعر والقاعدة من مكان واحد
+assets/om/og.png               صورة المشاركة على واتساب (١٢٠٠×٦٣٠)
+designs/index.html             صفحة التصميمات العشرة
+pricing/index.html             صفحة الأسعار
+faq/index.html                 صفحة الأسئلة
+terms/index.html               الشروط (بشكل الموقع الجديد)
+privacy/index.html             الخصوصية
+refund/index.html              الاسترجاع
+templates/index.html           بقى تحويل لـ /designs/ (معلّم noindex)
+templates/thumbs/*.webp        صور التصميمات مضغوطة (٧٩ كيلو للعشرة بدل ٢.٤ ميجا)
+sitemap.xml
+supabase/migrations/2026-12-30-phase1.sql
+```
+
+## ٣. ملفات اتعدلت (بتستبدل اللي في الريبو)
+
+```
+index.html                     صفحة بيع جديدة (كانت جاليري)
+robots.txt                     قفل /dashboard/ /developer/ /account/ /order/ /admin/
+README-ADMIN.md                شيل بيانات الدخول التجريبية + قسم السعر والصفحة الجديدة
+kit/data/occasions.json        اتضافت مناسبة «حنة» (بقت ٩)
+kit/assets/editor.js           زرار «شاركيها على واتساب» + اللينك الطويل اتخبى + دعم ?occ= + عنوان الشيت عربي
+edit/index.html                شرائح المحرر بقت عربي بس (شيل Save/Occasion/…) + تحميل pricing.js
+assets/om/editor-hook.js       زرار «اطلب الدعوة» بيختفي في الموديل الجديد
+assets/om/db-supabase.js       claimOrder (ربط طلب قديم بحسابها)
+assets/om/db-demo.js           نفس الحاجة في الوضع التجريبي + أرقام وهمية
+assets/om/demo-seed.js         أرقام الدفع والدعم بقت placeholders
+account/account.js             نص واضح عن ربط الطلبات + زرار «ضيفي الطلب ده لحسابي»
+```
+
+## ٤. ملفات لازم تتشال من الريبو
+
+```
+01-burgundy-gold.png  02-ivory-rose.png  03-emerald-gold.png  04-midnight-silver.png
+05-terracotta-sand.png  06-noir-gold.png  07-sage-ivory.png  08-dusty-blue.png
+09-marble-gold.png  10-kraft-wax.png
+```
+(كانت صور الجاليري القديم، وبدلها `templates/thumbs/*.webp`. مفيش حاجة في الموقع بتشاور عليها.)
+
+## ٥. SQL لازم يتشغّل مرة واحدة
+
+`supabase/migrations/2026-12-30-phase1.sql` في Supabase → SQL Editor:
+- بيضيف مناسبتين ناقصتين في جدول `occasions`: `henna` (حنة) و `aqd` (عقد قران).
+- بيعمل دالة `om_claim_order` اللي بتربط طلب قديم بحساب صاحبته (بشرط الكود + الرقم + إنها داخلة).
+
+## ٦. اختبار دقيقتين على الموبايل
+
+1. افتح `/` — لازم تشوف العنوان والسعر و«ابدأ دلوقتي» من غير ما تنزل.
+2. اسحب الظرف لفوق — الكارت يطلع، ورد يقع، وصوت خفيف.
+3. دوس «ابدأ دلوقتي» → اختار مناسبة → عدّل اسم → «حفظ» → «شاركيها على واتساب».
+4. من أي صفحة: زرار القائمة فوق شمال → التنقل شغال، والصفحة الحالية معلّمة.
+5. افتح `/pricing/` و`/` — نفس جملة السعر بنفس الكلام.

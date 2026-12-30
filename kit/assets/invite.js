@@ -444,6 +444,11 @@
     if (mode === 'silent') return;
     var btn = el('button', 'inv-music', '<span class="inv-dot"></span><span id="inv-music-label">' + esc((d.music && d.music.labelAr) || 'music') + '</span>');
     btn.type = 'button'; btn.setAttribute('aria-pressed', 'false');
+    /* one pill only: the editor repaints on every edit, and each repaint used to
+       leave its pill behind - dozens of stacked fixed layers over the page */
+    Array.prototype.forEach.call(document.querySelectorAll('.inv-music'), function (n) {
+      if (n.parentNode) n.parentNode.removeChild(n);
+    });
     document.body.appendChild(btn);
     var ctx = null, timer = null, on = false, audio = null;
     btn.addEventListener('click', function () {

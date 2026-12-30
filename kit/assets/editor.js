@@ -538,16 +538,134 @@
     touch();
   }
 
+  /* The text sheet is a list, not one long scroll.
+     Two reasons: 80 fields in one scroller is unusable on a phone, and the
+     content grew to ~8300px, past what the browser can paint as one layer -
+     which is why the sheet went blank while she was typing. One section opens
+     at a time now, so the sheet body stays a few hundred pixels tall. */
   function sheetText(body) {
+    var view = null;                     // null = the list; otherwise the section being edited
     renderText();
+
     function renderText() {
       body.innerHTML = '';
+      body.scrollTop = 0;
+      var sh = document.getElementById('ed-sheet');
+      if (sh) sh.scrollTop = 0;
+      if (view) renderEditor(view); else renderList();
+    }
+
+    function renderList() {
       var intro = document.createElement('p');
       intro.className = 'ed-hint';
-      intro.textContent = 'كل حاجة مكتوبة في الدعوة بتتعدل من هنا. الأقسام اللي تحت هي اللي الضيف بيشوفها، بالترتيب ده.';
+      intro.textContent = 'اختار اللي عايز تعدله. الأقسام دي هي اللي الضيف بيشوفها، وبالترتيب اللي تحت ده.';
       body.appendChild(intro);
 
-      /* names */
+      body.appendChild(navRow('أسماء العروسين', [get('couple.groom.ar'), get('couple.bride.ar')].filter(Boolean).join(' و '),
+        function () { view = 'names'; renderText(); }));
+      body.appendChild(navRow('التاريخ والمكان', [(state.doc.event || {}).dateAr, (state.doc.venue || {}).nameAr].filter(Boolean).join(' · '),
+        function () { view = 'when'; renderText(); }));
+
+      (state.doc.layout || []).forEach(function (id, i) {
+        body.appendChild(navRow(SEC[id] || id, sectionSummary(id),
+          function () { view = 'sec:' + id; renderText(); }));
+      });
+
+      /* add an idea */
+      var missing = ADDABLE.filter(function (id) { return (state.doc.layout || []).indexOf(id) < 0; });
+      if (missing.length) {
+        var g2 = group('ضيف فكرة');
+        var r3 = document.createElement('div'); r3.className = 'ed-row'; r3.style.flexWrap = 'wrap';
+        missing.forEach(function (id) {
+          var b = btn('+ ' + (SEC[id] || id), function () {
+            seed(id);
+            state.doc.layout.push(id); touch(); renderText(); toast('اتضاف ' + (SEC[id] || id));
+          });
+          b.style.flex = '1 1 45%';
+          r3.appendChild(b);
+        });
+        g2.appendChild(r3);
+        body.appendChild(g2);
+      }
+    }
+
+    function renderEditor(key) {
+      var head = document.createElement('div');
+      head.className = 'ed-editor-head';
+      var back = btn('‹ كل الأقسام', function () { view = null; renderText(); }, 'ed-back');
+      head.appendChild(back);
+      body.appendChild(head);
+
+      if (key === 'names') {
+        body.appendChild(namesGroup());
+      } else if (key === 'when') {
+        body.appendChild(whenGroup());
+      } else {
+        var id = key.replace(/^sec:/, '');
+        var g = group(SEC[id] || id);
+        buildSection(g, id);
+        body.appendChild(g);
+        body.appendChild(orderGroup(id));
+      }
+    }
+
+    /* reorder and remove belong to the section itself, not to the list:
+       one set of big buttons instead of a strip of tiny ones on every line */
+    function orderGroup(id) {
+      var g = group('ترتيب القسم');
+      var row = document.createElement('div');
+      row.className = 'ed-row';
+      var i = function () { return (state.doc.layout || []).indexOf(id); };
+      row.appendChild(btn('↑ فوق', function () { move(i(), -1); }, 'ed-btn'));
+      row.appendChild(btn('↓ تحت', function () { move(i(), 1); }, 'ed-btn'));
+      g.appendChild(row);
+      g.appendChild(btn('✕ احذف القسم', function () {
+        state.doc.layout.splice(i(), 1);
+        view = null; touch(); renderText();
+        toast('اتشال — تقدر ترجّعه من «ضيف فكرة»');
+      }, 'ed-btn ed-btn--wide'));
+      return g;
+    }
+
+    /* one line per section: what it says now, and a way in */
+    function navRow(title, sub, fn, tools) {
+      var row = document.createElement('div');
+      row.className = 'ed-nav-row';
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'ed-nav';
+      var t = document.createElement('span');
+      t.className = 'ed-nav-t'; t.textContent = title;
+      b.appendChild(t);
+      if (sub) {
+        var s = document.createElement('span');
+        s.className = 'ed-nav-s'; s.textContent = sub;
+        b.appendChild(s);
+      }
+      var c = document.createElement('b');
+      c.textContent = '‹';
+      b.appendChild(c);
+      b.addEventListener('click', fn);
+      row.appendChild(b);
+      if (tools) row.appendChild(tools);
+      return row;
+    }
+
+    function sectionSummary(id) {
+      var d = state.doc;
+      if (id === 'cover') return get('copy.greetingAr') || '';
+      if (id === 'names') return get('copy.honorAr') || '';
+      if (id === 'details') return [get('venue.nameAr'), get('event.dateAr')].filter(Boolean).join(' · ');
+      if (id === 'countdown') return get('copy.countdownTitleAr') || '';
+      if (id === 'schedule') return (d.schedule || []).map(function (s) { return s.titleAr; }).filter(Boolean).join(' · ');
+      if (id === 'photos') return (d.photos || []).length + ' صورة';
+      if (id === 'story') return (d.story && d.story.titleAr) || '';
+      if (id === 'verse') return (d.verse && d.verse.sourceAr) || '';
+      if (id === 'guestinfo') return (d.guestInfo && d.guestInfo.titleAr) || '';
+      if (id === 'rsvp') return get('rsvp.titleAr') || '';
+      return '';
+    }
+
+    function namesGroup() {
       var gn = group('الأسماء');
       var r1 = document.createElement('div'); r1.className = 'ed-row';
       var w1 = document.createElement('div'); w1.style.flex = '1';
@@ -566,11 +684,13 @@
       r2.appendChild(w4);
       gn.appendChild(r2);
       gn.appendChild(field('الحروف اللي على الخاتم أو المونوجرام', 'couple.monogram', { ph: 'A&S' }));
-      body.appendChild(gn);
+      return gn;
+    }
 
-      /* when and where */
+    function whenGroup() {
       var dt = group('الموعد والمكان');
-      var cur = new Date(state.doc.event.dateISO || Date.now());
+      var ev = state.doc.event || (state.doc.event = {});
+      var cur = new Date(ev.dateISO || Date.now());
       var row = document.createElement('div'); row.className = 'ed-row';
       var dW = document.createElement('div'); dW.className = 'ed-field';
       dW.innerHTML = '<label>التاريخ</label>';
@@ -596,38 +716,7 @@
       dt.appendChild(field('المكان', 'venue.nameAr'));
       dt.appendChild(field('العنوان', 'venue.addressAr'));
       dt.appendChild(field('لينك الخريطة', 'venue.mapUrl', { ltr: true }));
-      body.appendChild(dt);
-
-      /* sections */
-      (state.doc.layout || []).forEach(function (id, i) {
-        var tools = document.createElement('span');
-        tools.appendChild(mini('↑', function () { move(i, -1); }, i === 0));
-        tools.appendChild(mini('↓', function () { move(i, 1); }, i === state.doc.layout.length - 1));
-        tools.appendChild(mini('✕', function () {
-          state.doc.layout.splice(i, 1); touch(); renderText();
-          toast('اتشال — تقدر ترجّعه من تحت');
-        }));
-        var g = group(SEC[id] || id, tools);
-        buildSection(g, id);
-        body.appendChild(g);
-      });
-
-      /* add an idea */
-      var missing = ADDABLE.filter(function (id) { return (state.doc.layout || []).indexOf(id) < 0; });
-      if (missing.length) {
-        var g2 = group('ضيف فكرة');
-        var r3 = document.createElement('div'); r3.className = 'ed-row'; r3.style.flexWrap = 'wrap';
-        missing.forEach(function (id) {
-          var b = btn('+ ' + (SEC[id] || id), function () {
-            seed(id);
-            state.doc.layout.push(id); touch(); renderText(); toast('اتضاف ' + (SEC[id] || id));
-          });
-          b.style.flex = '1 1 45%';
-          r3.appendChild(b);
-        });
-        g2.appendChild(r3);
-        body.appendChild(g2);
-      }
+      return dt;
     }
 
     function seed(id) {
@@ -892,7 +981,7 @@
   }
 
   /* ---------- boot ---------- */
-  function showStart(resume) {
+  function showStart(resume, onResume) {
     $('#ed-start').hidden = false;
     $('#ed-bar').hidden = true;
     var grid = $('#ed-occs');
@@ -909,7 +998,7 @@
     };
     var r = $('#ed-start-resume');
     r.hidden = !resume;
-    r.onclick = function () { resume(); };
+    r.onclick = onResume || function () { };
   }
 
   function start(o) {
