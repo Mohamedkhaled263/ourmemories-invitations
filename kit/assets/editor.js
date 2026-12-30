@@ -21,6 +21,28 @@
   };
   var ADDABLE = ['verse', 'photos', 'story', 'guestinfo', 'schedule', 'countdown'];
 
+  var SAMPLE = {
+    wedding: 'أحمد وسارة', katb: 'أحمد وسارة', engagement: 'أحمد وسارة',
+    sebou: 'يوسف', birthday: 'يوسف', graduation: 'منة', opening: 'دار القهوة'
+  };
+  var SAMPLE_DATE = 'الجمعة ١٢ يونيو';
+
+  function miniCard(o) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'ed-occ';
+    var bg = (o.backgrounds && o.backgrounds.cover) || 'cover-aisle.webp';
+    var pal = o.palette || {};
+    b.innerHTML =
+      '<span class="ed-art" style="background-image:url(\'' + KIT + 'assets/bg/' + bg + '\');' +
+        '--mini-accent:' + (pal.accent || '#C8A24A') + ';--mini-accent2:' + (pal.accent2 || '#F0DCA2') + '">' +
+        '<span class="ed-art-frame"></span>' +
+        '<span class="ed-art-names">' + (SAMPLE[o.id] || o.nameAr) + '</span>' +
+        '<span class="ed-art-date">' + SAMPLE_DATE + '</span>' +
+      '</span>' +
+      '<b>' + o.nameAr + '</b>';
+    return b;
+  }
+
   var BGS = [
     { f: 'cover-aisle.webp', n: 'ممر الفرح' },
     { f: 'cover-hall.webp', n: 'قاعة' },
@@ -359,6 +381,15 @@
     g2.appendChild(n2);
     body.appendChild(g2);
 
+    var g3 = group('السعر');
+    var pr = document.createElement('p');
+    pr.className = 'ed-note';
+    pr.style.opacity = '.85';
+    pr.textContent = 'الدعوة كاملة بـ ' + PRICE_AR + '. الدفع فودافون كاش أو إنستاباي على ' + PAY_NUMBER +
+      '، وبعد التحويل بنبعتلك كود التفعيل.';
+    g3.appendChild(pr);
+    body.appendChild(g3);
+
     D.encode(state.doc).then(function (packed) {
       var base = KIT + 'templates/01-burgundy-gold/index.html';
       var link = base + '#d=' + packed;
@@ -671,6 +702,74 @@
     }
   }
 
+  /* ---------- the three free opens, then the lock ---------- */
+  /* ---------- the free-open gate: built, tested, and OFF ----------
+     Turn it on by setting enabled to true (or by opening the editor with ?gate=1).
+     freeOpens is how many times she may open the editor before the lock appears. */
+  var GATE = { enabled: false, freeOpens: 3, priceAr: '٢٠٠ جنيه', payNumber: '01012814869' };
+  if (location.search.indexOf('gate=1') > -1) GATE.enabled = true;
+
+  var OPEN_KEY = 'inv:opens', PAID_KEY = 'inv:paid';
+  var PRICE_AR = GATE.priceAr;
+  var PAY_NUMBER = GATE.payNumber;
+
+  function bumpOpens() {
+    var n = 0;
+    try { n = (+localStorage.getItem(OPEN_KEY) || 0) + 1; localStorage.setItem(OPEN_KEY, n); } catch (e) { }
+    return n;
+  }
+  function isPaid() { try { return localStorage.getItem(PAID_KEY) === '1'; } catch (e) { return false; } }
+  function unlockCode(id) {
+    var h = 2166136261 >>> 0, s2 = String(id || 'invite') + 'OM2027', i;
+    for (i = 0; i < s2.length; i++) { h ^= s2.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return h.toString(36).toUpperCase().slice(-6);
+  }
+
+  function showLock(doc) {
+    var box = $('#ed-start');
+    box.hidden = false;
+    $('#ed-bar').hidden = true;
+    var wrap = document.createElement('div');
+    wrap.className = 'ed-lock';
+    wrap.innerHTML =
+      '<div class="ed-lock-kicker">OUR MEMORIES</div>' +
+      '<h2>خلصت الـ' + GATE.freeOpens + ' مرات المجانية</h2>' +
+      '<p>دعوتك محفوظة زي ما هي. عشان تفتحها وتاخد اللينك النهائي، الدعوة بـ <b>' + PRICE_AR + '</b>:</p>' +
+      '<ul class="ed-lock-list">' +
+      '<li>لينك واحد تشيليه على واتساب</li>' +
+      '<li>تعديلات لحد يوم الفرح</li>' +
+      '<li>ردود الضيوف توصل على واتسابك</li></ul>' +
+      '<div class="ed-lock-pay">' +
+      '<span>فودافون كاش أو إنستاباي</span><b dir="ltr">' + PAY_NUMBER + '</b></div>' +
+      '<a class="ed-start-cta" id="ed-lock-wa" target="_blank" rel="noopener">بعد التحويل، ابعتيلنا على واتساب</a>' +
+      '<div class="ed-lock-code"><label>عندك كود التفعيل؟</label>' +
+      '<div class="ed-row"><input id="ed-code" type="text" dir="ltr" placeholder="XXXXXX">' +
+      '<button class="ed-btn ed-btn--solid" id="ed-code-go">فعّلي</button></div>' +
+      '<span class="ed-lock-err" id="ed-code-err"></span></div>' +
+      '<p class="ed-lock-honest">العدّ محفوظ في المتصفح ده. لو مسحتي بيانات الموقع هيرجع من الأول، إحنا بنعتمد على كلمتك.</p>';
+    box.innerHTML = '';
+    box.appendChild(wrap);
+
+    D.encode(doc || {}).then(function (packed) {
+      var pub = KIT + 'templates/01-burgundy-gold/index.html#d=' + packed;
+      var msg = 'عايزة أفعّل دعوتي على OUR MEMORIES. اللينك: ' + pub;
+      $('#ed-lock-wa').href = 'https://wa.me/2' + PAY_NUMBER.replace(/^0/, '') + '?text=' + encodeURIComponent(msg);
+    });
+
+    $('#ed-code-go').addEventListener('click', function () {
+      var v = ($('#ed-code').value || '').trim().toUpperCase();
+      if (v && v === unlockCode(doc && doc.id)) {
+        try { localStorage.setItem(PAID_KEY, '1'); } catch (e) { }
+        box.hidden = true;
+        $('#ed-bar').hidden = false;
+        begin(doc || state.doc);
+        toast('اتفتحت — بالتوفيق');
+      } else {
+        $('#ed-code-err').textContent = 'الكود مش مظبوط. راجعيه أو ابعتيلي على واتساب.';
+      }
+    });
+  }
+
   /* ---------- boot ---------- */
   function showStart(resume) {
     $('#ed-start').hidden = false;
@@ -678,12 +777,15 @@
     var grid = $('#ed-occs');
     grid.innerHTML = '';
     state.occasions.forEach(function (o) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = 'ed-occ';
-      b.innerHTML = '<b dir="ltr">' + o.nameEn + ' | ' + o.nameAr + '</b><span>' + (o.typeAr || '') + '</span>';
+      var b = miniCard(o);
       b.addEventListener('click', function () { start(o); });
       grid.appendChild(b);
     });
+    var begin = $('#ed-begin');
+    if (begin) begin.onclick = function () {
+      var y = grid.getBoundingClientRect().top + window.scrollY - 24;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    };
     var r = $('#ed-start-resume');
     r.hidden = !resume;
     r.onclick = function () { resume(); };
@@ -715,7 +817,13 @@
       state.occasions = o.occasions || o;
       var saved = D.load();
       D.fromHash().then(function (hd) {
-        if (hd) { begin(hd); return; }
+        var opens = bumpOpens();
+        var locked = GATE.enabled && opens > GATE.freeOpens && !isPaid();
+        if (hd) {
+          if (locked) { showLock(hd); return; }
+          begin(hd); return;
+        }
+        if (locked) { showLock(saved || null); return; }
         showStart(!!saved, function () { begin(saved); });
       });
     }).catch(function () {

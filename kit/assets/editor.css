@@ -106,7 +106,7 @@ body.ed .inv-music{bottom:var(--ed-h)}
   font-size:12.5px;text-decoration:underline;cursor:pointer;opacity:.9}
 
 /* toast */
-.ed-toast{position:fixed;left:50%;bottom:calc(var(--ed-h) + 16px);transform:translate(-50%,10px);
+.ed-toast{position:fixed;left:50%;bottom:calc(var(--ed-h) + 62px);transform:translate(-50%,10px);
   background:rgba(20,4,9,.95);border:1px solid rgba(200,162,74,.55);color:#F5E7C6;padding:10px 16px;
   border-radius:999px;font-family:'Noto Naskh Arabic',serif;font-size:12.5px;z-index:100;opacity:0;
   pointer-events:none;transition:opacity .25s,transform .25s}
@@ -124,3 +124,54 @@ body.ed .inv-sec:not(.inv-cover){opacity:1!important;transform:none!important}
   text-transform:uppercase;color:#C8A24A;opacity:.9;line-height:1}
 .ed-chip span{font-size:11px;line-height:1.1}
 .ed-chip--save b{color:#3A1D06;font-weight:700}
+
+/* ---------- the first screen: a finished invitation first, the choice second ---------- */
+.ed-start{padding:18px 16px 44px}
+.ed-start-in{max-width:420px}
+.ed-hero{position:relative;width:100%;max-width:326px;margin:0 auto;aspect-ratio:390/600;overflow:hidden;
+  border-radius:18px;border:1px solid rgba(200,162,74,.35);box-shadow:0 26px 60px -30px #000;
+  background:#1B0409}
+.ed-hero iframe{position:absolute;top:-26px;left:50%;width:390px;height:844px;border:0;
+  transform:translateX(-50%) scale(.836);transform-origin:top center;pointer-events:none}
+.ed-hero::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(15,3,8,.72))}
+.ed-hero-line{text-align:center;font-size:14px;line-height:1.9;margin:16px 6px 10px;color:#F3E6CB}
+.ed-start-cta{display:block;width:100%;max-width:326px;margin:0 auto 12px;padding:15px 20px;border:0;
+  border-radius:999px;background:linear-gradient(180deg,#F2DFAA,#C8A24A);color:#2A1004;font-family:inherit;
+  font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 14px 30px -18px rgba(200,162,74,.9)}
+.ed-hero-sub{text-align:center;font-size:12px;line-height:1.95;opacity:.62;margin:0 8px 18px}
+.ed-occs{grid-template-columns:1fr 1fr;gap:12px}
+.ed-occ{padding:0;overflow:hidden;background:rgba(255,253,248,.03);display:block;text-align:center}
+.ed-art{position:relative;display:block;width:100%;aspect-ratio:3/4;overflow:hidden;
+  background:var(--mini-bg,#2A0710) center/cover no-repeat}
+.ed-mini::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(10,2,6,.10),rgba(10,2,6,.62))}
+.ed-art-frame{position:absolute;inset:7px;border:1px solid var(--mini-accent,rgba(200,162,74,.7));opacity:.75;z-index:2}
+.ed-art-names{position:absolute;z-index:3;left:8px;right:8px;top:50%;transform:translateY(-58%);
+  text-align:center;font-family:'Noto Naskh Arabic','Amiri',serif;font-size:15px;line-height:1.35;
+  color:var(--mini-accent2,#F6E6B4);text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.ed-art-date{position:absolute;z-index:3;left:8px;right:8px;bottom:9px;text-align:center;font-size:9.5px;
+  letter-spacing:.04em;color:#F6E9CF;opacity:.9;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.ed-occ b{display:block;padding:8px 6px 9px;text-align:center;font-size:12.5px;font-weight:400;
+  color:#EBD9B4;background:rgba(12,2,6,.5)}
+.ed-occ[aria-pressed="true"]{border-color:var(--ed-gold)}
+
+/* ---------- the lock: a price and a way to pay, not a wall ---------- */
+.ed-lock{max-width:400px;margin:0 auto;text-align:center;padding:8px 4px 30px}
+.ed-lock-kicker{font-family:'Noto Serif Display',Georgia,serif;font-size:10px;letter-spacing:.34em;color:var(--ed-gold);margin-bottom:14px}
+.ed-lock h2{font-size:21px;font-weight:400;color:#F5E7C6;margin:0 0 12px}
+.ed-lock p{font-size:13px;line-height:1.95;opacity:.82;margin:0 0 14px}
+.ed-lock p b{color:var(--ed-gold);font-size:15px}
+.ed-lock-list{list-style:none;padding:0;margin:0 0 18px;font-size:13px;line-height:2.1;opacity:.85}
+.ed-lock-list li::before{content:"◆";color:var(--ed-gold);font-size:8px;margin-inline-end:8px;vertical-align:middle}
+.ed-lock-pay{display:flex;flex-direction:column;gap:4px;padding:14px;border:1px solid rgba(200,162,74,.4);
+  border-radius:12px;background:rgba(200,162,74,.07);margin-bottom:16px}
+.ed-lock-pay span{font-size:11.5px;opacity:.7}
+.ed-lock-pay b{font-family:'Noto Serif Display',Georgia,serif;font-size:20px;color:#F5E7C6;letter-spacing:.08em}
+.ed-lock .ed-start-cta{display:block;text-decoration:none;margin-bottom:20px}
+.ed-lock-code{text-align:right;margin-bottom:14px}
+.ed-lock-code label{display:block;font-size:11.5px;opacity:.7;margin-bottom:6px}
+.ed-lock-code input{flex:1;background:rgba(255,253,248,.05);border:1px solid rgba(200,162,74,.3);
+  border-radius:8px;padding:11px;color:#F7EBD3;font-family:inherit;font-size:15px;letter-spacing:.2em;text-align:center}
+.ed-lock-err{display:block;margin-top:8px;font-size:11.5px;color:#E8A79B;min-height:14px}
+.ed-lock-honest{font-size:10.5px;line-height:1.9;opacity:.45;margin-top:6px}

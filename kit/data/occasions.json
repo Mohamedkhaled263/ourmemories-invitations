@@ -255,6 +255,7 @@
         "cover",
         "names",
         "details",
+        "verse",
         "countdown",
         "schedule",
         "photos",
@@ -353,22 +354,22 @@
           }
         ],
         "guestInfo": {
-          "titleAr": "قبل ما تيجي",
+          "titleAr": "تفاصيل العقد",
           "items": [
+            {
+              "icon": "ring",
+              "titleAr": "المأذون",
+              "textAr": "الشيخ محمد عبد الله، وبعده دعاء وخروج مباشر."
+            },
+            {
+              "icon": "people",
+              "titleAr": "الشهود",
+              "textAr": "الشهود من الأهل، وبنشكر كل من شرفنا."
+            },
             {
               "icon": "dress",
               "titleAr": "الزي",
               "textAr": "لبس رسمي محتشم، والألوان الهادية هي الأجمل في اليوم ده."
-            },
-            {
-              "icon": "clock",
-              "titleAr": "الميعاد",
-              "textAr": "الوصول قبل ٦:٣٠ عشان تدركوا كتب الكتاب من أوله."
-            },
-            {
-              "icon": "parking",
-              "titleAr": "الباركينج",
-              "textAr": "باركينج القاعة متاح، والمدخل من شارع الجيش."
             }
           ]
         },
@@ -413,147 +414,10 @@
           "shareAr": "شارك الدعوة",
           "copiedAr": "تم نسخ الرابط",
           "shareTitleAr": "كتب كتاب أحمد وسارة"
-        }
-      }
-    },
-    {
-      "id": "aqd",
-      "nameAr": "عقد قران",
-      "nameEn": "Aqd Quran",
-      "typeAr": "دعوة عقد قران",
-      "eyebrowEn": "NIKAH INVITATION",
-      "palette": {
-        "bg": "#04211B",
-        "bg2": "#0C4A3A",
-        "surface": "#F4EFE2",
-        "surface2": "#FBF7EC",
-        "ink": "#12281F",
-        "inkSoft": "#4C6157",
-        "accent": "#C9A227",
-        "accent2": "#E8D48A"
-      },
-      "layout": [
-        "cover",
-        "names",
-        "details",
-        "verse",
-        "countdown",
-        "guestinfo",
-        "rsvp"
-      ],
-      "backgrounds": {
-        "cover": "cover-hall.webp",
-        "names": "details-onyx.webp",
-        "details": "info-marble.webp",
-        "countdown": "countdown-bokeh.webp",
-        "guestinfo": "names-crystal.webp",
-        "rsvp": "rsvp-velvet.webp"
-      },
-      "music": {
-        "mode": "generated",
-        "mood": "quiet",
-        "labelAr": "موسيقى"
-      },
-      "doc": {
-        "couple": {
-          "groom": {
-            "ar": "أحمد",
-            "en": "Ahmed"
-          },
-          "bride": {
-            "ar": "سارة",
-            "en": "Sara"
-          },
-          "monogram": "A&S"
         },
-        "event": {
-          "type": "aqd",
-          "dateISO": "2027-05-21T17:00:00+02:00",
-          "dateAr": "الجمعة ٢١ مايو ٢٠٢٧",
-          "dateEn": "Friday · 21 May 2027",
-          "timeAr": "العقد بعد صلاة العصر",
-          "dateShort": "21 · 05 · 2027",
-          "invitationTypeAr": "عقد قران",
-          "invitationTypeEn": "NIKAH"
-        },
-        "venue": {
-          "nameAr": "مسجد الرحمة",
-          "nameEn": "Al Rahma Mosque",
-          "addressAr": "المعادي، القاهرة",
-          "mapUrl": "https://www.google.com/maps/search/?api=1&query=Al+Rahma+Mosque+Maadi+Cairo"
-        },
-        "schedule": [],
-        "rsvp": {
-          "whatsapp": "",
-          "maxGuests": 3,
-          "deadlineAr": "١٥ مايو"
-        },
-        "photos": [],
         "verse": {
           "textAr": "﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾",
           "sourceAr": "سورة الروم · الآية ٢١"
-        },
-        "guestInfo": {
-          "titleAr": "تفاصيل العقد",
-          "items": [
-            {
-              "icon": "ring",
-              "titleAr": "المأذون",
-              "textAr": "الشيخ محمد عبد الله، وبعده دعاء وخروج مباشر."
-            },
-            {
-              "icon": "people",
-              "titleAr": "الشهود",
-              "textAr": "الشهود من الأهل، وبنشكر كل من شرفنا."
-            },
-            {
-              "icon": "clock",
-              "titleAr": "الوقت",
-              "textAr": "الحضور قبل الميعاد بربع ساعة، العقد بيبدأ في وقته."
-            }
-          ]
-        },
-        "copy": {
-          "greetingAr": "بسم الله، وبكل الحب",
-          "inviteLineAr": "ندعوكم لحضور عقد قراننا",
-          "honorAr": "يتشرفان بدعوتكم",
-          "openCtaAr": "افتح الدعوة",
-          "scrollHintAr": "أو اسحب لأسفل",
-          "detailsTitleAr": "الزمان والمكان",
-          "timeLabelAr": "الزمان",
-          "venueLabelAr": "المكان",
-          "mapCtaAr": "افتح الخريطة",
-          "countdownTitleAr": "باقي على العقد",
-          "countdownUnitsAr": [
-            "يوم",
-            "ساعة",
-            "دقيقة",
-            "ثانية"
-          ],
-          "countdownNoteAr": "دعواتكم هي اللي بتكمّل الفرح.",
-          "scheduleTitleAr": "ترتيب اليوم",
-          "photosTitleAr": "صور",
-          "rsvpTitleAr": "تأكيد الحضور",
-          "nameLabelAr": "الاسم",
-          "namePlaceholderAr": "اكتب اسمك",
-          "attendQAr": "هل ستحضر العقد؟",
-          "yesAr": "سأحضر",
-          "noAr": "أعتذر",
-          "guestsLabelAr": "عدد الأشخاص",
-          "messageLabelAr": "دعوة (اختياري)",
-          "messagePlaceholderAr": "ربنا يتمم بخير",
-          "submitAr": "أرسل التأكيد",
-          "thanksTitleAr": "تم استلام تأكيدك",
-          "thanksYesAr": "شكراً {name}، سجلنا حضور {n} أفراد.",
-          "thanksNoAr": "شكراً {name}، وصلنا اعتذارك.",
-          "thanksSubAr": "ربنا يجمعنا على خير.",
-          "brandAr": "OUR MEMORIES"
-        },
-        "actions": {
-          "calendarAr": "أضف إلى التقويم",
-          "shareAr": "شارك الدعوة",
-          "copiedAr": "تم نسخ الرابط",
-          "shareTitleAr": "عقد قران أحمد وسارة"
         }
       }
     },

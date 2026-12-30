@@ -80,18 +80,18 @@
     sec.id = 'cover';
     sec.appendChild(el('div', 'inv-frame'));
     var inner = el('div', 'inv-cover-inner');
-    inner.appendChild(el('div', 'inv-crest', esc(monogram)));
     var copy = el('div', 'inv-cover-copy');
-    copy.appendChild(el('span', null, esc(c.greetingAr)));
-    copy.appendChild(el('p', null, esc(c.inviteLineAr)));
+    copy.appendChild(el('span', 'inv-cover-greet', esc(c.greetingAr)));
+    copy.appendChild(el('div', 'inv-cover-names', namesHtml(d, 'ar')));
+    if (d.event && d.event.dateAr) copy.appendChild(el('div', 'inv-cover-date', esc(d.event.dateAr)));
     inner.appendChild(copy);
 
     var stage = el('div', 'inv-stage');
     var reveal = el('div', 'inv-reveal');
     reveal.appendChild(el('div', 'inv-shine', '<i></i>'));
     reveal.appendChild(el('div', 'inv-eyebrow', esc((d.event && d.event.invitationTypeEn) || 'WEDDING INVITATION')));
+    reveal.appendChild(el('div', 'inv-rc-ar inv-rc-ar--lead', namesHtml(d, 'ar')));
     reveal.appendChild(el('div', 'inv-rc-names', namesHtml(d, 'en')));
-    reveal.appendChild(el('div', 'inv-rc-ar', namesHtml(d, 'ar')));
     reveal.appendChild(el('div', 'inv-orn', '<i></i><b>&#9670;</b><i></i>'));
     reveal.appendChild(el('div', 'inv-rc-date', esc(d.event.dateShort || '')));
     stage.appendChild(reveal);
@@ -118,7 +118,6 @@
       if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     inner.appendChild(open);
-    inner.appendChild(el('div', 'inv-hint', esc(c.scrollHintAr)));
     sec.appendChild(inner);
     root.appendChild(sec);
   }

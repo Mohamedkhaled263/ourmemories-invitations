@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>لوحة التحكم — OUR MEMORIES</title>
+<style>
+:root{--gold:#C8A24A;--gold2:#F0DCA2;--ink:#F4E7CE;--bg:#1B0409;--bg2:#2A0710;--line:rgba(200,162,74,.3)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#3E0A16,#1B0409 70%);color:var(--ink);
+  font-family:'Noto Naskh Arabic','Amiri',serif;min-height:100vh}
+a{color:var(--gold2)}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:20px;font-weight:400;color:var(--gold);margin:0 0 4px}
+.sub{font-size:12px;opacity:.55;margin:0 0 22px}
+h2{font-size:14px;font-weight:400;color:var(--gold);margin:30px 0 12px;display:flex;align-items:center;gap:10px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.card{border:1px solid var(--line);border-radius:10px;background:rgba(255,253,248,.03);overflow:hidden}
+.card .pad{padding:12px}
+.card b{display:block;font-weight:500;font-size:14px;color:var(--gold2)}
+.card span{display:block;font-size:11.5px;opacity:.6;margin-top:3px;line-height:1.7}
+.card .frame{aspect-ratio:390/620;background:#12030a;overflow:hidden;position:relative;border-bottom:1px solid var(--line)}
+.card iframe{position:absolute;top:0;left:50%;width:390px;height:844px;border:0;transform:translateX(-50%) scale(.56);transform-origin:top center}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:9px 0;border-bottom:1px dashed rgba(200,162,74,.18)}
+.kv:last-child{border-bottom:0}
+.kv span{opacity:.6}
+.kv b{color:var(--gold2);font-weight:500}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.thumbs a{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;text-decoration:none}
+.thumbs img{width:100%;display:block;aspect-ratio:1/1.25;object-fit:cover}
+.thumbs em{display:block;font-style:normal;font-size:10.5px;padding:5px 6px;opacity:.65;text-align:center}
+.login{max-width:340px;margin:12vh auto;padding:24px;border:1px solid var(--line);border-radius:14px;background:rgba(255,253,248,.03)}
+.login label{display:block;font-size:12px;opacity:.7;margin:12px 0 6px}
+.login input{width:100%;padding:12px;border-radius:8px;border:1px solid var(--line);background:rgba(255,253,248,.05);
+  color:var(--ink);font-family:inherit;font-size:15px}
+.login button{width:100%;margin-top:16px;padding:13px;border:0;border-radius:999px;font-family:inherit;font-size:15px;
+  font-weight:700;color:#2A1004;background:linear-gradient(180deg,var(--gold2),var(--gold));cursor:pointer}
+.err{color:#E8A79B;font-size:12px;min-height:16px;margin-top:10px}
+.hide{display:none!important}
+.note{font-size:11px;opacity:.45;line-height:1.9;margin-top:10px}
+</style>
+</head>
+<body>
+<div id="gate" class="login">
+  <h1 style="text-align:center">لوحة التحكم</h1>
+  <p class="sub" style="text-align:center">OUR MEMORIES · للمطوّر فقط</p>
+  <label for="u">اسم المستخدم</label>
+  <input id="u" autocomplete="username" dir="ltr">
+  <label for="p">كلمة السر</label>
+  <input id="p" type="password" autocomplete="current-password" dir="ltr">
+  <button id="go">دخول</button>
+  <div class="err" id="err"></div>
+  <p class="note">الحماية دي شاشة دخول في المتصفح. بتقفل على الزائر العادي، ومش بتمنع حد بيقرا كود الصفحة.</p>
+</div>
+
+<div id="panel" class="wrap hide">
+  <h1>لوحة التحكم</h1>
+  <p class="sub">كل حاجة في الموقع من شاشة واحدة · <a href="#" id="out">خروج</a></p>
+  <div id="content"></div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var SALT = 'e23c449f20dae1f5', USER = 'mohamed', HASH = 'ae1822a82b2d791eed20613f0093f877759f675058828f9e439aa6f20e723b6e';
+  var KEY = 'om:admin';
+  function sha(s){
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function(b){
+      return Array.prototype.map.call(new Uint8Array(b), function(x){ return ('0'+x.toString(16)).slice(-2); }).join('');
+    });
+  }
+  function unlock(){ document.getElementById('gate').classList.add('hide'); document.getElementById('panel').classList.remove('hide'); build(); }
+
+  document.getElementById('go').addEventListener('click', function(){
+    var u = document.getElementById('u').value.trim(), p = document.getElementById('p').value;
+    if (!u || !p) { document.getElementById('err').textContent = 'اكتب الاسم وكلمة السر'; return; }
+    sha(SALT + u + ':' + p).then(function(h){
+      if (u === USER && h === HASH) { sessionStorage.setItem(KEY, '1'); unlock(); }
+      else document.getElementById('err').textContent = 'الاسم أو كلمة السر غلط';
+    });
+  });
+  document.getElementById('p').addEventListener('keydown', function(e){ if (e.key === 'Enter') document.getElementById('go').click(); });
+  document.getElementById('out').addEventListener('click', function(e){ e.preventDefault(); sessionStorage.removeItem(KEY); location.reload(); });
+  if (sessionStorage.getItem(KEY) === '1') unlock();
+
+  function el(t,c,h){ var n=document.createElement(t); if(c)n.className=c; if(h!=null)n.innerHTML=h; return n; }
+
+  function build(){
+    var box = document.getElementById('content');
+    box.innerHTML = '';
+    fetch('../kit/data/occasions.json').then(function(r){ return r.json(); }).then(function(o){
+      var occ = o.occasions || o;
+
+      /* counts */
+      var counts = el('div','grid');
+      var rows = [
+        ['القوالب', 1], ['المناسبات', occ.length],
+        ['خلفيات', 9], ['صور الألبوم', 6],
+        ['أقسام ممكنة', 10]
+      ];
+      var c = el('div','card'); var pad = el('div','pad');
+      rows.forEach(function(r){ pad.appendChild(el('div','kv','<span>'+r[0]+'</span><b>'+r[1]+'</b>')); });
+      c.appendChild(pad); counts.appendChild(c);
+
+      var links = el('div','card'); var lp = el('div','pad');
+      [['المحرر','../edit/'],['الموقع','../kit/'],['قالب عنابي وذهبي','../kit/templates/01-burgundy-gold/index.html']]
+        .forEach(function(l){ lp.appendChild(el('div','kv','<span>'+l[0]+'</span><b><a href="'+l[1]+'" target="_blank">افتح</a></b>')); });
+      links.appendChild(lp); counts.appendChild(links);
+
+      var files = el('div','card'); var fp = el('div','pad');
+      [['occasions.json','../kit/data/occasions.json'],['ahmed-sara.json','../kit/data/ahmed-sara.json'],
+       ['sample-omar-nour.json','../kit/data/sample-omar-nour.json'],['schema.json','../kit/data/schema.json'],
+       ['CREDITS.md','../kit/CREDITS.md']]
+        .forEach(function(f){ fp.appendChild(el('div','kv','<span>'+f[0]+'</span><b><a href="'+f[1]+'" target="_blank">فتح</a></b>')); });
+      files.appendChild(fp); counts.appendChild(files);
+      box.appendChild(el('h2',null,'نظرة سريعة'));
+      box.appendChild(counts);
+
+      /* templates */
+      box.appendChild(el('h2',null,'القوالب'));
+      var tg = el('div','grid');
+      var t1 = el('div','card');
+      var fr = el('div','frame');
+      var ifr = document.createElement('iframe');
+      ifr.src = '../kit/templates/01-burgundy-gold/index.html'; ifr.loading='lazy'; ifr.setAttribute('title','عنابي وذهبي');
+      fr.appendChild(ifr); t1.appendChild(fr);
+      t1.appendChild(el('div','pad','<b>عنابي وذهبي · Burgundy &amp; Gold</b><span>الظرف بيفتح، أقواس على الصور، شريط موسيقى مثبّت</span>'));
+      tg.appendChild(t1);
+      box.appendChild(tg);
+
+      /* occasions */
+      box.appendChild(el('h2',null,'المناسبات'));
+      var og = el('div','grid');
+      occ.forEach(function(o){
+        var card = el('div','card');
+        var bg = (o.backgrounds && o.backgrounds.cover) || 'cover-aisle.webp';
+        var f = el('div','frame');
+        f.style.background = 'url(../kit/assets/bg/'+bg+') center/cover';
+        card.appendChild(f);
+        var sections = (o.layout||[]).join(' · ');
+        card.appendChild(el('div','pad','<b>'+o.nameAr+' · '+o.nameEn+'</b><span>'+sections+'</span>'+
+          '<span style="color:'+(o.palette&&o.palette.accent||'#C8A24A')+'">■ '+(o.palette&&o.palette.accent||'')+'</span>'));
+        og.appendChild(card);
+      });
+      box.appendChild(og);
+
+      /* assets */
+      box.appendChild(el('h2',null,'الخلفيات'));
+      var bgs = ['cover-aisle','cover-hall','details-onyx','countdown-bokeh','names-crystal','photos-silk','rsvp-velvet','story-candle','info-marble'];
+      var tw = el('div','thumbs');
+      bgs.forEach(function(b){
+        tw.appendChild(el('a',null,'<img src="../kit/assets/bg/'+b+'.webp" loading="lazy" alt=""><em>'+b+'</em>'));
+      });
+      box.appendChild(tw);
+
+      box.appendChild(el('h2',null,'صور الألبوم'));
+      var pw = el('div','thumbs');
+      ['01','02','03','04','05','06'].forEach(function(n){
+        pw.appendChild(el('a',null,'<img src="../kit/photos/'+n+'.jpg" loading="lazy" alt=""><em>'+n+'.jpg</em>'));
+      });
+      box.appendChild(pw);
+
+      box.appendChild(el('p','note','الحماية: الشاشة دي بتقارن بصمة كلمة السر جوه المتصفح. مفيش سيرفر، فالحماية بتقفل الزائر العادي ومش بتمنع حد بيقرا الجافاسكريبت. الصفحة مش موجودة في أي قائمة ومعلّمة noindex.'));
+    }).catch(function(e){
+      box.innerHTML = '<p style="color:#E8A79B">مش قادر أقرا occasions.json</p>';
+    });
+  }
+})();
+</script>
+</body>
+</html>
