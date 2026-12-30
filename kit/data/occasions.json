@@ -1,0 +1,1423 @@
+{
+  "version": 1,
+  "updated": "2026-12-30",
+  "occasions": [
+    {
+      "id": "wedding",
+      "nameAr": "فرح",
+      "nameEn": "Wedding",
+      "typeAr": "دعوة زفاف",
+      "eyebrowEn": "WEDDING INVITATION",
+      "palette": {
+        "bg": "#2E050E",
+        "bg2": "#5E1022",
+        "surface": "#F8F0E4",
+        "surface2": "#FFFDF7",
+        "ink": "#2A0A12",
+        "inkSoft": "#5A4038",
+        "accent": "#C8A24A",
+        "accent2": "#F0DCA2"
+      },
+      "layout": [
+        "cover",
+        "names",
+        "details",
+        "countdown",
+        "schedule",
+        "photos",
+        "story",
+        "guestinfo",
+        "rsvp"
+      ],
+      "backgrounds": {
+        "cover": "cover-aisle.webp",
+        "names": "cover-hall.webp",
+        "details": "details-onyx.webp",
+        "countdown": "countdown-bokeh.webp",
+        "schedule": "names-crystal.webp",
+        "photos": "photos-silk.webp",
+        "story": "story-candle.webp",
+        "guestinfo": "info-marble.webp",
+        "rsvp": "rsvp-velvet.webp"
+      },
+      "music": {
+        "mode": "generated",
+        "mood": "grand",
+        "labelAr": "موسيقى"
+      },
+      "doc": {
+        "couple": {
+          "groom": {
+            "ar": "أحمد",
+            "en": "Ahmed"
+          },
+          "bride": {
+            "ar": "سارة",
+            "en": "Sara"
+          },
+          "monogram": "A&S"
+        },
+        "event": {
+          "type": "wedding",
+          "dateISO": "2027-05-21T19:00:00+02:00",
+          "dateAr": "الجمعة ٢١ مايو ٢٠٢٧",
+          "dateEn": "Friday · 21 May 2027",
+          "timeAr": "استقبال ٧:٠٠ مساءً · بداية ٨:٣٠ مساءً",
+          "dateShort": "21 · 05 · 2027",
+          "invitationTypeAr": "دعوة زفاف",
+          "invitationTypeEn": "WEDDING INVITATION"
+        },
+        "venue": {
+          "nameAr": "قاعة الأندلس، فندق سميراميس إنتركونتيننتال",
+          "nameEn": "Andalus Hall, Semiramis InterContinental",
+          "addressAr": "كورنيش النيل، جاردن سيتي، القاهرة",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=Semiramis+InterContinental+Cairo"
+        },
+        "schedule": [
+          {
+            "time": "7:00 PM",
+            "titleAr": "استقبال الضيوف",
+            "noteAr": "مشروبات ترحيبية في حديقة القاعة"
+          },
+          {
+            "time": "8:30 PM",
+            "titleAr": "الزفة ودخول العروسين",
+            "noteAr": "قاعة الأندلس الكبرى"
+          },
+          {
+            "time": "9:30 PM",
+            "titleAr": "العشاء",
+            "noteAr": "بوفيه مفتوح"
+          },
+          {
+            "time": "11:00 PM",
+            "titleAr": "الاحتفال والتقطيع",
+            "noteAr": "مع الموسيقى والرقص"
+          }
+        ],
+        "rsvp": {
+          "whatsapp": "",
+          "maxGuests": 6,
+          "deadlineAr": "١ مايو"
+        },
+        "photos": [
+          {
+            "src": "photos/01.jpg",
+            "alt": "صورة من حكايتهم",
+            "focus": [
+              50,
+              1.45
+            ]
+          },
+          {
+            "src": "photos/02.jpg",
+            "alt": "صورة من حكايتهم",
+            "focus": [
+              50,
+              1.45
+            ]
+          },
+          {
+            "src": "photos/03.jpg",
+            "alt": "صورة من حكايتهم",
+            "focus": [
+              50,
+              1.45
+            ]
+          },
+          {
+            "src": "photos/04.jpg",
+            "alt": "صورة من حكايتهم",
+            "focus": [
+              50,
+              1.45
+            ]
+          },
+          {
+            "src": "photos/05.jpg",
+            "alt": "صورة من حكايتهم",
+            "focus": [
+              50,
+              1.45
+            ]
+          },
+          {
+            "src": "photos/06.jpg",
+            "alt": "صورة من حكايتهم",
+            "focus": [
+              50,
+              1.45
+            ]
+          }
+        ],
+        "story": {
+          "titleAr": "حكايتكم",
+          "introAr": "كل حكاية ليها بداية، ودي بدايتنا.",
+          "milestones": [
+            {
+              "date": "٢٠٢١",
+              "titleAr": "أول مرة",
+              "textAr": "قعدة قهوة، ومكالمة طولت لآخر الليل."
+            },
+            {
+              "date": "٢٠٢٣",
+              "titleAr": "أول سفر",
+              "textAr": "أسبوع على البحر، وأول صورة مع بعض."
+            },
+            {
+              "date": "٢٠٢٦",
+              "titleAr": "الطلب",
+              "textAr": "على السطح، في نفس المكان اللي اتقابلنا فيه أول مرة."
+            }
+          ]
+        },
+        "guestInfo": {
+          "titleAr": "معلومات للضيوف",
+          "items": [
+            {
+              "icon": "dress",
+              "titleAr": "الزي",
+              "textAr": "بذلة أو فستان سواريه. الألوان المفضلة عنابي وذهبي."
+            },
+            {
+              "icon": "parking",
+              "titleAr": "الوصول والباركينج",
+              "textAr": "باركينج الفندق مجاني للضيوف. اطلب الفاليه من الاستقبال."
+            },
+            {
+              "icon": "gift",
+              "titleAr": "الهدايا",
+              "textAr": "وجودكم يكفينا. لو حبيتم، صندوق الهدايا في مدخل القاعة."
+            }
+          ]
+        },
+        "copy": {
+          "greetingAr": "بكل الحب والفرح",
+          "inviteLineAr": "ندعوكم لمشاركتنا أجمل لحظات العمر",
+          "honorAr": "يتشرفان بدعوتكم",
+          "openCtaAr": "افتح الدعوة",
+          "scrollHintAr": "أو اسحب لأسفل",
+          "detailsTitleAr": "الزمان والمكان",
+          "timeLabelAr": "الزمان",
+          "venueLabelAr": "المكان",
+          "mapCtaAr": "افتح الخريطة",
+          "countdownTitleAr": "باقي على الفرح",
+          "countdownUnitsAr": [
+            "يوم",
+            "ساعة",
+            "دقيقة",
+            "ثانية"
+          ],
+          "countdownNoteAr": "وجودكم هو أجمل هدية. ننتظركم يوم ٢١ مايو.",
+          "scheduleTitleAr": "ترتيب اليوم",
+          "photosTitleAr": "ألبوم الصور",
+          "rsvpTitleAr": "تأكيد الحضور",
+          "nameLabelAr": "الاسم",
+          "namePlaceholderAr": "اكتب اسمك",
+          "attendQAr": "هل ستحضر؟",
+          "yesAr": "سأحضر",
+          "noAr": "أعتذر",
+          "guestsLabelAr": "عدد الأشخاص",
+          "messageLabelAr": "رسالة للعروسين (اختياري)",
+          "messagePlaceholderAr": "ألف مبروك",
+          "submitAr": "أرسل التأكيد",
+          "thanksTitleAr": "تم استلام تأكيدك",
+          "thanksYesAr": "شكراً {name}، سجلنا حضور {n} أفراد.",
+          "thanksNoAr": "شكراً {name}، وصلنا اعتذارك.",
+          "thanksSubAr": "في انتظاركم يوم ٢١ مايو.",
+          "brandAr": "OUR MEMORIES"
+        },
+        "actions": {
+          "calendarAr": "أضف إلى التقويم",
+          "shareAr": "شارك الدعوة",
+          "copiedAr": "تم نسخ الرابط",
+          "shareTitleAr": "دعوة أحمد وسارة"
+        }
+      }
+    },
+    {
+      "id": "katb",
+      "nameAr": "كتب كتاب",
+      "nameEn": "Katb Ketab",
+      "typeAr": "دعوة كتب كتاب",
+      "eyebrowEn": "KATB KETAB INVITATION",
+      "palette": {
+        "bg": "#5B2A26",
+        "bg2": "#7E4038",
+        "surface": "#FBF3EE",
+        "surface2": "#FFFCFA",
+        "ink": "#4A2E2B",
+        "inkSoft": "#8A6B65",
+        "accent": "#C08A7E",
+        "accent2": "#F0D7CE"
+      },
+      "layout": [
+        "cover",
+        "names",
+        "details",
+        "countdown",
+        "schedule",
+        "photos",
+        "guestinfo",
+        "rsvp"
+      ],
+      "backgrounds": {
+        "cover": "cover-hall.webp",
+        "names": "details-onyx.webp",
+        "details": "info-marble.webp",
+        "countdown": "countdown-bokeh.webp",
+        "schedule": "names-crystal.webp",
+        "photos": "photos-silk.webp",
+        "guestinfo": "details-onyx.webp",
+        "rsvp": "rsvp-velvet.webp"
+      },
+      "music": {
+        "mode": "generated",
+        "mood": "soft",
+        "labelAr": "موسيقى"
+      },
+      "doc": {
+        "couple": {
+          "groom": {
+            "ar": "أحمد",
+            "en": "Ahmed"
+          },
+          "bride": {
+            "ar": "سارة",
+            "en": "Sara"
+          },
+          "monogram": "A&S"
+        },
+        "event": {
+          "type": "katb",
+          "dateISO": "2027-05-21T18:00:00+02:00",
+          "dateAr": "الجمعة ٢١ مايو ٢٠٢٧",
+          "dateEn": "Friday · 21 May 2027",
+          "timeAr": "كتب الكتاب ٦:٣٠ مساءً · العشاء ٨:٠٠ مساءً",
+          "dateShort": "21 · 05 · 2027",
+          "invitationTypeAr": "كتب كتاب",
+          "invitationTypeEn": "KATB KETAB"
+        },
+        "venue": {
+          "nameAr": "مسجد النور، قاعة المناسبات",
+          "nameEn": "Al Noor Mosque, Events Hall",
+          "addressAr": "مدينة نصر، القاهرة",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=Al+Noor+Mosque+Nasr+City+Cairo"
+        },
+        "schedule": [
+          {
+            "time": "6:00 PM",
+            "titleAr": "استقبال الأهل",
+            "noteAr": "في صحن المسجد"
+          },
+          {
+            "time": "6:30 PM",
+            "titleAr": "كتب الكتاب",
+            "noteAr": "بحضور المأذون والشهود"
+          },
+          {
+            "time": "8:00 PM",
+            "titleAr": "العشاء",
+            "noteAr": "قاعة المناسبات"
+          }
+        ],
+        "rsvp": {
+          "whatsapp": "",
+          "maxGuests": 4,
+          "deadlineAr": "١٠ مايو"
+        },
+        "photos": [
+          {
+            "src": "photos/01.jpg",
+            "alt": "صورة من حكايتهم",
+            "focus": [
+              50,
+              1.45
+            ]
+          },
+          {
+            "src": "photos/03.jpg",
+            "alt": "صورة من حكايتهم",
+            "focus": [
+              50,
+              1.45
+            ]
+          },
+          {
+            "src": "photos/05.jpg",
+            "alt": "صورة من حكايتهم",
+            "focus": [
+              50,
+              1.45
+            ]
+          }
+        ],
+        "guestInfo": {
+          "titleAr": "قبل ما تيجي",
+          "items": [
+            {
+              "icon": "dress",
+              "titleAr": "الزي",
+              "textAr": "لبس رسمي محتشم، والألوان الهادية هي الأجمل في اليوم ده."
+            },
+            {
+              "icon": "clock",
+              "titleAr": "الميعاد",
+              "textAr": "الوصول قبل ٦:٣٠ عشان تدركوا كتب الكتاب من أوله."
+            },
+            {
+              "icon": "parking",
+              "titleAr": "الباركينج",
+              "textAr": "باركينج القاعة متاح، والمدخل من شارع الجيش."
+            }
+          ]
+        },
+        "copy": {
+          "greetingAr": "بكل الحب والبركة",
+          "inviteLineAr": "ندعوكم لحضور كتب كتابنا",
+          "honorAr": "يتشرفان بدعوتكم",
+          "openCtaAr": "افتح الدعوة",
+          "scrollHintAr": "أو اسحب لأسفل",
+          "detailsTitleAr": "الزمان والمكان",
+          "timeLabelAr": "الزمان",
+          "venueLabelAr": "المكان",
+          "mapCtaAr": "افتح الخريطة",
+          "countdownTitleAr": "باقي على كتب الكتاب",
+          "countdownUnitsAr": [
+            "يوم",
+            "ساعة",
+            "دقيقة",
+            "ثانية"
+          ],
+          "countdownNoteAr": "شرفونا بوجودكم، الدعوة من غيركم ناقصة.",
+          "scheduleTitleAr": "ترتيب اليوم",
+          "photosTitleAr": "صور",
+          "rsvpTitleAr": "تأكيد الحضور",
+          "nameLabelAr": "الاسم",
+          "namePlaceholderAr": "اكتب اسمك",
+          "attendQAr": "هل ستحضر؟",
+          "yesAr": "سأحضر",
+          "noAr": "أعتذر",
+          "guestsLabelAr": "عدد الأشخاص",
+          "messageLabelAr": "رسالة (اختياري)",
+          "messagePlaceholderAr": "مبروك عليكم",
+          "submitAr": "أرسل التأكيد",
+          "thanksTitleAr": "تم استلام تأكيدك",
+          "thanksYesAr": "شكراً {name}، سجلنا حضور {n} أفراد.",
+          "thanksNoAr": "شكراً {name}، وصلنا اعتذارك.",
+          "thanksSubAr": "في انتظاركم يوم ٢١ مايو.",
+          "brandAr": "OUR MEMORIES"
+        },
+        "actions": {
+          "calendarAr": "أضف إلى التقويم",
+          "shareAr": "شارك الدعوة",
+          "copiedAr": "تم نسخ الرابط",
+          "shareTitleAr": "كتب كتاب أحمد وسارة"
+        }
+      }
+    },
+    {
+      "id": "aqd",
+      "nameAr": "عقد قران",
+      "nameEn": "Aqd Quran",
+      "typeAr": "دعوة عقد قران",
+      "eyebrowEn": "NIKAH INVITATION",
+      "palette": {
+        "bg": "#04211B",
+        "bg2": "#0C4A3A",
+        "surface": "#F4EFE2",
+        "surface2": "#FBF7EC",
+        "ink": "#12281F",
+        "inkSoft": "#4C6157",
+        "accent": "#C9A227",
+        "accent2": "#E8D48A"
+      },
+      "layout": [
+        "cover",
+        "names",
+        "details",
+        "verse",
+        "countdown",
+        "guestinfo",
+        "rsvp"
+      ],
+      "backgrounds": {
+        "cover": "cover-hall.webp",
+        "names": "details-onyx.webp",
+        "details": "info-marble.webp",
+        "countdown": "countdown-bokeh.webp",
+        "guestinfo": "names-crystal.webp",
+        "rsvp": "rsvp-velvet.webp"
+      },
+      "music": {
+        "mode": "generated",
+        "mood": "quiet",
+        "labelAr": "موسيقى"
+      },
+      "doc": {
+        "couple": {
+          "groom": {
+            "ar": "أحمد",
+            "en": "Ahmed"
+          },
+          "bride": {
+            "ar": "سارة",
+            "en": "Sara"
+          },
+          "monogram": "A&S"
+        },
+        "event": {
+          "type": "aqd",
+          "dateISO": "2027-05-21T17:00:00+02:00",
+          "dateAr": "الجمعة ٢١ مايو ٢٠٢٧",
+          "dateEn": "Friday · 21 May 2027",
+          "timeAr": "العقد بعد صلاة العصر",
+          "dateShort": "21 · 05 · 2027",
+          "invitationTypeAr": "عقد قران",
+          "invitationTypeEn": "NIKAH"
+        },
+        "venue": {
+          "nameAr": "مسجد الرحمة",
+          "nameEn": "Al Rahma Mosque",
+          "addressAr": "المعادي، القاهرة",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=Al+Rahma+Mosque+Maadi+Cairo"
+        },
+        "schedule": [],
+        "rsvp": {
+          "whatsapp": "",
+          "maxGuests": 3,
+          "deadlineAr": "١٥ مايو"
+        },
+        "photos": [],
+        "verse": {
+          "textAr": "﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾",
+          "sourceAr": "سورة الروم · الآية ٢١"
+        },
+        "guestInfo": {
+          "titleAr": "تفاصيل العقد",
+          "items": [
+            {
+              "icon": "ring",
+              "titleAr": "المأذون",
+              "textAr": "الشيخ محمد عبد الله، وبعده دعاء وخروج مباشر."
+            },
+            {
+              "icon": "people",
+              "titleAr": "الشهود",
+              "textAr": "الشهود من الأهل، وبنشكر كل من شرفنا."
+            },
+            {
+              "icon": "clock",
+              "titleAr": "الوقت",
+              "textAr": "الحضور قبل الميعاد بربع ساعة، العقد بيبدأ في وقته."
+            }
+          ]
+        },
+        "copy": {
+          "greetingAr": "بسم الله، وبكل الحب",
+          "inviteLineAr": "ندعوكم لحضور عقد قراننا",
+          "honorAr": "يتشرفان بدعوتكم",
+          "openCtaAr": "افتح الدعوة",
+          "scrollHintAr": "أو اسحب لأسفل",
+          "detailsTitleAr": "الزمان والمكان",
+          "timeLabelAr": "الزمان",
+          "venueLabelAr": "المكان",
+          "mapCtaAr": "افتح الخريطة",
+          "countdownTitleAr": "باقي على العقد",
+          "countdownUnitsAr": [
+            "يوم",
+            "ساعة",
+            "دقيقة",
+            "ثانية"
+          ],
+          "countdownNoteAr": "دعواتكم هي اللي بتكمّل الفرح.",
+          "scheduleTitleAr": "ترتيب اليوم",
+          "photosTitleAr": "صور",
+          "rsvpTitleAr": "تأكيد الحضور",
+          "nameLabelAr": "الاسم",
+          "namePlaceholderAr": "اكتب اسمك",
+          "attendQAr": "هل ستحضر العقد؟",
+          "yesAr": "سأحضر",
+          "noAr": "أعتذر",
+          "guestsLabelAr": "عدد الأشخاص",
+          "messageLabelAr": "دعوة (اختياري)",
+          "messagePlaceholderAr": "ربنا يتمم بخير",
+          "submitAr": "أرسل التأكيد",
+          "thanksTitleAr": "تم استلام تأكيدك",
+          "thanksYesAr": "شكراً {name}، سجلنا حضور {n} أفراد.",
+          "thanksNoAr": "شكراً {name}، وصلنا اعتذارك.",
+          "thanksSubAr": "ربنا يجمعنا على خير.",
+          "brandAr": "OUR MEMORIES"
+        },
+        "actions": {
+          "calendarAr": "أضف إلى التقويم",
+          "shareAr": "شارك الدعوة",
+          "copiedAr": "تم نسخ الرابط",
+          "shareTitleAr": "عقد قران أحمد وسارة"
+        }
+      }
+    },
+    {
+      "id": "engagement",
+      "nameAr": "خطوبة",
+      "nameEn": "Engagement",
+      "typeAr": "دعوة خطوبة",
+      "eyebrowEn": "ENGAGEMENT INVITATION",
+      "palette": {
+        "bg": "#223A47",
+        "bg2": "#41667A",
+        "surface": "#F2F0EA",
+        "surface2": "#FBFAF6",
+        "ink": "#22323B",
+        "inkSoft": "#5F7078",
+        "accent": "#9DB4C0",
+        "accent2": "#DCE7EC"
+      },
+      "layout": [
+        "cover",
+        "names",
+        "details",
+        "countdown",
+        "schedule",
+        "photos",
+        "story",
+        "guestinfo",
+        "rsvp"
+      ],
+      "backgrounds": {
+        "cover": "cover-aisle.webp",
+        "names": "photos-silk.webp",
+        "details": "info-marble.webp",
+        "countdown": "countdown-bokeh.webp",
+        "schedule": "names-crystal.webp",
+        "photos": "photos-silk.webp",
+        "story": "story-candle.webp",
+        "guestinfo": "details-onyx.webp",
+        "rsvp": "rsvp-velvet.webp"
+      },
+      "music": {
+        "mode": "generated",
+        "mood": "bright",
+        "labelAr": "موسيقى"
+      },
+      "doc": {
+        "couple": {
+          "groom": {
+            "ar": "أحمد",
+            "en": "Ahmed"
+          },
+          "bride": {
+            "ar": "سارة",
+            "en": "Sara"
+          },
+          "monogram": "A&S"
+        },
+        "event": {
+          "type": "engagement",
+          "dateISO": "2027-05-21T20:00:00+02:00",
+          "dateAr": "الجمعة ٢١ مايو ٢٠٢٧",
+          "dateEn": "Friday · 21 May 2027",
+          "timeAr": "استقبال ٨:٠٠ مساءً",
+          "dateShort": "21 · 05 · 2027",
+          "invitationTypeAr": "خطوبة",
+          "invitationTypeEn": "ENGAGEMENT"
+        },
+        "venue": {
+          "nameAr": "فيلا العائلة، حدائق القبة",
+          "nameEn": "Family Villa, Heliopolis",
+          "addressAr": "شارع العروبة، مصر الجديدة",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=Heliopolis+Cairo"
+        },
+        "schedule": [
+          {
+            "time": "8:00 PM",
+            "titleAr": "استقبال",
+            "noteAr": "في الحديقة"
+          },
+          {
+            "time": "9:00 PM",
+            "titleAr": "لبس الخاتم",
+            "noteAr": "وسط الأهل والأصحاب"
+          },
+          {
+            "time": "9:30 PM",
+            "titleAr": "عشاء",
+            "noteAr": "بوفيه مفتوح"
+          }
+        ],
+        "rsvp": {
+          "whatsapp": "",
+          "maxGuests": 5,
+          "deadlineAr": "١٢ مايو"
+        },
+        "photos": [
+          {
+            "src": "photos/02.jpg",
+            "alt": "صورة",
+            "focus": [
+              50,
+              1.45
+            ]
+          },
+          {
+            "src": "photos/04.jpg",
+            "alt": "صورة",
+            "focus": [
+              50,
+              1.45
+            ]
+          },
+          {
+            "src": "photos/06.jpg",
+            "alt": "صورة",
+            "focus": [
+              50,
+              1.45
+            ]
+          }
+        ],
+        "story": {
+          "titleAr": "حكايتنا",
+          "introAr": "من أول كلمة لآخر ضحكة، دي الحكاية.",
+          "milestones": [
+            {
+              "date": "٢٠٢٤",
+              "titleAr": "أول مرة",
+              "textAr": "اتقابلنا في فرح صاحبنا، وقعدنا نتكلم لآخر الليل."
+            },
+            {
+              "date": "٢٠٢٦",
+              "titleAr": "أول هدية",
+              "textAr": "كتاب صغير، ولسه محفوظ."
+            }
+          ]
+        },
+        "guestInfo": {
+          "titleAr": "معلومات للضيوف",
+          "items": [
+            {
+              "icon": "dress",
+              "titleAr": "الزي",
+              "textAr": "لبس كاجوال شيك، الدنيا في الحديقة."
+            },
+            {
+              "icon": "parking",
+              "titleAr": "الباركينج",
+              "textAr": "الشارع الجانبي فيه أماكن، وفاليه متاح."
+            },
+            {
+              "icon": "camera",
+              "titleAr": "التصوير",
+              "textAr": "صوروا معانا، وابعتوا الصور على الواتس."
+            }
+          ]
+        },
+        "copy": {
+          "greetingAr": "بكل الحب",
+          "inviteLineAr": "ندعوكم لمشاركتنا ليلة الخطوبة",
+          "honorAr": "يتشرفان بدعوتكم",
+          "openCtaAr": "افتح الدعوة",
+          "scrollHintAr": "أو اسحب لأسفل",
+          "detailsTitleAr": "الزمان والمكان",
+          "timeLabelAr": "الزمان",
+          "venueLabelAr": "المكان",
+          "mapCtaAr": "افتح الخريطة",
+          "countdownTitleAr": "باقي على الخطوبة",
+          "countdownUnitsAr": [
+            "يوم",
+            "ساعة",
+            "دقيقة",
+            "ثانية"
+          ],
+          "countdownNoteAr": "وجودكم هو أحلى هدية.",
+          "scheduleTitleAr": "ترتيب الليلة",
+          "photosTitleAr": "صورنا",
+          "rsvpTitleAr": "تأكيد الحضور",
+          "nameLabelAr": "الاسم",
+          "namePlaceholderAr": "اكتب اسمك",
+          "attendQAr": "هل ستحضر؟",
+          "yesAr": "سأحضر",
+          "noAr": "أعتذر",
+          "guestsLabelAr": "عدد الأشخاص",
+          "messageLabelAr": "رسالة (اختياري)",
+          "messagePlaceholderAr": "مبروك مقدماً",
+          "submitAr": "أرسل التأكيد",
+          "thanksTitleAr": "تم استلام تأكيدك",
+          "thanksYesAr": "شكراً {name}، سجلنا حضور {n} أفراد.",
+          "thanksNoAr": "شكراً {name}، وصلنا اعتذارك.",
+          "thanksSubAr": "نشوفكم يوم ٢١ مايو.",
+          "brandAr": "OUR MEMORIES"
+        },
+        "actions": {
+          "calendarAr": "أضف إلى التقويم",
+          "shareAr": "شارك الدعوة",
+          "copiedAr": "تم نسخ الرابط",
+          "shareTitleAr": "خطوبة أحمد وسارة"
+        }
+      }
+    },
+    {
+      "id": "sebou",
+      "nameAr": "سبوع",
+      "nameEn": "Sebou",
+      "typeAr": "دعوة سبوع",
+      "eyebrowEn": "SEBOU INVITATION",
+      "palette": {
+        "bg": "#3A4636",
+        "bg2": "#5A6B52",
+        "surface": "#F3F1E7",
+        "surface2": "#FBF9F1",
+        "ink": "#2E3A29",
+        "inkSoft": "#6A7563",
+        "accent": "#7E9070",
+        "accent2": "#DCE5D2"
+      },
+      "layout": [
+        "cover",
+        "names",
+        "details",
+        "countdown",
+        "schedule",
+        "photos",
+        "guestinfo",
+        "rsvp"
+      ],
+      "backgrounds": {
+        "cover": "photos-silk.webp",
+        "names": "info-marble.webp",
+        "details": "info-marble.webp",
+        "countdown": "countdown-bokeh.webp",
+        "schedule": "names-crystal.webp",
+        "photos": "photos-silk.webp",
+        "guestinfo": "details-onyx.webp",
+        "rsvp": "rsvp-velvet.webp"
+      },
+      "music": {
+        "mode": "generated",
+        "mood": "soft",
+        "labelAr": "موسيقى"
+      },
+      "doc": {
+        "couple": {
+          "groom": {
+            "ar": "يوسف",
+            "en": "Youssef"
+          },
+          "bride": {
+            "ar": "",
+            "en": ""
+          },
+          "monogram": "Y"
+        },
+        "event": {
+          "type": "sebou",
+          "dateISO": "2027-05-21T19:00:00+02:00",
+          "dateAr": "الجمعة ٢١ مايو ٢٠٢٧",
+          "dateEn": "Friday · 21 May 2027",
+          "timeAr": "من ٧:٠٠ مساءً",
+          "dateShort": "21 · 05 · 2027",
+          "invitationTypeAr": "سبوع",
+          "invitationTypeEn": "SEBOU"
+        },
+        "venue": {
+          "nameAr": "بيت العائلة",
+          "nameEn": "The family home",
+          "addressAr": "مدينة نصر، القاهرة",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=Nasr+City+Cairo"
+        },
+        "schedule": [
+          {
+            "time": "7:00 PM",
+            "titleAr": "استقبال",
+            "noteAr": "قهوة وحلويات"
+          },
+          {
+            "time": "8:00 PM",
+            "titleAr": "السبوع",
+            "noteAr": "المنخل والشمعة والقرآن"
+          },
+          {
+            "time": "9:00 PM",
+            "titleAr": "الضيافة",
+            "noteAr": "عشاء خفيف"
+          }
+        ],
+        "rsvp": {
+          "whatsapp": "",
+          "maxGuests": 5,
+          "deadlineAr": "١٨ مايو"
+        },
+        "photos": [
+          {
+            "src": "photos/01.jpg",
+            "alt": "صورة",
+            "focus": [
+              50,
+              1.4
+            ]
+          },
+          {
+            "src": "photos/03.jpg",
+            "alt": "صورة",
+            "focus": [
+              50,
+              1.4
+            ]
+          }
+        ],
+        "guestInfo": {
+          "titleAr": "قبل ما تيجوا",
+          "items": [
+            {
+              "icon": "gift",
+              "titleAr": "الهدايا",
+              "textAr": "مش عايزين حاجة، بس لو حبيتم هدوم مقاس ٣ شهور."
+            },
+            {
+              "icon": "clock",
+              "titleAr": "الميعاد",
+              "textAr": "من ٧ لـ ١٠، والسبوع نفسه الساعة ٨."
+            },
+            {
+              "icon": "camera",
+              "titleAr": "التصوير",
+              "textAr": "ممنوع فلاش قدام البيبي، خليكوا بعيد شوية."
+            }
+          ]
+        },
+        "copy": {
+          "greetingAr": "فرحتنا بتكمّل بيكم",
+          "inviteLineAr": "يتشرف والد يوسف بدعوتكم لحضور السبوع",
+          "honorAr": "يتشرف والداه بدعوتكم",
+          "openCtaAr": "افتح الدعوة",
+          "scrollHintAr": "أو اسحب لأسفل",
+          "detailsTitleAr": "الزمان والمكان",
+          "timeLabelAr": "الزمان",
+          "venueLabelAr": "المكان",
+          "mapCtaAr": "افتح الخريطة",
+          "countdownTitleAr": "باقي على السبوع",
+          "countdownUnitsAr": [
+            "يوم",
+            "ساعة",
+            "دقيقة",
+            "ثانية"
+          ],
+          "countdownNoteAr": "تعالوا تشاركونا أول أسبوع في عمر يوسف.",
+          "scheduleTitleAr": "ترتيب الليلة",
+          "photosTitleAr": "صور",
+          "rsvpTitleAr": "تأكيد الحضور",
+          "nameLabelAr": "الاسم",
+          "namePlaceholderAr": "اكتب اسمك",
+          "attendQAr": "هتحضروا السبوع؟",
+          "yesAr": "هنحضر",
+          "noAr": "مش هنقدر",
+          "guestsLabelAr": "عدد الأشخاص",
+          "messageLabelAr": "رسالة للعروسين (اختياري)",
+          "messagePlaceholderAr": "ربنا يحفظه",
+          "submitAr": "أرسل التأكيد",
+          "thanksTitleAr": "تم استلام تأكيدك",
+          "thanksYesAr": "شكراً {name}، سجلنا حضور {n} أفراد.",
+          "thanksNoAr": "شكراً {name}، وصلنا اعتذارك.",
+          "thanksSubAr": "في انتظاركم يوم ٢١ مايو.",
+          "brandAr": "OUR MEMORIES"
+        },
+        "actions": {
+          "calendarAr": "أضف إلى التقويم",
+          "shareAr": "شارك الدعوة",
+          "copiedAr": "تم نسخ الرابط",
+          "shareTitleAr": "سبوع يوسف"
+        }
+      }
+    },
+    {
+      "id": "birthday",
+      "nameAr": "عيد ميلاد",
+      "nameEn": "Birthday",
+      "typeAr": "دعوة عيد ميلاد",
+      "eyebrowEn": "BIRTHDAY INVITATION",
+      "palette": {
+        "bg": "#6E2C17",
+        "bg2": "#B4552F",
+        "surface": "#F6E9DC",
+        "surface2": "#FCF4EA",
+        "ink": "#4A2A1C",
+        "inkSoft": "#8A6650",
+        "accent": "#C97B4A",
+        "accent2": "#F2CFAE"
+      },
+      "layout": [
+        "cover",
+        "names",
+        "details",
+        "countdown",
+        "photos",
+        "guestinfo",
+        "rsvp"
+      ],
+      "backgrounds": {
+        "cover": "countdown-bokeh.webp",
+        "names": "photos-silk.webp",
+        "details": "info-marble.webp",
+        "countdown": "countdown-bokeh.webp",
+        "photos": "photos-silk.webp",
+        "guestinfo": "info-marble.webp",
+        "rsvp": "rsvp-velvet.webp"
+      },
+      "music": {
+        "mode": "generated",
+        "mood": "bright",
+        "labelAr": "موسيقى"
+      },
+      "doc": {
+        "couple": {
+          "groom": {
+            "ar": "يوسف",
+            "en": "Youssef"
+          },
+          "bride": {
+            "ar": "",
+            "en": ""
+          },
+          "monogram": "Y7"
+        },
+        "event": {
+          "type": "birthday",
+          "dateISO": "2027-05-21T16:00:00+02:00",
+          "dateAr": "الجمعة ٢١ مايو ٢٠٢٧",
+          "dateEn": "Friday · 21 May 2027",
+          "timeAr": "من ٤:٠٠ لـ ٨:٠٠ مساءً",
+          "dateShort": "21 · 05 · 2027",
+          "invitationTypeAr": "عيد ميلاد",
+          "invitationTypeEn": "BIRTHDAY"
+        },
+        "venue": {
+          "nameAr": "حديقة النادي",
+          "nameEn": "The club garden",
+          "addressAr": "مدينة نصر، القاهرة",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=Nasr+City+Cairo"
+        },
+        "schedule": [],
+        "rsvp": {
+          "whatsapp": "",
+          "maxGuests": 4,
+          "deadlineAr": "١٨ مايو"
+        },
+        "photos": [
+          {
+            "src": "photos/02.jpg",
+            "alt": "صورة",
+            "focus": [
+              50,
+              1.4
+            ]
+          },
+          {
+            "src": "photos/05.jpg",
+            "alt": "صورة",
+            "focus": [
+              50,
+              1.4
+            ]
+          },
+          {
+            "src": "photos/06.jpg",
+            "alt": "صورة",
+            "focus": [
+              50,
+              1.4
+            ]
+          }
+        ],
+        "guestInfo": {
+          "titleAr": "معلومات صغيرة",
+          "items": [
+            {
+              "icon": "cake",
+              "titleAr": "التورتة",
+              "textAr": "التورتة الساعة ٦، وكلنا نغني مع بعض."
+            },
+            {
+              "icon": "gift",
+              "titleAr": "الهدايا",
+              "textAr": "وجودكم أحلى هدية. مش لازم تجيبوا حاجة."
+            },
+            {
+              "icon": "camera",
+              "titleAr": "التصوير",
+              "textAr": "في مصور معانا، بس صوروا براحتكم."
+            }
+          ]
+        },
+        "copy": {
+          "greetingAr": "يلا نحتفل",
+          "inviteLineAr": "عازمينكم على عيد ميلاد يوسف",
+          "honorAr": "يسعدنا دعوتكم",
+          "openCtaAr": "افتح الدعوة",
+          "scrollHintAr": "أو اسحب لأسفل",
+          "detailsTitleAr": "الزمان والمكان",
+          "timeLabelAr": "الزمان",
+          "venueLabelAr": "المكان",
+          "mapCtaAr": "افتح الخريطة",
+          "countdownTitleAr": "باقي على عيد الميلاد",
+          "countdownUnitsAr": [
+            "يوم",
+            "ساعة",
+            "دقيقة",
+            "ثانية"
+          ],
+          "countdownNoteAr": "هنتجمع، نضحك، ونقطع التورتة مع بعض.",
+          "scheduleTitleAr": "ترتيب اليوم",
+          "photosTitleAr": "صور",
+          "rsvpTitleAr": "تأكيد الحضور",
+          "nameLabelAr": "الاسم",
+          "namePlaceholderAr": "اكتب اسمك",
+          "attendQAr": "هتيجي؟",
+          "yesAr": "هيجي",
+          "noAr": "مش هقدر",
+          "guestsLabelAr": "عدد الأشخاص",
+          "messageLabelAr": "رسالة (اختياري)",
+          "messagePlaceholderAr": "كل سنة وهو طيب",
+          "submitAr": "أرسل التأكيد",
+          "thanksTitleAr": "تم استلام تأكيدك",
+          "thanksYesAr": "شكراً {name}، سجلنا حضور {n} أفراد.",
+          "thanksNoAr": "شكراً {name}، وصلنا اعتذارك.",
+          "thanksSubAr": "نشوفكم يوم ٢١ مايو.",
+          "brandAr": "OUR MEMORIES"
+        },
+        "actions": {
+          "calendarAr": "أضف إلى التقويم",
+          "shareAr": "شارك الدعوة",
+          "copiedAr": "تم نسخ الرابط",
+          "shareTitleAr": "عيد ميلاد يوسف"
+        }
+      }
+    },
+    {
+      "id": "graduation",
+      "nameAr": "تخرج",
+      "nameEn": "Graduation",
+      "typeAr": "دعوة تخرج",
+      "eyebrowEn": "GRADUATION INVITATION",
+      "palette": {
+        "bg": "#0B1524",
+        "bg2": "#24384F",
+        "surface": "#F2F3F5",
+        "surface2": "#FFFFFF",
+        "ink": "#101826",
+        "inkSoft": "#5A6472",
+        "accent": "#8E9AA8",
+        "accent2": "#E6EDF3"
+      },
+      "layout": [
+        "cover",
+        "names",
+        "details",
+        "countdown",
+        "schedule",
+        "photos",
+        "guestinfo",
+        "rsvp"
+      ],
+      "backgrounds": {
+        "cover": "cover-hall.webp",
+        "names": "details-onyx.webp",
+        "details": "info-marble.webp",
+        "countdown": "countdown-bokeh.webp",
+        "schedule": "names-crystal.webp",
+        "photos": "photos-silk.webp",
+        "guestinfo": "details-onyx.webp",
+        "rsvp": "rsvp-velvet.webp"
+      },
+      "music": {
+        "mode": "generated",
+        "mood": "bright",
+        "labelAr": "موسيقى"
+      },
+      "doc": {
+        "couple": {
+          "groom": {
+            "ar": "منة",
+            "en": "Menna"
+          },
+          "bride": {
+            "ar": "",
+            "en": ""
+          },
+          "monogram": "M"
+        },
+        "event": {
+          "type": "graduation",
+          "dateISO": "2027-05-21T18:00:00+02:00",
+          "dateAr": "الجمعة ٢١ مايو ٢٠٢٧",
+          "dateEn": "Friday · 21 May 2027",
+          "timeAr": "من ٦:٠٠ مساءً",
+          "dateShort": "21 · 05 · 2027",
+          "invitationTypeAr": "حفل تخرج",
+          "invitationTypeEn": "GRADUATION"
+        },
+        "venue": {
+          "nameAr": "قاعة الاحتفالات، جامعة القاهرة",
+          "nameEn": "Cairo University, Grand Hall",
+          "addressAr": "الجيزة",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=Cairo+University+Giza"
+        },
+        "schedule": [
+          {
+            "time": "6:00 PM",
+            "titleAr": "استقبال",
+            "noteAr": "على باب القاعة"
+          },
+          {
+            "time": "6:30 PM",
+            "titleAr": "تسليم الشهادات",
+            "noteAr": "دفعة كلية الهندسة"
+          },
+          {
+            "time": "8:00 PM",
+            "titleAr": "العشاء",
+            "noteAr": "بوفيه"
+          }
+        ],
+        "rsvp": {
+          "whatsapp": "",
+          "maxGuests": 4,
+          "deadlineAr": "١٥ مايو"
+        },
+        "photos": [
+          {
+            "src": "photos/01.jpg",
+            "alt": "صورة",
+            "focus": [
+              50,
+              1.4
+            ]
+          },
+          {
+            "src": "photos/04.jpg",
+            "alt": "صورة",
+            "focus": [
+              50,
+              1.4
+            ]
+          }
+        ],
+        "guestInfo": {
+          "titleAr": "معلومات للضيوف",
+          "items": [
+            {
+              "icon": "dress",
+              "titleAr": "الزي",
+              "textAr": "لبس رسمي، والحفل في القاعة المكيفة."
+            },
+            {
+              "icon": "parking",
+              "titleAr": "الباركينج",
+              "textAr": "باركينج الجامعة من بوابة ٣."
+            },
+            {
+              "icon": "camera",
+              "titleAr": "التصوير",
+              "textAr": "في مصور رسمي، وخدوا صوركم في الفوتو زون."
+            }
+          ]
+        },
+        "copy": {
+          "greetingAr": "أخيراً، خلصنا",
+          "inviteLineAr": "بتشريفكم نحتفل بتخرج منة من كلية الهندسة",
+          "honorAr": "يتشرف بدعوتكم",
+          "openCtaAr": "افتح الدعوة",
+          "scrollHintAr": "أو اسحب لأسفل",
+          "detailsTitleAr": "الزمان والمكان",
+          "timeLabelAr": "الزمان",
+          "venueLabelAr": "المكان",
+          "mapCtaAr": "افتح الخريطة",
+          "countdownTitleAr": "باقي على الحفل",
+          "countdownUnitsAr": [
+            "يوم",
+            "ساعة",
+            "دقيقة",
+            "ثانية"
+          ],
+          "countdownNoteAr": "خمس سنين تعب، وليلة واحدة نحتفل فيها كلنا.",
+          "scheduleTitleAr": "ترتيب الحفل",
+          "photosTitleAr": "صور",
+          "rsvpTitleAr": "تأكيد الحضور",
+          "nameLabelAr": "الاسم",
+          "namePlaceholderAr": "اكتب اسمك",
+          "attendQAr": "هتحضر الحفل؟",
+          "yesAr": "هحضر",
+          "noAr": "مش هقدر",
+          "guestsLabelAr": "عدد الأشخاص",
+          "messageLabelAr": "رسالة (اختياري)",
+          "messagePlaceholderAr": "مبروك التخرج",
+          "submitAr": "أرسل التأكيد",
+          "thanksTitleAr": "تم استلام تأكيدك",
+          "thanksYesAr": "شكراً {name}، سجلنا حضور {n} أفراد.",
+          "thanksNoAr": "شكراً {name}، وصلنا اعتذارك.",
+          "thanksSubAr": "نشوفكم يوم ٢١ مايو.",
+          "brandAr": "OUR MEMORIES"
+        },
+        "actions": {
+          "calendarAr": "أضف إلى التقويم",
+          "shareAr": "شارك الدعوة",
+          "copiedAr": "تم نسخ الرابط",
+          "shareTitleAr": "تخرج منة"
+        }
+      }
+    },
+    {
+      "id": "opening",
+      "nameAr": "افتتاح",
+      "nameEn": "Opening",
+      "typeAr": "دعوة افتتاح",
+      "eyebrowEn": "OPENING INVITATION",
+      "palette": {
+        "bg": "#0A0A0A",
+        "bg2": "#1F1F1F",
+        "surface": "#F5F1E8",
+        "surface2": "#FCFAF4",
+        "ink": "#141414",
+        "inkSoft": "#5E5A52",
+        "accent": "#D4AF37",
+        "accent2": "#F0DFA0"
+      },
+      "layout": [
+        "cover",
+        "names",
+        "details",
+        "countdown",
+        "schedule",
+        "guestinfo",
+        "rsvp"
+      ],
+      "backgrounds": {
+        "cover": "details-onyx.webp",
+        "names": "details-onyx.webp",
+        "details": "info-marble.webp",
+        "countdown": "countdown-bokeh.webp",
+        "schedule": "names-crystal.webp",
+        "guestinfo": "details-onyx.webp",
+        "rsvp": "rsvp-velvet.webp"
+      },
+      "music": {
+        "mode": "generated",
+        "mood": "grand",
+        "labelAr": "موسيقى"
+      },
+      "doc": {
+        "couple": {
+          "groom": {
+            "ar": "دار القهوة",
+            "en": "Dar El Qahwa"
+          },
+          "bride": {
+            "ar": "",
+            "en": ""
+          },
+          "monogram": "DQ"
+        },
+        "event": {
+          "type": "opening",
+          "dateISO": "2027-05-21T19:00:00+02:00",
+          "dateAr": "الجمعة ٢١ مايو ٢٠٢٧",
+          "dateEn": "Friday · 21 May 2027",
+          "timeAr": "من ٧:٠٠ مساءً",
+          "dateShort": "21 · 05 · 2027",
+          "invitationTypeAr": "افتتاح",
+          "invitationTypeEn": "OPENING"
+        },
+        "venue": {
+          "nameAr": "دار القهوة، فرع المعادي",
+          "nameEn": "Dar El Qahwa, Maadi",
+          "addressAr": "شارع ٩، المعادي، القاهرة",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=Maadi+Cairo"
+        },
+        "schedule": [
+          {
+            "time": "7:00 PM",
+            "titleAr": "استقبال",
+            "noteAr": "قهوة ترحيبية"
+          },
+          {
+            "time": "7:30 PM",
+            "titleAr": "قص الشريط",
+            "noteAr": "على باب المكان"
+          },
+          {
+            "time": "8:00 PM",
+            "titleAr": "تجربة المنيو",
+            "noteAr": "كل حاجة على حسابنا الليلة"
+          }
+        ],
+        "rsvp": {
+          "whatsapp": "",
+          "maxGuests": 2,
+          "deadlineAr": "١٨ مايو"
+        },
+        "photos": [],
+        "guestInfo": {
+          "titleAr": "تفاصيل الافتتاح",
+          "items": [
+            {
+              "icon": "clock",
+              "titleAr": "المواعيد",
+              "textAr": "بنفتح كل يوم من ٧ صباحاً لـ ١٢ بالليل."
+            },
+            {
+              "icon": "parking",
+              "titleAr": "الوصول",
+              "textAr": "الشارع فيه باركينج، والمترو على بعد ٥ دقايق مشي."
+            },
+            {
+              "icon": "gift",
+              "titleAr": "الليلة",
+              "textAr": "المشروبات والحلويات على حسابنا في ليلة الافتتاح."
+            }
+          ]
+        },
+        "copy": {
+          "greetingAr": "بعد طول انتظار",
+          "inviteLineAr": "بندعوكم تحضروا افتتاح دار القهوة",
+          "honorAr": "يتشرف بدعوتكم",
+          "openCtaAr": "افتح الدعوة",
+          "scrollHintAr": "أو اسحب لأسفل",
+          "detailsTitleAr": "الموعد والمكان",
+          "timeLabelAr": "الموعد",
+          "venueLabelAr": "المكان",
+          "mapCtaAr": "افتح الخريطة",
+          "countdownTitleAr": "باقي على الافتتاح",
+          "countdownUnitsAr": [
+            "يوم",
+            "ساعة",
+            "دقيقة",
+            "ثانية"
+          ],
+          "countdownNoteAr": "تعالوا تشربوا أول فنجان معانا.",
+          "scheduleTitleAr": "برنامج الليلة",
+          "photosTitleAr": "صور",
+          "rsvpTitleAr": "تأكيد الحضور",
+          "nameLabelAr": "الاسم",
+          "namePlaceholderAr": "اكتب اسمك",
+          "attendQAr": "هتحضر الافتتاح؟",
+          "yesAr": "هحضر",
+          "noAr": "مش هقدر",
+          "guestsLabelAr": "عدد الأشخاص",
+          "messageLabelAr": "رسالة (اختياري)",
+          "messagePlaceholderAr": "بالتوفيق",
+          "submitAr": "أرسل التأكيد",
+          "thanksTitleAr": "تم استلام تأكيدك",
+          "thanksYesAr": "شكراً {name}، سجلنا حضور {n} أفراد.",
+          "thanksNoAr": "شكراً {name}، وصلنا اعتذارك.",
+          "thanksSubAr": "نشوفكم يوم ٢١ مايو.",
+          "brandAr": "OUR MEMORIES"
+        },
+        "actions": {
+          "calendarAr": "أضف إلى التقويم",
+          "shareAr": "شارك الدعوة",
+          "copiedAr": "تم نسخ الرابط",
+          "shareTitleAr": "افتتاح دار القهوة"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,313 @@
+/* 01 Burgundy & Gold — shaped edition.
+   Andalusian arch photo masks, mihrab frames, arabesque ornament per section. */
+
+:root{
+  --inv-bg:#2E050E; --inv-bg-2:#5E1022; --inv-surface:#F8F0E4; --inv-surface-2:#FFFDF7;
+  --inv-ink:#2A0A12; --inv-ink-soft:#5A4038; --inv-accent:#C8A24A; --inv-accent-2:#F0DCA2;
+  --inv-line:rgba(200,162,74,.55); --inv-line-soft:rgba(200,162,74,.2); --inv-radius:3px;
+  --inv-gold-grad:linear-gradient(96deg,#8C6A22 0%,#C8A24A 18%,#F6E6B4 34%,#C8A24A 52%,#9A7526 68%,#E9D398 86%,#B58F35 100%);
+  --inv-paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E");
+  --lattice:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='none' stroke='%23C8A24A' stroke-opacity='.13' stroke-width='.9'%3E%3Cpath d='M32 4l9 19 19 9-19 9-9 19-9-19-19-9 19-9z'/%3E%3Cpath d='M32 18l4 10 10 4-10 4-4 10-4-10-10-4 10-4z' stroke-opacity='.6'/%3E%3Ccircle cx='32' cy='32' r='2' fill='%23C8A24A' stroke='none' fill-opacity='.5'/%3E%3C/svg%3E");
+  --crest:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='26' viewBox='0 0 60 26' fill='none' stroke='%23C8A24A' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M30 2c4 6 10 8 10 8s-6 2-10 8c-4-6-10-8-10-8s6-2 10-8z' opacity='.9'/%3E%3Cpath d='M6 22h14M40 22h14' opacity='.5'/%3E%3Ccircle cx='30' cy='23' r='1.4' fill='%23C8A24A' stroke='none'/%3E%3C/svg%3E");
+  --div-a:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='30' viewBox='0 0 240 30' fill='none' stroke='%23C8A24A' stroke-width='1'%3E%3Cpath d='M0 15h88M152 15h88' opacity='.45'/%3E%3Cpath d='M120 6l7 9-7 9-7-9z' opacity='.95'/%3E%3Cpath d='M100 15c4-5 8-5 12 0M140 15c-4-5-8-5-12 0' opacity='.7'/%3E%3C/svg%3E");
+  --div-b:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='30' viewBox='0 0 240 30' fill='none' stroke='%23C8A24A' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M0 15h84M156 15h84' opacity='.45'/%3E%3Cpath d='M120 4c-9 5-13 9-13 11s4 6 13 11c9-5 13-9 13-11s-4-6-13-11z' opacity='.85'/%3E%3Cpath d='M120 9v12M114 15h12' opacity='.6'/%3E%3C/svg%3E");
+  --div-c:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='30' viewBox='0 0 240 30' fill='none' stroke='%23C8A24A' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M0 15h92M148 15h92' opacity='.45'/%3E%3Cpath d='M120 3l3 8 8 4-8 4-3 8-3-8-8-4 8-4z' opacity='.9'/%3E%3C/svg%3E");
+  --corner-floral:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88' fill='none' stroke='%23C8A24A' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M3 85C7 52 26 24 84 4' opacity='.9'/%3E%3Cpath d='M3 85c12-3 21-12 25-24' opacity='.55'/%3E%3Cpath d='M18 62c10 3 20-1 25-9' opacity='.55'/%3E%3Cpath d='M34 41c10 3 20-1 24-8' opacity='.55'/%3E%3Cpath d='M53 22c8 2 16 0 21-5' opacity='.55'/%3E%3Cpath d='M12 74c6 5 14 5 20 0' opacity='.4'/%3E%3Ccircle cx='84' cy='4' r='2.2' fill='%23C8A24A' stroke='none'/%3E%3Ccircle cx='47' cy='14' r='1.3' fill='%23C8A24A' stroke='none'/%3E%3C/svg%3E");
+  --frame-oct:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none' fill='none' stroke='%23C8A24A' vector-effect='non-scaling-stroke'%3E%3Cpath d='M13 1H87L99 13V87L87 99H13L1 87V13Z' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M16 6H84L94 16V84L84 94H16L6 84V16Z' stroke-opacity='.22' stroke-width='1'/%3E%3C/svg%3E");
+  --frame-arch:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none' fill='none' stroke='%23C8A24A' vector-effect='non-scaling-stroke'%3E%3Cpath d='M1 99V26C1 10 23 1 50 1s49 9 49 25v73' stroke-opacity='.6' stroke-width='1'/%3E%3Cpath d='M6 94V27c0-13 20-21 44-21s44 8 44 21v67' stroke-opacity='.22' stroke-width='1'/%3E%3C/svg%3E");
+
+  /* masks */
+  --sh-arch:polygon(0.0% 100.0%,0.0% 30.0%,0.2% 26.1%,0.6% 22.2%,1.4% 18.5%,2.4% 15.0%,3.7% 11.7%,5.3% 8.8%,7.0% 6.2%,9.0% 4.0%,11.1% 2.3%,13.3% 1.0%,15.7% 0.3%,18.0% 0.0%,82.0% 0.0%,82.0% 0.0%,84.3% 0.3%,86.7% 1.0%,88.9% 2.3%,91.0% 4.0%,93.0% 6.2%,94.7% 8.8%,96.3% 11.7%,97.6% 15.0%,98.6% 18.5%,99.4% 22.2%,99.8% 26.1%,100.0% 30.0%,100.0% 100.0%);
+  --sh-dome:polygon(0.0% 100.0%,0.0% 30.0%,3.3% 19.2%,6.7% 15.0%,10.0% 12.0%,13.3% 9.6%,16.7% 7.6%,20.0% 6.0%,23.3% 4.6%,26.7% 3.5%,30.0% 2.5%,33.3% 1.7%,36.7% 1.1%,40.0% 0.6%,43.3% 0.3%,46.7% 0.1%,50.0% 0.0%,53.3% 0.1%,56.7% 0.3%,60.0% 0.6%,63.3% 1.1%,66.7% 1.7%,70.0% 2.5%,73.3% 3.5%,76.7% 4.6%,80.0% 6.0%,83.3% 7.6%,86.7% 9.6%,90.0% 12.0%,93.3% 15.0%,96.7% 19.2%,100.0% 30.0%,100.0% 100.0%);
+  --sh-oval:polygon(100.0% 50.0%,99.2% 58.7%,97.0% 67.1%,93.3% 75.0%,88.3% 82.1%,82.1% 88.3%,75.0% 93.3%,67.1% 97.0%,58.7% 99.2%,50.0% 100.0%,41.3% 99.2%,32.9% 97.0%,25.0% 93.3%,17.9% 88.3%,11.7% 82.1%,6.7% 75.0%,3.0% 67.1%,0.8% 58.7%,0.0% 50.0%,0.8% 41.3%,3.0% 32.9%,6.7% 25.0%,11.7% 17.9%,17.9% 11.7%,25.0% 6.7%,32.9% 3.0%,41.3% 0.8%,50.0% 0.0%,58.7% 0.8%,67.1% 3.0%,75.0% 6.7%,82.1% 11.7%,88.3% 17.9%,93.3% 25.0%,97.0% 32.9%,99.2% 41.3%);
+  --sh-scallop:polygon(0.0% 100.0%,0.0% 16.0%,2.9% 10.8%,5.7% 6.6%,8.6% 4.3%,11.4% 4.3%,14.3% 6.6%,17.1% 10.8%,20.0% 16.0%,22.9% 10.8%,25.7% 6.6%,28.6% 4.3%,31.4% 4.3%,34.3% 6.6%,37.1% 10.8%,40.0% 16.0%,42.9% 10.8%,45.7% 6.6%,48.6% 4.3%,51.4% 4.3%,54.3% 6.6%,57.1% 10.8%,60.0% 16.0%,62.9% 10.8%,65.7% 6.6%,68.6% 4.3%,71.4% 4.3%,74.3% 6.6%,77.1% 10.8%,80.0% 16.0%,82.9% 10.8%,85.7% 6.6%,88.6% 4.3%,91.4% 4.3%,94.3% 6.6%,97.1% 10.8%,100.0% 16.0%,100.0% 100.0%);
+  --sh-onion:polygon(0.0% 24.0%,16.0% 0.0%,84.0% 0.0%,100.0% 24.0%,100.0% 100.0%,0.0% 100.0%);
+  --sh-leaf:polygon(0.0% 100.0%,0.0% 58.0%,3.1% 50.6%,6.4% 43.6%,9.9% 37.1%,13.6% 31.1%,17.4% 25.6%,21.5% 20.5%,25.8% 15.9%,30.2% 11.8%,34.9% 8.1%,39.7% 4.9%,44.8% 2.2%,50.0% 0.0%,55.2% 2.2%,60.3% 4.9%,65.1% 8.1%,69.8% 11.8%,74.2% 15.9%,78.5% 20.5%,82.6% 25.6%,86.4% 31.1%,90.1% 37.1%,93.6% 43.6%,96.9% 50.6%,100.0% 58.0%,100.0% 100.0%);
+  --sh-plate:polygon(0.0% 100.0%,0.0% 26.0%,1.9% 22.2%,4.2% 18.6%,6.9% 15.4%,10.0% 12.4%,13.5% 9.8%,17.5% 7.5%,21.9% 5.5%,26.7% 3.8%,31.9% 2.4%,37.5% 1.3%,43.5% 0.5%,50.0% 0.0%,56.5% 0.5%,62.5% 1.3%,68.1% 2.4%,73.3% 3.8%,78.1% 5.5%,82.5% 7.5%,86.5% 9.8%,90.0% 12.4%,93.1% 15.4%,95.8% 18.6%,98.1% 22.2%,100.0% 26.0%,100.0% 100.0%);
+  --sh-oct:polygon(22% 0,78% 0,100% 22%,100% 78%,78% 100%,22% 100%,0 78%,0 22%);
+
+  --sh-flap:polygon(0.0% 0.0%,100.0% 0.0%,100.0% 0.0%,99.9% 5.2%,98.7% 9.8%,95.8% 13.5%,91.7% 16.7%,91.7% 16.7%,91.6% 21.8%,90.4% 26.4%,87.4% 30.2%,83.3% 33.3%,83.3% 33.3%,83.3% 38.5%,82.0% 43.1%,79.1% 46.8%,75.0% 50.0%,75.0% 50.0%,74.9% 55.2%,73.7% 59.8%,70.8% 63.5%,66.7% 66.7%,66.7% 66.7%,66.6% 71.8%,65.4% 76.4%,62.4% 80.2%,58.3% 83.3%,58.3% 83.3%,58.3% 88.5%,57.0% 93.1%,54.1% 96.8%,50.0% 100.0%,50.0% 100.0%,45.9% 96.8%,43.0% 93.1%,41.7% 88.5%,41.7% 83.3%,41.7% 83.3%,37.6% 80.2%,34.6% 76.4%,33.4% 71.8%,33.3% 66.7%,33.3% 66.7%,29.2% 63.5%,26.3% 59.8%,25.1% 55.2%,25.0% 50.0%,25.0% 50.0%,20.9% 46.8%,18.0% 43.1%,16.7% 38.5%,16.7% 33.3%,16.7% 33.3%,12.6% 30.2%,9.6% 26.4%,8.4% 21.8%,8.3% 16.7%,8.3% 16.7%,4.2% 13.5%,1.3% 9.8%,0.1% 5.2%,-0.0% 0.0%);
+  --sh-envelope:polygon(0.0% 0.0%,100.0% 0.0%,100.0% 92.0%,97.6% 95.5%,95.2% 98.1%,92.9% 99.0%,90.5% 98.1%,88.1% 95.5%,83.3% 95.5%,81.0% 98.1%,78.6% 99.0%,76.2% 98.1%,73.8% 95.5%,69.0% 95.5%,66.7% 98.1%,64.3% 99.0%,61.9% 98.1%,59.5% 95.5%,54.8% 95.5%,52.4% 98.1%,50.0% 99.0%,47.6% 98.1%,45.2% 95.5%,40.5% 95.5%,38.1% 98.1%,35.7% 99.0%,33.3% 98.1%,31.0% 95.5%,26.2% 95.5%,23.8% 98.1%,21.4% 99.0%,19.0% 98.1%,16.7% 95.5%,11.9% 95.5%,9.5% 98.1%,7.1% 99.0%,4.8% 98.1%,2.4% 95.5%,0.0% 92.0%);
+}
+
+/* ground: burgundy with an arabesque lattice, cream with a faint one */
+body{background:
+  radial-gradient(120% 70% at 50% 0%,#6E1327 0%,#4A0B18 45%,#22040A 100%),
+  var(--lattice),var(--inv-paper)}
+.inv-sec--dark{background:
+  radial-gradient(120% 80% at 50% -10%,#6E1327 0%,#4A0B18 55%,#26050B 100%),
+  var(--lattice),var(--inv-paper)}
+.inv-sec--light{background:
+  radial-gradient(120% 70% at 50% 0%,#FFFDF8 0%,#F6EDDD 55%,#E9DCC6 100%),
+  var(--lattice),var(--inv-paper);color:var(--inv-ink)}
+.inv-sec--light{--lattice:none}
+.inv-sec--light{background:
+  radial-gradient(120% 70% at 50% 0%,#FFFDF8 0%,#F6EDDD 55%,#E9DCC6 100%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='none' stroke='%239A7526' stroke-opacity='.1' stroke-width='.9'%3E%3Cpath d='M32 4l9 19 19 9-19 9-9 19-9-19-19-9 19-9z'/%3E%3Ccircle cx='32' cy='32' r='2' fill='%239A7526' stroke='none' fill-opacity='.45'/%3E%3C/svg%3E"),
+  var(--inv-paper);color:var(--inv-ink)}
+.inv-sec::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.2) 100%)}
+.inv-sec--light::after{background:radial-gradient(120% 90% at 50% 50%,transparent 60%,rgba(90,64,56,.1) 100%)}
+.inv-sec>*:not(.inv-frame){position:relative;z-index:2}
+
+/* frames: floral corner sprays by default, then a different frame per section */
+.inv-frame{border:1px solid var(--inv-line);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.inv-frame::after{inset:7px;border:1px solid var(--inv-line-soft)}
+.inv-frame::before{content:"";position:absolute;inset:-1px;pointer-events:none;
+  background-image:var(--corner-floral),var(--corner-floral),var(--corner-floral),var(--corner-floral);
+  background-repeat:no-repeat;
+  background-position:left top,right top,left bottom,right bottom;
+  background-size:76px 76px}
+.inv-sec--light .inv-frame::before{filter:saturate(.85) brightness(.82)}
+#photos .inv-frame{display:none}
+#details .inv-frame,#countdown .inv-frame{background-image:none}
+#details .inv-frame::before,#countdown .inv-frame::before{background-image:var(--corner-geo),var(--corner-geo),var(--corner-geo),var(--corner-geo)}
+#schedule .inv-frame::before,#guestinfo .inv-frame::before{background-image:var(--corner-leaf),var(--corner-leaf),var(--corner-leaf),var(--corner-leaf);background-size:70px 70px}
+#rsvp .inv-frame::before{background-image:var(--corner-star),var(--corner-star),var(--corner-star),var(--corner-star);background-size:72px 72px}
+#story .inv-frame::before{background-image:var(--corner-geo),var(--corner-geo),var(--corner-geo),var(--corner-geo)}
+
+/* divider between sections, a different motif each time */
+body[data-sections="full"] .inv-sec + .inv-sec::before{content:"";position:absolute;top:12px;left:50%;
+  transform:translateX(-50%);width:240px;height:30px;background:var(--div-a) center/contain no-repeat;
+  opacity:.9;z-index:3}
+body[data-sections="full"] #details::before{background-image:var(--div-b)}
+body[data-sections="full"] #countdown::before{background-image:var(--div-c)}
+body[data-sections="full"] #schedule::before{background-image:var(--div-b)}
+body[data-sections="full"] #photos::before{background-image:var(--div-c)}
+body[data-sections="full"] #story::before{background-image:var(--div-a)}
+body[data-sections="full"] #guestinfo::before{background-image:var(--div-b)}
+body[data-sections="full"] #rsvp::before{background-image:var(--div-c)}
+body[data-sections="full"] .inv-sec--light::before{filter:brightness(.85)}
+
+/* headings sit under a small crest */
+.inv-h{padding-top:30px;background:var(--crest) top center/60px 26px no-repeat}
+.inv-sec--light .inv-h{background-image:var(--crest);filter:none}
+
+/* ---------- cover: arch card, scalloped flap, arabesque sprays ---------- */
+.inv-crest{border-width:1px;box-shadow:0 10px 26px -18px rgba(0,0,0,.9),inset 0 0 0 4px rgba(200,162,74,.09)}
+.inv-stage{filter:drop-shadow(0 34px 30px rgba(0,0,0,.55))}
+.inv-reveal{clip-path:var(--sh-plate);border:0;border-radius:0;padding:34px 18px 20px;
+  background:linear-gradient(180deg,#FFFDF7,#F3E8D4);
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 18px 34px -20px rgba(0,0,0,.85)}
+.inv-reveal::before{content:"";position:absolute;inset:4px;clip-path:var(--sh-plate);
+  border:1px solid rgba(200,162,74,.35);pointer-events:none}
+.inv-reveal .inv-rc-names{background:var(--inv-gold-grad);-webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;font-weight:600}
+.inv-envelope{background:
+  radial-gradient(120% 100% at 50% 0%,#6E1327,#3A0812 70%),
+  var(--lattice);border:1px solid var(--inv-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 24px 44px -26px rgba(0,0,0,.9)}
+.inv-envelope::after{content:"";position:absolute;inset:5px;border:1px solid rgba(200,162,74,.28);pointer-events:none;z-index:5}
+.inv-flap{height:104px;
+  background:linear-gradient(170deg,#7A1A2E,#4A0B18 70%);
+  clip-path:polygon(0 0,100% 0,100% 46%,94% 58%,88% 46%,82% 58%,76% 46%,70% 58%,64% 46%,58% 58%,
+    52% 46%,46% 58%,40% 46%,34% 58%,28% 46%,22% 58%,16% 46%,10% 58%,4% 46%,0 58%)}
+.inv-flap::after{content:"";position:absolute;inset:0;
+  background-image:var(--corner-floral),var(--corner-floral);
+  background-repeat:no-repeat;background-position:left 4px top 2px,right 4px top 2px;
+  background-size:52px 52px;transform:scaleY(1);opacity:.85}
+.inv-seal{box-shadow:0 8px 18px -8px rgba(0,0,0,.75),inset 0 0 0 2px rgba(255,255,255,.22)}
+.inv-seal::before{content:"";position:absolute;inset:-11px;border-radius:50%;
+  border:1px dashed rgba(200,162,74,.45)}
+.inv-btn--solid{background:var(--inv-gold-grad);color:#3A1D06;
+  box-shadow:0 12px 26px -14px rgba(200,162,74,.85),inset 0 1px 0 rgba(255,255,255,.55)}
+.inv-btn--ghost{background:transparent;color:var(--inv-accent-2);border-color:var(--inv-line);font-size:13px;padding:10px 16px}
+.inv-sec--light .inv-btn--ghost{color:#7A5A1E;border-color:rgba(154,117,38,.5)}
+
+/* ---------- names ---------- */
+.inv-names h1{background:var(--inv-gold-grad);-webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;font-weight:600;
+  text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.inv-names .inv-ar{color:var(--inv-ink)}
+.inv-names .inv-dline{color:#7A5A1E}
+.inv-names .inv-orn b{font-size:9px}
+
+/* ---------- details: arch plates ---------- */
+.inv-card{clip-path:var(--sh-plate);border:0;border-radius:0;padding:34px 22px 22px;position:relative;
+  background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(243,232,212,.9));
+  box-shadow:none;filter:drop-shadow(0 10px 16px rgba(42,10,18,.14))}
+.inv-card::before{content:"";position:absolute;inset:5px;clip-path:var(--sh-plate);
+  border:1px solid rgba(154,117,38,.32);pointer-events:none}
+.inv-card::after{content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);
+  width:44px;height:18px;background:var(--crest) center/contain no-repeat;opacity:.85;pointer-events:none}
+.inv-card .inv-k{font-size:11.5px;color:#8A6A22;margin-bottom:8px;letter-spacing:.04em}
+.inv-card .inv-v{font-size:19px;line-height:1.75;color:var(--inv-ink)}
+.inv-card .inv-s{font-size:13.5px;color:var(--inv-ink-soft);margin-top:6px;line-height:1.8}
+.inv-map{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:10px 18px;border-radius:999px;
+  border:1px solid rgba(154,117,38,.7);color:var(--inv-ink);font-size:13.5px;
+  background:rgba(200,162,74,.12)}
+
+/* ---------- countdown: octagon plates ---------- */
+.inv-cd-cell{position:relative;border:0;border-radius:0;clip-path:var(--sh-oct);
+  background:var(--inv-gold-grad);padding:15px 0 11px;box-shadow:none}
+.inv-cd-cell::before{content:"";position:absolute;inset:1px;clip-path:var(--sh-oct);
+  background:linear-gradient(180deg,#4A0B18,#22040A)}
+.inv-cd-cell b,.inv-cd-cell i{position:relative;z-index:2}
+.inv-cd-cell b{background:var(--inv-gold-grad);-webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent}
+.inv-cd-cell i{color:var(--inv-accent-2)}
+
+:root{
+  --corner-geo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72' fill='none' stroke='%23C8A24A' stroke-width='1'%3E%3Cpath d='M38 22l16 16-16 16-16-16z' stroke-opacity='.9'/%3E%3Cpath d='M38 30l8 8-8 8-8-8z' stroke-opacity='.55'/%3E%3Ccircle cx='38' cy='38' r='1.6' fill='%23C8A24A' stroke='none'/%3E%3C/svg%3E");
+  --corner-leaf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='70' viewBox='0 0 70 70' fill='none' stroke='%23C8A24A' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M1 22C1 10 10 1 22 1' stroke-opacity='.9'/%3E%3Cpath d='M1 34c8-1 15-6 19-14' stroke-opacity='.45'/%3E%3Cpath d='M10 22c1-8 6-14 14-18' stroke-opacity='.45'/%3E%3Cpath d='M18 10c4 4 4 10 0 14-4-4-4-10 0-14z' stroke-opacity='.7'/%3E%3C/svg%3E");
+  --corner-star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72' fill='none' stroke='%23C8A24A' stroke-width='1'%3E%3Cpath d='M36 23l3.5 9.5 9.5 3.5-9.5 3.5L36 49l-3.5-9.5L23 36l9.5-3.5z' stroke-opacity='.9'/%3E%3Ccircle cx='36' cy='36' r='1.6' fill='%23C8A24A' stroke='none'/%3E%3C/svg%3E");
+}
+
+/* ---------- sections that hug their content ---------- */
+.inv-photos-sec,.inv-story,.inv-info,#rsvp{min-height:auto;padding:96px 22px 72px}
+.inv-story{padding-left:32px;padding-right:32px;padding-bottom:104px}
+
+/* ---------- photo album: one slot, six silhouettes, faces kept inside ---------- */
+.inv-photos-sec .inv-gallery{width:100%;max-width:346px;display:grid;grid-template-columns:repeat(6,1fr);
+  gap:14px 10px;align-items:start}
+.inv-shot{position:relative;border:0;border-radius:0;padding:0;overflow:hidden;aspect-ratio:1/1.3;
+  background:var(--inv-gold-grad);clip-path:var(--sh-arch);
+  box-shadow:none;filter:drop-shadow(0 10px 14px rgba(42,10,18,.22));cursor:pointer}
+.inv-shot__m{position:absolute;inset:2px;clip-path:inherit;overflow:hidden}
+.inv-shot__m img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;
+  object-position:50% 0;display:block;
+  transform:scale(var(--z,1.7));transform-origin:var(--ox,50%) 0;transition:transform .6s ease}
+.inv-shot:active .inv-shot__m img{transform:scale(calc(var(--z,1.7) * 1.04))}
+.inv-shot::after{display:none}
+.inv-gallery .inv-shot:nth-child(1){grid-column:span 2;clip-path:var(--sh-oval)}
+.inv-gallery .inv-shot:nth-child(2){grid-column:span 2;clip-path:var(--sh-dome)}
+.inv-gallery .inv-shot:nth-child(3){grid-column:span 2;clip-path:var(--sh-arch)}
+.inv-gallery .inv-shot:nth-child(4){grid-column:span 2;clip-path:var(--sh-scallop)}
+.inv-gallery .inv-shot:nth-child(5){grid-column:span 2;clip-path:var(--sh-leaf)}
+.inv-gallery .inv-shot:nth-child(6){grid-column:span 2;clip-path:var(--sh-onion)}
+.inv-lightbox img{border:0;border-radius:0;clip-path:var(--sh-arch);padding:2px;background:var(--inv-gold-grad)}
+
+/* ---------- schedule: a vine with leaf markers ---------- */
+#schedule .inv-tl{padding-right:30px}
+#schedule .inv-tl::before{right:12px;width:1px;opacity:.4;
+  background:repeating-linear-gradient(180deg,var(--inv-accent) 0 3px,transparent 3px 7px)}
+#schedule .inv-tl-item::after{right:-24px;top:5px;width:14px;height:18px;background:none;box-shadow:none;
+  transform:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='18' viewBox='0 0 14 18' fill='none' stroke='%23C8A24A' stroke-width='1'%3E%3Cpath d='M7 1c4 4 6 7 6 10a6 6 0 0 1-12 0C1 8 3 5 7 1z'/%3E%3Cpath d='M7 6v9' stroke-opacity='.55'/%3E%3C/svg%3E") center/contain no-repeat}
+#schedule .inv-tl-time{color:#8A6A22}
+
+/* ---------- story: milestones separated by gold rules ---------- */
+.inv-miles{padding-right:0}
+.inv-miles::before{display:none}
+.inv-mile{display:block;padding:0 0 16px;position:relative}
+.inv-mile + .inv-mile{padding-top:18px}
+.inv-mile + .inv-mile::before{content:"";position:absolute;top:0;left:14%;right:14%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(200,162,74,.5),transparent)}
+.inv-mile::after{display:none}
+.inv-mile-date{display:inline-block;font-family:var(--inv-latin);font-size:12px;color:var(--inv-accent);
+  letter-spacing:.18em;border-bottom:1px solid rgba(200,162,74,.4);padding:0 2px 3px;margin-bottom:6px}
+.inv-mile-title{font-size:16.5px;color:var(--inv-surface);margin-top:4px}
+.inv-mile-text{font-size:12.5px;line-height:1.85;opacity:.78;margin-top:4px}
+
+/* ---------- guest info: arch plaques with an ornamented medallion ---------- */
+.inv-info-list{gap:18px}
+.inv-info-row{display:block;text-align:center;padding:32px 20px 22px;border:0;border-radius:0;position:relative;
+  clip-path:var(--sh-plate);background:linear-gradient(180deg,#FFF8E6,#EEDCB4);
+  box-shadow:none;filter:drop-shadow(0 8px 16px rgba(42,10,18,.26))}
+.inv-info-row::before{content:"";position:absolute;inset:5px;clip-path:var(--sh-plate);
+  border:1px solid rgba(154,117,38,.6);pointer-events:none}
+.inv-info-ico{width:42px;height:42px;margin:0 auto 12px;border-radius:50%;border:1px solid rgba(154,117,38,.55);
+  background:radial-gradient(circle at 50% 40%,rgba(200,162,74,.22),rgba(200,162,74,.06));
+  color:#8A6A22;position:relative;z-index:2}
+.inv-info-ico::after{content:"";position:absolute;inset:-6px;border-radius:50%;
+  border:1px dashed rgba(154,117,38,.4)}
+.inv-info-body{display:block}
+.inv-info-body b{display:block;font-size:15px;color:var(--inv-ink)}
+.inv-info-body em{display:block;margin-top:6px;font-size:12.5px;line-height:1.85;color:var(--inv-ink-soft)}
+
+/* ---------- RSVP: arch panel, underlined fields, pill choices ---------- */
+#rsvp .inv-form{position:relative;padding:2px 4px 0}
+#rsvp .inv-form::before{content:"";position:absolute;inset:-14px -10px auto -10px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(200,162,74,.5),transparent);pointer-events:none}
+#rsvp .inv-field{position:relative;z-index:2}
+.inv-field input,.inv-field textarea{border:0;border-bottom:1px solid rgba(200,162,74,.5);border-radius:0;
+  background:transparent;padding:0 2px;height:36px;color:var(--inv-accent-2);font-size:15px;box-shadow:none}
+.inv-field label{margin-bottom:2px}
+.inv-field input:focus,.inv-field textarea:focus{outline:none;border-bottom-color:var(--inv-accent-2)}
+.inv-field input::placeholder{color:rgba(240,220,162,.4)}
+.inv-seg{gap:10px}
+.inv-seg button{border-radius:999px;border:1px solid rgba(200,162,74,.45);padding:12px 8px}
+.inv-seg button[aria-pressed="true"]{background:var(--inv-gold-grad);border-color:transparent;color:#3A1D06;font-weight:600}
+.inv-stepper{border-radius:999px;border:1px solid rgba(200,162,74,.45);padding:0 4px}
+.inv-stepper button{color:var(--inv-accent-2)}
+.inv-thanks{clip-path:var(--sh-plate);border:0;border-radius:0;background:rgba(200,162,74,.1);padding:34px 20px 26px}
+
+/* actions + brand + music strip */
+.inv-actions .inv-btn{border-radius:999px}
+#rsvp .inv-foot{position:static;left:auto;right:auto;bottom:auto;margin-top:18px;opacity:.55}
+body[data-sections="full"]{height:100vh;height:100dvh;overflow:hidden}
+body[data-sections="full"] #invite{height:calc(100vh - 52px);height:calc(100dvh - 52px);
+  overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+body[data-sections="full"] .inv-music{top:auto;bottom:0;left:0;right:0;height:52px;justify-content:center;
+  padding:0 16px;border-radius:0;border:0;border-top:1px solid rgba(212,175,55,.55);
+  background:linear-gradient(180deg,#2a0610,#1c040a);backdrop-filter:none;
+  font-size:11.5px;letter-spacing:.16em;box-shadow:0 -14px 30px -16px rgba(0,0,0,.75)}
+body[data-sections="full"] .inv-music::before{content:"\266A";font-size:13px;line-height:1;
+  color:rgba(212,175,55,.85);margin-inline-end:2px}
+
+/* scroll reveal */
+html.inv-js body[data-sections="full"] .inv-sec:not(.inv-cover){opacity:0;transform:translateY(22px);
+  transition:opacity .7s ease,transform .7s cubic-bezier(.22,.8,.3,1)}
+html.inv-js body[data-sections="full"] .inv-sec.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html.inv-js body[data-sections="full"] .inv-sec:not(.inv-cover){opacity:1;transform:none}
+}
+
+/* ---------- layout for the sections the renderer builds ---------- */
+.inv-story-intro{max-width:330px;text-align:center;font-size:14px;line-height:2.05;opacity:.9;margin-bottom:20px}
+.inv-miles{width:100%;max-width:330px;position:relative;padding-right:22px}
+.inv-mile{position:relative;padding-bottom:20px;display:flex;gap:12px;align-items:flex-start}
+.inv-mile:last-child{padding-bottom:0}
+.inv-mile-date{font-family:var(--inv-latin);font-size:12px;color:var(--inv-accent-2);min-width:46px;
+  letter-spacing:.06em;padding-top:2px}
+.inv-mile-title{font-size:16px;color:var(--inv-surface)}
+.inv-mile-text{font-size:12.5px;line-height:1.85;opacity:.78;margin-top:3px}
+.inv-info-list{width:100%;max-width:322px;display:flex;flex-direction:column;gap:20px}
+.inv-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px;position:relative}
+.inv-actions-note{position:absolute;bottom:-22px;left:0;right:0;text-align:center;font-size:11.5px;
+  color:#7A5A1E;opacity:0;transition:opacity .3s}
+.inv-actions-note.is-on{opacity:1}
+.inv-lightbox{position:fixed;inset:0;z-index:90;background:rgba(20,3,8,.94);display:grid;place-items:center;
+  padding:18px;animation:invFadeIn .25s ease both}
+.inv-locked{overflow:hidden}
+
+/* ---------- envelope: an arched pocket with a scalloped flap ---------- */
+.inv-envelope{clip-path:var(--sh-plate);border:0;border-radius:0;
+  box-shadow:0 24px 44px -26px rgba(0,0,0,.9)}
+.inv-envelope::after{inset:6px;border:1px solid rgba(200,162,74,.3);clip-path:var(--sh-plate)}
+.inv-flap{height:102px;background:linear-gradient(170deg,#8A2036,#5E1022 72%);
+  clip-path:polygon(0.0% 0.0%,100.0% 0.0%,100.0% 0.0%,99.9% 4.6%,98.0% 8.3%,94.4% 11.1%,94.4% 11.1%,94.3% 15.7%,92.4% 19.4%,88.9% 22.2%,88.9% 22.2%,88.7% 26.8%,86.9% 30.5%,83.3% 33.3%,83.3% 33.3%,83.2% 37.9%,81.3% 41.6%,77.8% 44.4%,77.8% 44.4%,77.6% 49.0%,75.8% 52.7%,72.2% 55.6%,72.2% 55.6%,72.1% 60.1%,70.2% 63.8%,66.7% 66.7%,66.7% 66.7%,66.5% 71.2%,64.7% 74.9%,61.1% 77.8%,61.1% 77.8%,61.0% 82.3%,59.1% 86.0%,55.6% 88.9%,55.6% 88.9%,55.4% 93.4%,53.6% 97.1%,50.0% 100.0%,50.0% 100.0%,46.4% 97.1%,44.6% 93.4%,44.4% 88.9%,44.4% 88.9%,40.9% 86.0%,39.0% 82.3%,38.9% 77.8%,38.9% 77.8%,35.3% 74.9%,33.5% 71.2%,33.3% 66.7%,33.3% 66.7%,29.8% 63.8%,27.9% 60.1%,27.8% 55.6%,27.8% 55.6%,24.2% 52.7%,22.4% 49.0%,22.2% 44.4%,22.2% 44.4%,18.7% 41.6%,16.8% 37.9%,16.7% 33.3%,16.7% 33.3%,13.1% 30.5%,11.3% 26.8%,11.1% 22.2%,11.1% 22.2%,7.6% 19.4%,5.7% 15.7%,5.6% 11.1%,5.6% 11.1%,2.0% 8.3%,0.1% 4.6%,-0.0% 0.0%);filter:drop-shadow(0 2px 1px rgba(0,0,0,.3))}
+.inv-flap::after{background-size:46px 46px;opacity:.85}
+
+/* each guest-info plaque gets its own silhouette */
+.inv-info-row:nth-child(2){clip-path:var(--sh-oct)}
+.inv-info-row:nth-child(2)::before{clip-path:var(--sh-oct)}
+.inv-info-row:nth-child(3){clip-path:var(--sh-scallop)}
+.inv-info-row:nth-child(3)::before{clip-path:var(--sh-scallop)}
+.inv-info-row:nth-child(3){padding-top:38px}
+
+/* ---------- photographic grounds: one image per section, scrimmed for text ---------- */
+.inv-sec > .inv-bg{position:absolute;inset:-10px;z-index:0;pointer-events:none;
+  background-image:var(--bg);background-size:cover;background-position:var(--bg-pos,center);
+  filter:blur(var(--bg-blur,3px)) saturate(.92) brightness(var(--bg-bright,.82));
+  transform:scale(1.03)}
+.inv-bg::after{content:"";position:absolute;inset:0;background:var(--bg-scrim)}
+.inv-sec > .inv-frame{z-index:1}
+.inv-sec > *:not(.inv-frame):not(.inv-bg){position:relative;z-index:1}
+
+#cover{--bg:url("../../assets/bg/cover-aisle.webp");--bg-blur:1px;--bg-bright:1.05;
+  --bg-scrim:radial-gradient(105% 70% at 50% 34%,rgba(60,16,26,.30) 0%,rgba(40,10,18,.52) 58%,rgba(28,7,13,.78) 100%),linear-gradient(rgba(74,20,34,.18),rgba(74,20,34,.18))}
+#names{--bg:url("../../assets/bg/cover-hall.webp");--bg-blur:0px;--bg-bright:1.15;
+  --bg-scrim:radial-gradient(100% 70% at 50% 40%,rgba(14,3,8,.62) 0%,rgba(22,5,11,.30) 58%,rgba(24,5,11,0) 100%),linear-gradient(180deg,rgba(56,14,24,.50),rgba(36,9,16,.66))}
+#details{--bg:url("../../assets/bg/details-onyx.webp");--bg-blur:1px;--bg-bright:1.05;
+  --bg-scrim:radial-gradient(100% 70% at 50% 45%,rgba(16,4,9,.55) 0%,rgba(20,5,10,.20) 60%,rgba(20,5,10,0) 100%),linear-gradient(180deg,rgba(60,15,26,.62),rgba(40,10,18,.74))}
+#countdown{--bg:url("../../assets/bg/countdown-bokeh.webp");--bg-blur:3px;--bg-bright:.72;
+  --bg-scrim:radial-gradient(100% 70% at 50% 45%,rgba(16,4,9,.55) 0%,rgba(20,5,10,.20) 60%,rgba(20,5,10,0) 100%),linear-gradient(180deg,rgba(60,15,26,.60),rgba(40,10,18,.74))}
+#schedule{--bg:url("../../assets/bg/names-crystal.webp");--bg-blur:2px;--bg-bright:.85;
+  --bg-scrim:radial-gradient(100% 70% at 50% 45%,rgba(16,4,9,.66) 0%,rgba(20,5,10,.34) 60%,rgba(20,5,10,0) 100%),linear-gradient(180deg,rgba(58,14,25,.74),rgba(38,9,17,.84))}
+#photos{--bg:url("../../assets/bg/photos-silk.webp");--bg-blur:0px;--bg-bright:1.05;
+  --bg-scrim:linear-gradient(180deg,rgba(252,247,237,.74),rgba(243,231,211,.82))}
+#story{--bg:url("../../assets/bg/story-candle.webp");--bg-blur:1px;--bg-bright:1.45;--bg-pos:50% 92%;
+  --bg-scrim:radial-gradient(100% 70% at 50% 45%,rgba(16,4,9,.46) 0%,rgba(20,5,10,.16) 62%,rgba(20,5,10,0) 100%),linear-gradient(180deg,rgba(58,14,25,.50),rgba(38,9,17,.66))}
+#guestinfo{--bg:url("../../assets/bg/info-marble.webp");--bg-blur:0px;--bg-bright:1.04;
+  --bg-scrim:linear-gradient(180deg,rgba(252,247,237,.74),rgba(242,230,209,.82))}
+#rsvp{--bg:url("../../assets/bg/rsvp-velvet.webp");--bg-blur:1px;--bg-bright:1.0;
+  --bg-scrim:radial-gradient(100% 70% at 50% 45%,rgba(14,3,8,.62) 0%,rgba(20,5,10,.26) 60%,rgba(20,5,10,0) 100%),linear-gradient(180deg,rgba(54,13,23,.66),rgba(34,8,15,.78))}

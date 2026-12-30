@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#33060F">
+<title>عدّل دعوتك — OUR MEMORIES</title>
+<link rel="stylesheet" href="../kit/assets/base.css">
+<link rel="stylesheet" href="../kit/templates/01-burgundy-gold/theme.css">
+<link rel="stylesheet" href="../kit/assets/palette.css">
+<link rel="stylesheet" href="../kit/assets/editor.css">
+</head>
+<body data-sections="full" data-cover="envelope" data-theme="01-burgundy-gold" data-data="../kit/data/ahmed-sara.json">
+<div id="invite"></div>
+
+<div id="ed-start" class="ed-start" hidden>
+  <div class="ed-start-in">
+    <div class="ed-start-kicker">OUR MEMORIES</div>
+    <h1>دعوة جديدة</h1>
+    <p>اختار المناسبة، وهنجهّزلك الدعوة بكلامها وألوانها وصورها. بعد كده تعدّل أي حاجة بنفسك.</p>
+    <div class="ed-occs" id="ed-occs"></div>
+    <button class="ed-linkbtn" id="ed-start-resume" hidden>افتح آخر دعوة عدّلتها</button>
+  </div>
+</div>
+
+<div id="ed-bar" class="ed-bar" hidden>
+  <button class="ed-chip" data-sheet="occasion"><i>◆</i>المناسبة</button>
+  <button class="ed-chip" data-sheet="bg"><i>▤</i>الخلفية</button>
+  <button class="ed-chip" data-sheet="music"><i>♪</i>الموسيقى</button>
+  <button class="ed-chip" data-sheet="text"><i>✎</i>الكلام</button>
+  <button class="ed-chip" data-sheet="colors"><i>◐</i>الألوان</button>
+  <button class="ed-chip ed-chip--save" data-sheet="save"><i>↗</i>حفظ</button>
+</div>
+
+<div id="ed-sheet" class="ed-sheet" hidden>
+  <div class="ed-sheet-head">
+    <button class="ed-x" id="ed-close" aria-label="إغلاق">✕</button>
+    <span id="ed-title">تعديل</span>
+  </div>
+  <div class="ed-sheet-body" id="ed-body"></div>
+</div>
+<div id="ed-veil" class="ed-veil" hidden></div>
+<div id="ed-toast" class="ed-toast"></div>
+
+<script src="../kit/assets/doc.js"></script>
+<script>window.__edOwnsBoot = true;</script>
+<script src="../kit/assets/invite.js"></script>
+<script src="../kit/assets/editor.js"></script>
+</body>
+</html>

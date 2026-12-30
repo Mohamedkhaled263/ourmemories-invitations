@@ -1,0 +1,207 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Instinct e-invitation data",
+  "type": "object",
+  "required": [
+    "version",
+    "couple",
+    "event",
+    "venue",
+    "schedule",
+    "rsvp",
+    "copy"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "couple": {
+      "type": "object",
+      "required": [
+        "groom",
+        "bride"
+      ],
+      "properties": {
+        "groom": {
+          "$ref": "#/definitions/person"
+        },
+        "bride": {
+          "$ref": "#/definitions/person"
+        },
+        "monogram": {
+          "type": "string",
+          "maxLength": 8
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "required": [
+        "dateISO",
+        "dateAr"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "wedding",
+            "engagement",
+            "henna",
+            "katb"
+          ]
+        },
+        "dateISO": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "dateAr": {
+          "type": "string"
+        },
+        "dateEn": {
+          "type": "string"
+        },
+        "timeAr": {
+          "type": "string"
+        }
+      }
+    },
+    "venue": {
+      "type": "object",
+      "required": [
+        "nameAr"
+      ],
+      "properties": {
+        "nameAr": {
+          "type": "string"
+        },
+        "nameEn": {
+          "type": "string"
+        },
+        "addressAr": {
+          "type": "string"
+        },
+        "mapUrl": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "schedule": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "time",
+          "titleAr"
+        ],
+        "properties": {
+          "time": {
+            "type": "string"
+          },
+          "titleAr": {
+            "type": "string"
+          },
+          "noteAr": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "rsvp": {
+      "type": "object",
+      "properties": {
+        "whatsapp": {
+          "type": "string",
+          "description": "digits only, e.g. 201012345678; empty hides the WhatsApp send"
+        },
+        "maxGuests": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "deadlineAr": {
+          "type": "string"
+        }
+      }
+    },
+    "music": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "generated",
+            "file",
+            "silent"
+          ]
+        },
+        "src": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "labelAr": {
+          "type": "string"
+        }
+      }
+    },
+    "photos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "src"
+        ],
+        "properties": {
+          "src": {
+            "type": "string"
+          },
+          "alt": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "theme": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "colors": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "fontPair": {
+          "type": "string"
+        }
+      }
+    },
+    "copy": {
+      "type": "object",
+      "required": [
+        "greetingAr",
+        "openCtaAr",
+        "rsvpTitleAr"
+      ],
+      "additionalProperties": true
+    }
+  },
+  "definitions": {
+    "person": {
+      "type": "object",
+      "required": [
+        "ar"
+      ],
+      "properties": {
+        "ar": {
+          "type": "string"
+        },
+        "en": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

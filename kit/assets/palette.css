@@ -1,0 +1,62 @@
+/* Colour binding.
+   theme.css owns shape and ornament; this file owns which colour those shapes take.
+   Every rule here is scoped to html.inv-palette, which the renderer adds only when
+   the document carries a palette of its own. With no palette the theme is untouched. */
+
+/* ---------- verse block: a quotation held in the dark ---------- */
+.inv-verse{min-height:auto;padding:96px 32px 88px;text-align:center}
+.inv-verse-text{max-width:330px;font-size:19px;line-height:2.15;color:var(--inv-accent-2);position:relative;z-index:2}
+.inv-verse-src{margin-top:18px;font-size:12.5px;letter-spacing:.06em;opacity:.7;position:relative;z-index:2}
+
+/* ---------- the palette ---------- */
+html.inv-palette body{background:
+  radial-gradient(120% 70% at 50% 0%,var(--inv-bg-2) 0%,var(--inv-bg) 62%)}
+html.inv-palette .inv-sec--dark{background:
+  radial-gradient(120% 80% at 50% -10%,color-mix(in srgb,var(--inv-bg-2) 82%,#fff 18%) 0%,var(--inv-bg-2) 45%,var(--inv-bg) 100%)}
+html.inv-palette .inv-sec--light{background:
+  radial-gradient(120% 70% at 50% 0%,var(--inv-surface-2) 0%,var(--inv-surface) 62%,color-mix(in srgb,var(--inv-surface) 88%,#000 12%) 100%)}
+html.inv-palette .inv-reveal{background:linear-gradient(180deg,var(--inv-surface-2),var(--inv-surface))}
+html.inv-palette .inv-envelope{background:
+  radial-gradient(120% 100% at 50% 0%,color-mix(in srgb,var(--inv-bg-2) 88%,#fff 12%),var(--inv-bg) 72%)}
+html.inv-palette .inv-flap{background:linear-gradient(170deg,color-mix(in srgb,var(--inv-bg-2) 78%,#fff 22%),var(--inv-bg-2) 72%)}
+html.inv-palette .inv-cd-cell::before{background:linear-gradient(180deg,var(--inv-bg-2),var(--inv-bg))}
+html.inv-palette .inv-card{background:linear-gradient(180deg,var(--inv-surface-2),color-mix(in srgb,var(--inv-surface) 92%,#000 8%))}
+html.inv-palette .inv-card .inv-k,
+html.inv-palette .inv-tl-time,
+html.inv-palette .inv-names .inv-dline{color:color-mix(in srgb,var(--inv-accent) 74%,#000 26%)}
+html.inv-palette .inv-map{border-color:color-mix(in srgb,var(--inv-accent) 70%,#000 30%);
+  background:color-mix(in srgb,var(--inv-accent) 14%,transparent);color:var(--inv-ink)}
+html.inv-palette .inv-info-row{background:linear-gradient(180deg,var(--inv-surface-2),color-mix(in srgb,var(--inv-surface) 88%,#000 12%))}
+html.inv-palette .inv-info-row::before{border-color:color-mix(in srgb,var(--inv-accent) 60%,#000 40%)}
+html.inv-palette .inv-info-ico{color:color-mix(in srgb,var(--inv-accent) 74%,#000 26%);
+  background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--inv-accent) 24%,transparent),transparent)}
+html.inv-palette .inv-info-ico::after{border-color:color-mix(in srgb,var(--inv-accent) 42%,transparent)}
+html.inv-palette .inv-thanks{background:color-mix(in srgb,var(--inv-accent) 11%,transparent)}
+html.inv-palette .inv-field input,html.inv-palette .inv-field textarea{color:var(--inv-accent-2);
+  border-bottom-color:color-mix(in srgb,var(--inv-accent) 55%,transparent)}
+html.inv-palette .inv-seg button{border-color:color-mix(in srgb,var(--inv-accent) 48%,transparent)}
+html.inv-palette .inv-stepper{border-color:color-mix(in srgb,var(--inv-accent) 48%,transparent)}
+html.inv-palette .inv-btn--solid{color:color-mix(in srgb,var(--inv-bg) 80%,#000 20%)}
+html.inv-palette .inv-sec--light .inv-btn--ghost{color:color-mix(in srgb,var(--inv-accent) 62%,#000 38%);
+  border-color:color-mix(in srgb,var(--inv-accent) 45%,#000 20%)}
+html.inv-palette .inv-actions-note{color:color-mix(in srgb,var(--inv-accent) 62%,#000 38%)}
+html.inv-palette .inv-mile-title{color:var(--inv-surface)}
+html.inv-palette .inv-music{border-top-color:color-mix(in srgb,var(--inv-accent) 55%,transparent);
+  background:linear-gradient(180deg,var(--inv-bg-2),var(--inv-bg))}
+html.inv-palette .inv-sec--light .inv-frame::before{filter:saturate(.9) brightness(.8)}
+
+/* photographic grounds follow the palette's own light or dark surface */
+html.inv-palette #photos,html.inv-palette #guestinfo{--bg-scrim:linear-gradient(180deg,
+  color-mix(in srgb,var(--inv-surface-2) 78%,transparent),color-mix(in srgb,var(--inv-surface) 86%,transparent))}
+html.inv-palette #cover,html.inv-palette #names,html.inv-palette #details,html.inv-palette #countdown,
+html.inv-palette #schedule,html.inv-palette #story,html.inv-palette #rsvp,html.inv-palette #verse{
+  --bg-scrim:radial-gradient(105% 70% at 50% 40%,color-mix(in srgb,var(--inv-bg) 66%,transparent) 0%,
+    color-mix(in srgb,var(--inv-bg) 44%,transparent) 60%,color-mix(in srgb,var(--inv-bg) 22%,transparent) 100%),
+    linear-gradient(180deg,color-mix(in srgb,var(--inv-bg-2) 76%,transparent),color-mix(in srgb,var(--inv-bg) 90%,transparent))}
+
+/* a section whose ground is a photograph carries light type, whatever its surface
+   colour is: the cream surfaces only work where the cream ground survives */
+.inv-sec--light.has-photo .inv-ar,.inv-sec--light.has-photo .inv-dar{color:var(--inv-surface-2)}
+.inv-sec--light.has-photo .inv-dline,.inv-sec--light.has-photo .inv-pre{color:var(--inv-accent-2)}
+.inv-sec--light.has-photo .inv-names h1{text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.inv-sec--light.has-photo .inv-frame::before{filter:none}
