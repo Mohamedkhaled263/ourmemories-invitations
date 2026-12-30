@@ -258,7 +258,7 @@
       '<div class="om-field"><label for="s-name">الاسم</label><input id="s-name" type="text" autocomplete="name"></div>' +
       '<div class="om-field"><label for="s-phone">رقم الموبايل</label>' +
       '<input id="s-phone" class="ltr" type="tel" inputmode="numeric" maxlength="13" placeholder="01xxxxxxxxx">' +
-      '<div class="om-hint">حسابك بيتعمل برقمك. لو عندك طلب قديم عملتيه من غير حساب، هتضيفيه لحسابك من «تابعي طلب بالكود».</div></div>' +
+      '<div class="om-hint">اعملي الحساب بنفس الرقم اللي طلبتي بيه. بعد كده من «تابعي طلب بالكود» في حسابك، اكتبي كود الطلب ورقمك، والطلب هيتضاف لطلباتك.</div></div>' +
       '<div class="om-field"><label for="s-pass">كلمة السر</label>' +
       '<input id="s-pass" type="password" autocomplete="new-password" placeholder="٦ حروف على الأقل"></div>' +
       '<div class="om-err" id="s-err"></div>' +
