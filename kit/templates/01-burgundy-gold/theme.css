@@ -362,3 +362,36 @@ body[data-sections="full"] .inv-music{height:auto;min-height:52px;padding-bottom
 .inv-cover-copy::before{content:"";position:absolute;inset:-6px -18px;border-radius:50%/40%;
   background:radial-gradient(60% 60% at 50% 50%,rgba(24,5,11,.55),rgba(24,5,11,.22) 60%,transparent 78%);
   pointer-events:none;z-index:-1}
+
+/* ---------- the cover copy over the bright curtain ----------
+   The gold greeting, the gold names and the cream date sat on a near-white curtain:
+   measured 1.7-2.3:1 at 390px. The pool behind them was dark and far too weak to carry
+   light gold, so the copy now sits on a soft pool of the template's own paper and takes
+   its ink from the palette (--inv-ink), the same deep burgundy the card and the rest of
+   template 01 use. Colours stay on the theme variables so the editor's palette picker
+   still drives them. */
+.inv-cover-copy{position:relative;isolation:isolate;padding:16px 24px}
+.inv-cover-copy::before{content:"";position:absolute;inset:-18px -28px;border-radius:46%/40%;
+  background:radial-gradient(60% 66% at 50% 46%,color-mix(in srgb,var(--inv-surface) 92%,transparent) 0%,
+    color-mix(in srgb,var(--inv-surface) 58%,transparent) 58%,
+    color-mix(in srgb,var(--inv-surface) 0%,transparent) 92%),
+    color-mix(in srgb,var(--inv-surface) 76%,transparent);
+  filter:blur(16px);pointer-events:none;z-index:-1}
+.inv-cover-copy .inv-cover-greet{color:color-mix(in srgb,var(--inv-ink) 84%,var(--inv-accent) 16%);
+  opacity:1;text-shadow:0 1px 0 color-mix(in srgb,var(--inv-surface) 70%,transparent)}
+.inv-cover-names{color:var(--inv-ink);
+  text-shadow:0 1px 0 color-mix(in srgb,var(--inv-surface) 75%,transparent),0 10px 26px rgba(24,5,11,.18)}
+.inv-cover-names .inv-amp{color:color-mix(in srgb,var(--inv-ink) 62%,var(--inv-accent) 38%)}
+.inv-cover-date{color:color-mix(in srgb,var(--inv-ink) 92%,var(--inv-accent) 8%);
+  opacity:1;text-shadow:0 1px 0 color-mix(in srgb,var(--inv-surface) 70%,transparent)}
+
+/* ---------- the card's date line was under the envelope ----------
+   On 01 the card is 190px tall with 34px of top padding, and the envelope sits in
+   front of the card's bottom 25px. The date ran to y=365 with the envelope starting
+   at y=336, so the wedding date was hidden. Tightening the card's own padding and
+   the gaps around the ornament lifts the whole card face 40px, which puts the date
+   inside the card with clear space above the envelope edge. The seal stays where it
+   is and the card stays behind the envelope. */
+.inv-reveal{padding:22px 18px 16px}
+.inv-reveal .inv-orn{margin:5px 0 4px}
+.inv-reveal .inv-rc-date{margin-top:2px}
