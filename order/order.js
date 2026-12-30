@@ -72,11 +72,36 @@
   }
 
   function noDoc() {
+    /* الصفحة دي بتتفتح لوحدها كتير (حد بيدوس على /order/ من غير دعوة).
+       بدل شاشة فاضية، بتقول اللي بيعمله إيه، وبتوري اللي بيتشرى. */
+    var occs = (OM.state.occasions || []).filter(function (o) { return o && o.price != null && o.active !== false; });
+    var low = occs.length ? Math.min.apply(null, occs.map(function (o) { return +o.price; })) : 0;
+    var priceLine = low
+      ? '<p class="om-tiny muted" style="margin:12px 0 0">الأسعار بتبدأ من ' + OM.money(low) + '، والسعر بيظهر جوه المحرر قبل ما تطلبي.</p>'
+      : '';
+    var covers = ['01-burgundy-gold', '09-marble-gold'].map(function (t) {
+      return '<a href="../edit/" style="flex:1;display:block;border-radius:10px;overflow:hidden;' +
+        'border:1px solid var(--line-2)"><img src="../' + t + '.png" alt="تصميم دعوة" ' +
+        'style="width:100%;display:block" loading="lazy"></a>';
+    }).join('');
     main(
-      '<h1 class="om-h1">مفيش دعوة مفتوحة هنا</h1>' +
-      '<p class="om-sub">الشاشة دي بتفتح بعد ما تعملي دعوتك في المحرر. اعمليها الأول، وبعدين اضغطي «اطلب الدعوة».</p>' +
-      '<div class="om-card"><p class="om-sub" style="margin:0 0 14px">لو اللينك اللي وصلك ناقص، اطلبي من اللي بعتهولك يبعته تاني كامل.</p>' +
-      '<a class="om-btn om-btn--solid om-btn--wide" href="../edit/">افتحي المحرر</a></div>'
+      '<h1 class="om-h1">صفحة الطلب بتفتح بدعوة جاهزة</h1>' +
+      '<p class="om-sub">مفيش دعوة جوه اللينك اللي فتحته. الطلب بيمشي كده: بتعمل دعوتك في المحرر، وفي آخر شاشة بتضغط «اطلب الدعوة» — الزرار ده هو اللي بيفتح الصفحة دي بدعوتك جواها.</p>' +
+      '<div class="om-card">' +
+      '<b style="display:block;margin-bottom:10px">اللي بتشتريه</b>' +
+      '<ul class="om-sub" style="padding-inline-start:18px;margin:0">' +
+      '<li>لينك واحد تبعته على واتساب لكل الضيوف.</li>' +
+      '<li>تعديل لحد يوم المناسبة، من غير أي فلوس زيادة.</li>' +
+      '<li>الدعوة بتفضل شغالة على طول.</li>' +
+      '</ul>' + priceLine +
+      '</div>' +
+      '<div class="om-card" style="margin-top:12px">' +
+      '<b style="display:block;margin-bottom:10px">شوف الشكل قبل ما تبدأ</b>' +
+      '<div style="display:flex;gap:8px">' + covers + '</div>' +
+      '<a class="om-btn om-btn--solid om-btn--wide" href="../edit/" style="margin-top:14px">افتح المحرر وابدأ دعوتك</a>' +
+      '<a class="om-btn om-btn--ghost om-btn--wide" href="../account/" style="margin-top:10px">عندي طلب — أتابعه بكود</a>' +
+      '<p class="om-tiny muted" style="margin:12px 0 0">لو اللينك وصلك ناقص، اطلب من اللي بعتهولك يبعته تاني كامل.</p>' +
+      '</div>'
     );
     setStep(0);
   }
