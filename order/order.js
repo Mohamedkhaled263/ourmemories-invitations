@@ -3,6 +3,8 @@
   'use strict';
   var OM = window.OM, D = window.InviteDoc;
   var FREE_REPLIES = 5;
+  /* printed in Arabic-Indic digits like every other number on the site */
+  var FREE_TXT = String(FREE_REPLIES).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
   var S = {
     step: 1, packed: null, partial: null, occ: null, doc: null, template: null, link: null,
     quote: null, order: null, receipt: null, receiptPreview: '', busy: false,
@@ -139,7 +141,7 @@
       '<b style="display:block;margin-bottom:10px">اللي بتشتريه</b>' +
       '<ul class="om-sub" style="padding-inline-start:18px;margin:0">' +
       '<li>لينك واحد تبعته على واتساب لكل الضيوف.</li>' +
-      '<li>التصميم والنشر وأول ' + FREE_REPLIES + ' ردود مجانًا.</li>' +
+      '<li>التصميم والنشر وأول ' + FREE_TXT + ' ردود مجانًا.</li>' +
       '<li>بعد كده الدعوة بتقف مؤقتًا لحد ما تدفعي، وبترجع تفتح على طول.</li>' +
       '<li>تعديل لحد يوم المناسبة، من غير أي فلوس زيادة.</li>' +
       '</ul>' + priceLine +
@@ -186,7 +188,7 @@
     var bullets =
       '<ul class="om-sub" style="padding-inline-start:18px;margin:10px 0 0">' +
       '<li>لينك واحد تبعته على واتساب لكل الضيوف.</li>' +
-      '<li>التصميم والنشر وأول <b>' + FREE_REPLIES + '</b> ردود مجانًا.</li>' +
+      '<li>التصميم والنشر وأول <b>' + FREE_TXT + '</b> ردود مجانًا.</li>' +
       '<li>بعد كده الدعوة بتقف مؤقتًا لحد ما تدفعي، وبترجع تفتح على طول.</li>' +
       '<li>تعديل لحد يوم المناسبة، من غير أي فلوس زيادة.</li>' +
       '</ul>';
@@ -240,7 +242,7 @@
       '<button class="om-btn om-btn--sm om-btn--ghost" id="f-apply" style="min-width:76px">طبّق</button></div>' +
       '<div class="om-hint" id="f-code-msg"></div></div>' +
       '<div class="om-kv" style="border-top:1px dashed var(--line-2);padding-top:12px"><span>السعر اللي هيتحسب بعد الرد الخامس</span><b id="f-total">' + OM.money(S.quote && S.quote.total) + '</b></div>' +
-      '<p class="om-tiny muted" style="margin:8px 0 0">مفيش دفع دلوقتي. أول ' + FREE_REPLIES + ' ردود مجانية، وبعدها بنطلب منك الدفع وبنفتح الدعوة تاني.</p>' +
+      '<p class="om-tiny muted" style="margin:8px 0 0">مفيش دفع دلوقتي. أول ' + FREE_TXT + ' ردود مجانية، وبعدها بنطلب منك الدفع وبنفتح الدعوة تاني.</p>' +
       '</div>' +
       '<button class="om-btn om-btn--solid om-btn--wide" id="om-go3" style="margin-top:14px">اعملي الدعوة</button>' +
       '<button class="om-btn om-btn--ghost om-btn--wide" id="om-back1" style="margin-top:10px">رجوع للمعاينة</button>'
@@ -440,8 +442,8 @@
       '<div class="om-card" style="margin-top:12px">' +
       '<div class="om-card-h"><b>إزاي الحساب بيمشي</b><b style="font-size:19px">' + OM.money(price) + '</b></div>' +
       '<ul class="om-sub" style="padding-inline-start:18px;margin:10px 0 0">' +
-      '<li>أول <b>' + FREE_REPLIES + '</b> ردود من ضيوفك مجانية بالكامل.</li>' +
-      '<li>لما الردود توصل ' + FREE_REPLIES + '، الدعوة بتقف مؤقتًا — الضيوف بيلاقوا صفحة بتقول إنها متوقفة، مش صفحة بايظة.</li>' +
+      '<li>أول <b>' + FREE_TXT + '</b> ردود من ضيوفك مجانية بالكامل.</li>' +
+      '<li>لما الردود توصل ' + FREE_TXT + '، الدعوة بتقف مؤقتًا — الضيوف بيلاقوا صفحة بتقول إنها متوقفة، مش صفحة بايظة.</li>' +
       '<li>بتدفعي ' + OM.money(price) + ' على فودافون كاش أو إنستاباي، وبترفعي صورة التحويل، وأول ما نتأكد الدعوة بترجع تفتح وكل الردود بتكمل.</li>' +
       '</ul></div>' +
       '<div class="om-card center" style="margin-top:12px">' +
@@ -465,7 +467,7 @@
         var box = $('#om-paylink'); if (!box || !r || !r.ok) return;
         var url = location.origin + location.pathname + '?pay=' + S.order.id + '&k=' + r.pay_token;
         box.innerHTML = '<div class="om-card-h"><b>لينك الدفع</b></div>' +
-          '<p class="om-sub" style="margin:8px 0 10px">لما الردود توصل ' + FREE_REPLIES + ' هتحتاجي تدفعي، واللينك ده بيفتح شاشة الدفع من أي جهاز. احتفظي بيه لو هتكمّلي من موبايل تاني أو من لابتوب.</p>' +
+          '<p class="om-sub" style="margin:8px 0 10px">لما الردود توصل ' + FREE_TXT + ' هتحتاجي تدفعي، واللينك ده بيفتح شاشة الدفع من أي جهاز. احتفظي بيه لو هتكمّلي من موبايل تاني أو من لابتوب.</p>' +
           '<div class="om-btn-row">' +
           '<a class="om-btn om-btn--ghost om-btn--sm" href="' + OM.esc(url) + '">افتحي شاشة الدفع</a>' +
           '<button class="om-btn om-btn--ghost om-btn--sm" id="om-copy-pay">انسخي اللينك</button></div>';
