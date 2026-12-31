@@ -194,10 +194,16 @@
   .gate .line{font-family:var(--om-latin);font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;
     color:rgba(243,227,207,.82);margin:0}
   .gate .g-names{font-family:var(--om-latin);font-size:23px;letter-spacing:.05em;color:var(--om-cream-100);margin:0}
-  .gate .cta{min-height:56px;padding:0 20px;border:1px solid rgba(201,164,92,.65);border-radius:2px;
+  .gate .cta{min-height:48px;padding:0 22px;border:0;border-radius:0;position:relative;
     background:transparent;color:var(--om-cream-100);font-family:var(--om-latin);font-size:12px;
     letter-spacing:.26em;text-transform:uppercase;font-weight:400;
-    cursor:pointer;transition:border-color var(--om-t-fast) var(--om-ease)}
+    cursor:pointer;transition:color var(--om-t-fast) var(--om-ease)}
+  /* a hairline under the words instead of a box around them; the button keeps
+     its 48px height, so the tap target is unchanged */
+  .gate .cta::before{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:11px;
+    width:calc(100% - 44px);max-width:230px;height:1px;background:rgba(201,164,92,.62);
+    transition:background var(--om-t-fast) var(--om-ease)}
+  .gate .cta:hover::before,.gate .cta:focus-visible::before{background:rgba(201,164,92,.95)}
   .gate .cta:focus-visible{outline:none;box-shadow:var(--om-focus)}
   .gate .hint{font-size:10.5px;letter-spacing:.22em;color:rgba(243,227,207,.45);font-family:var(--om-latin)}
 
@@ -389,6 +395,7 @@
 
   /* gifts: only drawn when the couple has an InstaPay handle */
   .gifts{text-align:center;padding:var(--om-7) 0 var(--om-8)}
+  .gifts .k{letter-spacing:.38em;color:var(--om-gold-600)}
   .gifts .ask{font-family:var(--om-body);font-size:14.5px;color:rgba(243,227,207,.82);margin:0 auto var(--om-5);line-height:1.9;max-width:300px}
   .gift{display:inline-flex;flex-direction:column;align-items:center;gap:10px;background:none;border:0;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
   .gift-art{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:var(--om-wine-800);
@@ -921,7 +928,7 @@
       <p class="k">Photo Gallery</p>
       <p class="om-ar">لقطات من يومنا، ومن اللي فات من حكايتنا</p>
       <div class="gal-grid">
-        <figure class="g1"><img id="g-img" alt="" hidden><span class="ex">مثال</span></figure>
+        <figure class="g1"><span class="ex">مثال</span></figure>
         <figure class="g2"><span class="ex">مثال</span></figure>
         <figure class="g3"><span class="ex">مثال</span></figure>
         <figure class="g4"><span class="ex">مثال</span></figure>
@@ -966,7 +973,7 @@
       </div>
       <p class="om-cap">كل دعوة لشخصين</p>
       <div class="field"><label for="nm">Number of Guests</label><input id="nm" type="text" inputmode="numeric" autocomplete="off" maxlength="2" value="١"></div>
-      <div class="field field--area"><label for="msg">رسالة للعروسين · اختياري</label><textarea id="msg" rows="3" maxlength="280" placeholder="كلمة حلوة تفضل معاهم"></textarea></div>
+      <div class="field field--area" id="om-msg-wrap" hidden><label for="msg">رسالة للعروسين · اختياري</label><textarea id="msg" rows="3" maxlength="280" placeholder="كلمة حلوة تفضل معاهم"></textarea></div>
       <button class="send" id="send" type="button">SEND RSVP</button>
       <p class="rsvp-msg" id="rsvp-msg" role="status" hidden></p>
       <p class="rsvp-note" id="rsvp-note" role="status" hidden></p>
@@ -1281,6 +1288,8 @@
       }
       var ident = document.getElementById('om-ident');
       if (ident) ident.hidden = false;
+      var msgWrap = document.getElementById('om-msg-wrap');
+      if (msgWrap) msgWrap.hidden = false;
       if (st.state === 'paused') {
         var cap = st.free || st.limit || 0;
         var why = cap
