@@ -13,28 +13,7 @@
       if (location.hash === '#track') { S.tab = 'track'; }
       if (S.profile) return loadOrders();
       renderAuth();
-    }).catch(function (why) {
-      /* شاشة الصيانة بتتبني في core.js وبترفض بـ 'maint' — سيبها زي ما هي */
-      if (why === 'maint') return;
-      /* جلسة قديمة أو النت وقع: مينفعش نسيب الشاشة على السكلتون للأبد */
-      clearSessionAndShowLogin(why);
-    });
-  }
-
-  /* لو التوكن بتاعها بقى قديم (أو الحساب اتشال)، بنمسح الجلسة على الجهاز
-     وبنرجّعها لشاشة الدخول بدل ما تفضل مستنية. */
-  function clearSessionAndShowLogin(why) {
-    var done = function () {
-      S.profile = null;
-      S.orders = [];
-      renderAuth();
-      if (why !== 'offline') OM.toast('الجلسة انتهت، سجّلي دخول تاني');
-    };
-    try {
-      var r = OM.db.signOut();
-      if (r && r.then) r.then(done, done);
-      else done();
-    } catch (e) { done(); }
+    }).catch(function () { });
   }
 
   /* ---------------- داخل الحساب ---------------- */
@@ -45,12 +24,8 @@
       renderApp();
     }).catch(function (e) {
       main('<div class="om-empty"><b>مش قادرين نجيب طلباتك</b>' + OM.esc(e.message || '') +
-        '<div class="om-btn-row" style="margin-top:14px;justify-content:center">' +
-        '<button class="om-btn om-btn--ghost" id="retry">جرّب تاني</button>' +
-        '<button class="om-btn om-btn--ghost" id="relogin">خروج ودخول تاني</button></div></div>');
+        '<div style="margin-top:14px"><button class="om-btn om-btn--ghost" id="retry">جرّب تاني</button></div></div>');
       $('#retry').onclick = loadOrders;
-      /* لو المشكلة في الجلسة نفسها، الخروج والدخول هو الحل الوحيد */
-      $('#relogin').onclick = function () { clearSessionAndShowLogin(); };
     });
   }
 
@@ -144,6 +119,17 @@
         (e.note ? '<p>' + OM.esc(e.note) + '</p>' : '') + '</div>';
     });
     h += '</div>';
+
+    if (o.status === 'due' || o.status === 'receipt_review') {
+      h += '<div class="om-card om-card--gold" style="margin-top:12px">' +
+        '<b class="gold">' + (o.status === 'due' ? 'الدعوة واقفة لحد الدفع' : 'الإيصال قيد المراجعة') + '</b>' +
+        '<p class="om-sub" style="margin:6px 0 12px">' +
+        (o.status === 'due'
+          ? 'الردود وصلت الحد المجاني، فالدعوة بتقف مؤقتًا. حوّلي ' + OM.money(o.price) + ' وارفعي صورة التحويل، وأول ما نتأكد بترجع تفتح على طول.'
+          : 'بنراجع التحويل. أول ما نتأكد الدعوة بترجع تفتح لوحدها.') + '</p>' +
+        '<a class="om-btn om-btn--solid om-btn--wide" href="../order/?pay=' + OM.esc(o.id) + '">' +
+        (o.status === 'due' ? 'ادفعي وكمّلي' : 'شوفي حالة الإيصال') + '</a></div>';
+    }
 
     h += '<div class="om-btn-row" style="margin-top:18px">';
     if (o.invitation_link) h += '<a class="om-btn om-btn--ghost" href="' + OM.esc(OM.absLink(o.invitation_link)) + '" target="_blank" rel="noopener">معاينة</a>';
@@ -283,7 +269,7 @@
       '<div class="om-field"><label for="s-name">الاسم</label><input id="s-name" type="text" autocomplete="name"></div>' +
       '<div class="om-field"><label for="s-phone">رقم الموبايل</label>' +
       '<input id="s-phone" class="ltr" type="tel" inputmode="numeric" maxlength="13" placeholder="01xxxxxxxxx">' +
-      '<div class="om-hint">اعملي الحساب بنفس الرقم اللي طلبتي بيه. بعد كده من «تابعي طلب بالكود» في حسابك، اكتبي كود الطلب ورقمك، والطلب هيتضاف لطلباتك.</div></div>' +
+      '<div class="om-hint">حسابك بيتعمل برقمك. لو عندك طلب قديم عملتيه من غير حساب، هتضيفيه لحسابك من «تابعي طلب بالكود».</div></div>' +
       '<div class="om-field"><label for="s-pass">كلمة السر</label>' +
       '<input id="s-pass" type="password" autocomplete="new-password" placeholder="٦ حروف على الأقل"></div>' +
       '<div class="om-err" id="s-err"></div>' +
@@ -344,10 +330,13 @@
             '<span>' + OM.fmtDate(e.at, true) + '</span>' + (e.note ? '<p>' + OM.esc(e.note) + '</p>' : '') + '</div>';
         });
         h += '</div></div>';
-        if (o.status === 'pending_payment' || o.status === 'rejected') {
+        if (o.status === 'due' || o.status === 'receipt_review') {
           h += '<div class="om-card om-card--gold" style="margin-top:12px">' +
-            '<b class="gold">محتاجة تكمّلي الدفع</b>' +
-            '<p class="om-sub" style="margin:6px 0 12px">حوّلي على الرقم اللي وصلك، وابعتيلنا صورة التحويل على واتساب مع كود الطلب.</p>' +
+            '<b class="gold">' + (o.status === 'due' ? 'الدعوة واقفة لحد الدفع' : 'الإيصال قيد المراجعة') + '</b>' +
+            '<p class="om-sub" style="margin:6px 0 12px">' +
+            (o.status === 'due'
+              ? 'الردود وصلت الحد المجاني، فالدعوة وقفت مؤقتًا. حوّلي ' + OM.money(o.price) + ' على فودافون كاش أو إنستاباي، وابعتيلنا صورة التحويل على واتساب مع كود الطلب.'
+              : 'بنراجع التحويل، وأول ما نتأكد الدعوة بترجع تفتح لوحدها.') + '</p>' +
             (OM.state.settings.support_whatsapp ? '<a class="om-btn om-btn--solid om-btn--wide" href="' +
               OM.esc(OM.waLink(OM.state.settings.support_whatsapp, 'مرحبا، عايزة أكمّل دفع الطلب ' + o.code)) +
               '" target="_blank" rel="noopener">كلّمينا على واتساب</a>' : '') + '</div>';

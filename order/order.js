@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   var OM = window.OM, D = window.InviteDoc;
+  var FREE_REPLIES = 5;
   var S = {
     step: 1, packed: null, partial: null, occ: null, doc: null, template: null, link: null,
     quote: null, order: null, receipt: null, receiptPreview: '', busy: false,
@@ -36,6 +37,8 @@
       S.from = qs.get('from');
       S.token = qs.get('t');
       S.packed = rawPacked();
+      var payId = qs.get('pay');
+      if (payId) { return openPay(payId); }
       if (!S.packed) { return noDoc(); }
       return D.decode(S.packed).then(function (partial) {
         if (!partial) return noDoc();
@@ -71,6 +74,42 @@
     }).catch(function () { /* الصيانة أو مشكلة في التهيئة: الشاشة اتغيّرت */ });
   }
 
+  /* فتح شاشة الدفع لطلب موجود (من حسابها، لما الدعوة تقف) */
+  function openPay(orderId) {
+    function local() {
+      try {
+        var mine = JSON.parse(localStorage.getItem('om:myorders') || '[]');
+        return mine.filter(function (x) { return x.id === orderId; })[0] || null;
+      } catch (e) { return null; }
+    }
+    function show(o) {
+      S.order = o; S.code = o.code;
+      S.quote = { total: o.price };
+      S.link = o.invitation_link || '';
+      if (o.status === 'due' || o.status === 'receipt_review') { return renderStep3(); }
+      if (o.status === 'live') { return renderLive(); }
+      return renderDone(o.status);
+    }
+    if (S.session) {
+      return OM.db.myOrders().then(function (rows) {
+        var hit = (rows || []).filter(function (r) { return (r.order || r).id === orderId; })[0];
+        if (hit) return show(hit.order || hit);
+        var l = local(); if (l) return OM.db.track(l.code, l.phone).then(function (r) {
+          if (!r || !r.found) return noDoc();
+          var o = r.order; o.token = l.token; return show(o);
+        }).catch(function () { noDoc(); });
+        return noDoc();
+      }).catch(function () { noDoc(); });
+    }
+    /* من غير حساب: الطلب المحفوظ على جهازها */
+    var l = local();
+    if (!l) return noDoc();
+    return OM.db.track(l.code, l.phone).then(function (r) {
+      if (!r || !r.found) return noDoc();
+      var o = r.order; o.token = l.token; return show(o);
+    }).catch(function () { noDoc(); });
+  }
+
   function noDoc() {
     /* الصفحة دي بتتفتح لوحدها كتير (حد بيدوس على /order/ من غير دعوة).
        بدل شاشة فاضية، بتقول اللي بيعمله إيه، وبتوري اللي بيتشرى. */
@@ -91,8 +130,9 @@
       '<b style="display:block;margin-bottom:10px">اللي بتشتريه</b>' +
       '<ul class="om-sub" style="padding-inline-start:18px;margin:0">' +
       '<li>لينك واحد تبعته على واتساب لكل الضيوف.</li>' +
+      '<li>التصميم والنشر وأول ' + FREE_REPLIES + ' ردود مجانًا.</li>' +
+      '<li>بعد كده الدعوة بتقف مؤقتًا لحد ما تدفعي، وبترجع تفتح على طول.</li>' +
       '<li>تعديل لحد يوم المناسبة، من غير أي فلوس زيادة.</li>' +
-      '<li>الدعوة بتفضل شغالة على طول.</li>' +
       '</ul>' + priceLine +
       '</div>' +
       '<div class="om-card" style="margin-top:12px">' +
@@ -137,8 +177,9 @@
     var bullets =
       '<ul class="om-sub" style="padding-inline-start:18px;margin:10px 0 0">' +
       '<li>لينك واحد تبعته على واتساب لكل الضيوف.</li>' +
+      '<li>التصميم والنشر وأول <b>' + FREE_REPLIES + '</b> ردود مجانًا.</li>' +
+      '<li>بعد كده الدعوة بتقف مؤقتًا لحد ما تدفعي، وبترجع تفتح على طول.</li>' +
       '<li>تعديل لحد يوم المناسبة، من غير أي فلوس زيادة.</li>' +
-      '<li>الدعوة بتفضل شغالة على طول.</li>' +
       '</ul>';
     main(
       '<h1 class="om-h1">دعوتك جاهزة</h1>' +
@@ -152,12 +193,13 @@
       '</div>' +
       '<div class="om-card om-card--gold" style="margin-top:12px">' +
       '<div class="om-card-h"><b>سعر الدعوة</b><b style="font-size:19px">' + OM.money(price) + '</b></div>' +
+      '<p class="om-tiny muted" style="margin:6px 0 0">مش بتدفعي دلوقتي. الدعوة بتشتغل وتتبعت لضيوفك، والدفع بيبقى مطلوب بعد الرد الخامس.</p>' +
       bullets +
       '<button class="om-btn om-btn--solid om-btn--wide" id="om-go2" style="margin-top:16px">' +
       (S.from ? 'احفظي النسخة الجديدة' : 'اطلب الدعوة') + '</button>' +
       '<a class="om-btn om-btn--ghost om-btn--wide" href="../edit/" style="margin-top:10px">أعدّل حاجة الأول</a>' +
       '</div>' +
-      '<p class="om-tiny muted center" style="margin-top:16px">الدفع فودافون كاش أو إنستاباي، وبترفعي صورة التحويل. مفيش كارت ولا اشتراك.</p>'
+      '<p class="om-tiny muted center" style="margin-top:16px">لما الدفع يبقى مطلوب: فودافون كاش أو إنستاباي، وبترفعي صورة التحويل. مفيش كارت ولا اشتراك.</p>'
     );
     $('#om-go2').onclick = function () { renderStep2(); };
   }
@@ -188,9 +230,10 @@
       '<input id="f-code" class="ltr" type="text" placeholder="CODE" style="flex:1">' +
       '<button class="om-btn om-btn--sm om-btn--ghost" id="f-apply" style="min-width:76px">طبّق</button></div>' +
       '<div class="om-hint" id="f-code-msg"></div></div>' +
-      '<div class="om-kv" style="border-top:1px dashed var(--line-2);padding-top:12px"><span>الإجمالي</span><b id="f-total">' + OM.money(S.quote && S.quote.total) + '</b></div>' +
+      '<div class="om-kv" style="border-top:1px dashed var(--line-2);padding-top:12px"><span>السعر اللي هيتحسب بعد الرد الخامس</span><b id="f-total">' + OM.money(S.quote && S.quote.total) + '</b></div>' +
+      '<p class="om-tiny muted" style="margin:8px 0 0">مفيش دفع دلوقتي. أول ' + FREE_REPLIES + ' ردود مجانية، وبعدها بنطلب منك الدفع وبنفتح الدعوة تاني.</p>' +
       '</div>' +
-      '<button class="om-btn om-btn--solid om-btn--wide" id="om-go3" style="margin-top:14px">كمّل للدفع</button>' +
+      '<button class="om-btn om-btn--solid om-btn--wide" id="om-go3" style="margin-top:14px">اعملي الدعوة</button>' +
       '<button class="om-btn om-btn--ghost om-btn--wide" id="om-back1" style="margin-top:10px">رجوع للمعاينة</button>'
     );
     $('#om-back1').onclick = function () { renderStep1(); };
@@ -255,7 +298,8 @@
       S.code = r.code;
       saveLocal(r, name, phone);
       S.busy = false;
-      if (r.paid) { renderDone('paid_processing'); return; }
+      if (r.paid) { renderDone('paid'); return; }
+      if ((r.status || 'live') === 'live') { renderDone('live'); return; }
       renderStep3();
     }).catch(function (e) {
       S.busy = false;
@@ -365,8 +409,49 @@
   }
 
   /* ---------------- ٤ · تم ---------------- */
+  /* ---------------- ٤ · الدعوة شغالة (بعد الإنشاء، من غير دفع) ---------------- */
+  function renderLive() {
+    var price = S.order && S.order.price != null ? S.order.price : (S.quote && S.quote.total);
+    var link = S.link || (S.order && S.order.invitation_link) || '';
+    var support = (S.pay && S.pay.support_whatsapp) || '';
+    var waHref = support ? OM.waLink(support, 'مرحبا، عندي سؤال عن دعوتي على OUR MEMORIES. كود الطلب: ' + S.code) : '';
+    main(
+      '<div class="center" style="padding-top:10px">' +
+      '<div style="width:66px;height:66px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;margin:0 auto 14px;color:var(--gold2);font-size:26px">✓</div>' +
+      '<h1 class="om-h1">دعوتك شغالة</h1>' +
+      '<p class="om-sub">ابعتيهالي على واتساب لكل ضيوفك من دلوقتي. مفيش أي دفع في الخطوة دي.</p>' +
+      '</div>' +
+      (link ? '<div class="om-card om-card--gold"><div class="om-card-h"><b>لينك دعوتك</b></div>' +
+        '<div class="om-btn-row" style="margin-top:10px">' +
+        '<a class="om-btn om-btn--solid" href="' + OM.esc(OM.absLink(link)) + '" target="_blank" rel="noopener">افتحي الدعوة</a>' +
+        '<button class="om-btn om-btn--ghost" id="om-copy-link">انسخي اللينك</button></div>' +
+        '<p class="om-tiny muted" style="margin:10px 0 0">ده نفس اللينك اللي هتلاقيه في حسابك في أي وقت.</p></div>' : '') +
+      '<div class="om-card" style="margin-top:12px">' +
+      '<div class="om-card-h"><b>إزاي الحساب بيمشي</b><b style="font-size:19px">' + OM.money(price) + '</b></div>' +
+      '<ul class="om-sub" style="padding-inline-start:18px;margin:10px 0 0">' +
+      '<li>أول <b>' + FREE_REPLIES + '</b> ردود من ضيوفك مجانية بالكامل.</li>' +
+      '<li>لما الردود توصل ' + FREE_REPLIES + '، الدعوة بتقف مؤقتًا — الضيوف بيلاقوا صفحة بتقول إنها متوقفة، مش صفحة بايظة.</li>' +
+      '<li>بتدفعي ' + OM.money(price) + ' على فودافون كاش أو إنستاباي، وبترفعي صورة التحويل، وأول ما نتأكد الدعوة بترجع تفتح وكل الردود بتكمل.</li>' +
+      '</ul></div>' +
+      '<div class="om-card center" style="margin-top:12px">' +
+      '<span class="om-tiny muted">كود الطلب</span>' +
+      '<div class="ltr" style="font-family:var(--latin);font-size:26px;letter-spacing:.16em;color:var(--gold2);margin:4px 0 10px">' + OM.esc(S.code) + '</div>' +
+      '<div style="margin-bottom:10px">' + OM.pill('live') + '</div>' +
+      '<button class="om-btn om-btn--ghost om-btn--sm" id="om-copy-code">انسخي الكود</button>' +
+      '</div>' +
+      '<div class="om-btn-row" style="margin-top:14px">' +
+      '<a class="om-btn om-btn--ghost" href="../account/#track">تابعي طلبك</a>' +
+      (waHref ? '<a class="om-btn om-btn--ghost" href="' + OM.esc(waHref) + '" target="_blank" rel="noopener">محتاجة مساعدة؟</a>' : '') +
+      '</div>' +
+      '<p class="om-tiny muted center" style="margin-top:16px">هنبعتلك رسالة على واتساب أول ما الدعوة تحتاج دفع.</p>'
+    );
+    $('#om-copy-code').onclick = function () { OM.copy(S.code, 'الكود اتنسخ'); };
+    var cl = $('#om-copy-link'); if (cl) cl.onclick = function () { OM.copy(OM.absLink(link), 'اللينك اتنسخ'); };
+  }
+
   function renderDone(status) {
     setStep(0);
+    if (status === 'live') { return renderLive(); }
     var p = payNumbers();
     var support = p.support_whatsapp || S.pay.support_whatsapp || '';
     var waHref = support ? OM.waLink(support, 'مرحبا، عندي طلب دعوة على OUR MEMORIES. كود الطلب: ' + S.code) : '';
