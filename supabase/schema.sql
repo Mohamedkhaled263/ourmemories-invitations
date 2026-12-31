@@ -24,7 +24,7 @@ create unique index if not exists profiles_phone_key on public.profiles (phone);
 create table if not exists public.occasions (
   id        text primary key,
   name_ar   text not null,
-  price     numeric(10,2) not null default 200 check (price >= 0),
+  price     numeric(10,2) not null default 199 check (price >= 0),
   active    boolean not null default true,
   sort      int not null default 0
 );
@@ -886,7 +886,7 @@ insert into public.settings (key, value, is_public) values
   ('pay_name',       '""'::jsonb, true),
   ('support_whatsapp', '""'::jsonb, true),
   ('banner',         '""'::jsonb, true),
-  ('price_from',     '150'::jsonb, true),
+  ('price_from',     '199'::jsonb, true),
   ('default_template', '"01-burgundy-gold"'::jsonb, true),
   ('flags',          '{"photo_upload": true, "music": true, "rsvp": true, "maintenance": false}'::jsonb, true),
   ('telegram_token', '""'::jsonb, false),

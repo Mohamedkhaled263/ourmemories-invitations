@@ -7,13 +7,13 @@
   function iso(msAgo) { return new Date(Date.now() - msAgo).toISOString(); }
 
   var OCCS = [
-    { id: 'wedding', name_ar: 'فرح', price: 200, active: true, sort: 1 },
-    { id: 'katb', name_ar: 'كتب كتاب', price: 200, active: true, sort: 2 },
-    { id: 'engagement', name_ar: 'خطوبة', price: 200, active: true, sort: 3 },
-    { id: 'sebou', name_ar: 'سبوع', price: 150, active: true, sort: 4 },
-    { id: 'birthday', name_ar: 'عيد ميلاد', price: 150, active: true, sort: 5 },
-    { id: 'graduation', name_ar: 'تخرج', price: 150, active: true, sort: 6 },
-    { id: 'opening', name_ar: 'افتتاح', price: 250, active: true, sort: 7 }
+    { id: 'wedding', name_ar: 'فرح', price: 199, active: true, sort: 1 },
+    { id: 'katb', name_ar: 'كتب كتاب', price: 199, active: true, sort: 2 },
+    { id: 'engagement', name_ar: 'خطوبة', price: 199, active: true, sort: 3 },
+    { id: 'sebou', name_ar: 'سبوع', price: 199, active: true, sort: 4 },
+    { id: 'birthday', name_ar: 'عيد ميلاد', price: 199, active: true, sort: 5 },
+    { id: 'graduation', name_ar: 'تخرج', price: 199, active: true, sort: 6 },
+    { id: 'opening', name_ar: 'افتتاح', price: 199, active: true, sort: 7 }
   ];
 
   function data(occ, groom, bride, dateISO, venue) {
@@ -107,7 +107,7 @@
         pay_name: 'محمد خالد',
         support_whatsapp: '200000000000',
         banner: '',
-        price_from: 150,
+        price_from: 199,
         default_template: '01-burgundy-gold',
         flags: { photo_upload: true, music: true, rsvp: true, maintenance: false }
       }

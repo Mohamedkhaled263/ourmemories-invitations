@@ -52,7 +52,10 @@
   function money(n) {
     if (n == null || n === '') return '—';
     var v = Math.round(Number(n) * 100) / 100;
-    return (v % 1 === 0 ? String(v) : v.toFixed(2)) + ' جنيه';
+    var s = (v % 1 === 0 ? String(v) : v.toFixed(2));
+    /* same digits as the public pages and the invitations: pricing.js prints
+       prices with arNum(), so the app pages match it instead of using Latin. */
+    return s.replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }) + ' جنيه';
   }
   OM.money = money;
 

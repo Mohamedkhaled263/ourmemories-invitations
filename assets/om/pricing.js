@@ -12,20 +12,25 @@
   var P = {
     model: 'after5',
     freeReplies: 5,
+    /* سعر واحد لكل تصميم وكل مناسبة. الرقم ده هو المصدر الوحيد:
+       كل مناسبة بتاخده، ولو قاعدة البيانات فيها أسعار تانية الصفحة بتاخد منها. */
+    price: 199,
     currency: 'جنيه',
     payMethods: 'فودافون كاش أو إنستاباي',
 
-    /* الأسعار الافتراضية. لو قاعدة البيانات فيها أسعار تانية، الصفحة بتاخد منها
+    /* المناسبات: الاسم والوصف بس. السعر واحد للكل وبيتحدد من فوق،
+       ولو قاعدة البيانات فيها أسعار تانية، الصفحة بتاخد منها
        (same source as the dashboard) — الرقم اللي العميلة بتدفعه هو الرقم اللي بتقراه. */
     occasions: [
-      { id: 'wedding',    ar: 'فرح',          price: 200, sample: 'أحمد و سارة',    hint: 'الظرف، الأقواس، حكايتكم، وبرنامج اليوم' },
-      { id: 'katb',       ar: 'كتب كتاب',     price: 200, sample: 'محمود و ندى',    hint: 'وقار وهدوء، وآية في أول الدعوة' },
-      { id: 'engagement', ar: 'خطوبة وشبكة',  price: 200, sample: 'كريم و مريم',    hint: 'ألوان مبهجة، وصور الشبكة' },
-      { id: 'henna',      ar: 'حنة',          price: 150, sample: 'حنة هبة',        hint: 'ليلة الحنة بشكلها، من غير ما تشبه الفرح' },
-      { id: 'sebou',      ar: 'سبوع',         price: 150, sample: 'سبوع يوسف',      hint: 'ألوان هادية، وكلام السبوع' },
-      { id: 'birthday',   ar: 'عيد ميلاد',    price: 150, sample: 'عيد ميلاد ليلى', hint: 'عدّاد للعمر، وصور وذكريات' },
-      { id: 'graduation', ar: 'تخرج',         price: 150, sample: 'تخرج عمر',       hint: 'برنامج الحفل، ومكان التصوير' },
-      { id: 'opening',    ar: 'افتتاح',       price: 250, sample: 'افتتاح كافيه النيل', hint: 'شكل الشركة، والبرنامج، وخريطة المكان' }
+      { id: 'wedding',    ar: 'فرح',          sample: 'أحمد و سارة',    hint: 'الظرف، الأقواس، حكايتكم، وبرنامج اليوم' },
+      { id: 'katb',       ar: 'كتب كتاب',     sample: 'محمود و ندى',    hint: 'وقار وهدوء، وآية في أول الدعوة' },
+      { id: 'aqd',        ar: 'عقد قران',     sample: 'عقد قران رنا',   hint: 'وقار وهدوء، وآية في أول الدعوة' },
+      { id: 'engagement', ar: 'خطوبة وشبكة',  sample: 'كريم و مريم',    hint: 'ألوان مبهجة، وصور الشبكة' },
+      { id: 'henna',      ar: 'حنة',          sample: 'حنة هبة',        hint: 'ليلة الحنة بشكلها، من غير ما تشبه الفرح' },
+      { id: 'sebou',      ar: 'سبوع',         sample: 'سبوع يوسف',      hint: 'ألوان هادية، وكلام السبوع' },
+      { id: 'birthday',   ar: 'عيد ميلاد',    sample: 'عيد ميلاد ليلى', hint: 'عدّاد للعمر، وصور وذكريات' },
+      { id: 'graduation', ar: 'تخرج',         sample: 'تخرج عمر',       hint: 'برنامج الحفل، ومكان التصوير' },
+      { id: 'opening',    ar: 'افتتاح',       sample: 'افتتاح كافيه النيل', hint: 'شكل الشركة، والبرنامج، وخريطة المكان' }
     ],
 
     includes: [
@@ -38,6 +43,9 @@
       'تعديل لحد يوم المناسبة، وكل تعديل بيبان عليه «تم التحديث»'
     ]
   };
+
+  /* كل مناسبة بتاخد السعر الواحد */
+  P.occasions.forEach(function (o) { o.price = P.price; });
 
   /* ---------- الجملة الواحدة اللي بتتقال في كل حتة ---------- */
   function rule() {
@@ -63,28 +71,36 @@
     }
     return 'التصميم مجاني · الدعوة ' + priceRangeShort() + ' مرة واحدة';
   }
-  function priceRange() {
-    var min = null, max = null;
+  /* كل المناسبات بسعر واحد → رقم واحد. لو الأسعار اختلفت يوم من الأيام،
+     بيرجع يقول المدى بدل ما يكدب. */
+  function priceSet() {
+    var out = [];
     P.occasions.forEach(function (o) {
-      if (min === null || o.price < min) min = o.price;
-      if (max === null || o.price > max) max = o.price;
+      if (o.price != null && out.indexOf(o.price) < 0) out.push(o.price);
     });
-    return 'من ' + arNum(min) + ' لـ ' + arNum(max) + ' ' + P.currency + ' حسب المناسبة';
+    out.sort(function (a, b) { return a - b; });
+    return out;
+  }
+  function priceRange() {
+    var v = priceSet();
+    if (!v.length) return '';
+    if (v.length === 1) return arNum(v[0]) + ' ' + P.currency;
+    return 'من ' + arNum(v[0]) + ' لـ ' + arNum(v[v.length - 1]) + ' ' + P.currency + ' حسب المناسبة';
   }
   function priceRangeShort() {
-    var min = null, max = null;
-    P.occasions.forEach(function (o) {
-      if (min === null || o.price < min) min = o.price;
-      if (max === null || o.price > max) max = o.price;
-    });
-    return 'من ' + arNum(min) + ' لـ ' + arNum(max) + ' ' + P.currency;
+    var v = priceSet();
+    if (!v.length) return '';
+    if (v.length === 1) return arNum(v[0]) + ' ' + P.currency;
+    return 'من ' + arNum(v[0]) + ' لـ ' + arNum(v[v.length - 1]) + ' ' + P.currency;
   }
   function arNum(n) {
     return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
   }
   function priceOf(id) {
     var o = P.occasions.filter(function (x) { return x.id === id; })[0];
-    return o ? o.price : null;
+    if (o && o.price != null) return o.price;
+    var v = priceSet();
+    return v.length === 1 ? v[0] : null;
   }
   function priceText(id) {
     var v = priceOf(id);
@@ -132,6 +148,8 @@
             if (o.id === row.id && row.price != null) o.price = Number(row.price);
           });
         });
+        var set = priceSet();
+        if (set.length === 1) P.price = set[0];
         render();
         return true;
       })
