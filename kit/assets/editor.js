@@ -1044,7 +1044,14 @@
         showStart(!!saved, function () { begin(saved); });
       });
     }).catch(function () {
-      document.body.innerHTML = '<pre style="padding:20px;color:#fff">occasions.json missing</pre>';
+      /* never leave a blank screen: the start panel is static HTML, show it */
+      var st = $('#ed-start');
+      if (st) st.hidden = false;
+      var inv = $('#invite');
+      if (!inv || !inv.children.length) {
+        var line = document.querySelector('.ed-hero-line');
+        if (line) line.textContent = 'مش قادرين نحمّل المناسبات دلوقتي. جرّبي تحديث الصفحة.';
+      }
     });
   }
 
@@ -1065,6 +1072,15 @@
       c.addEventListener('click', function () { openSheet(c.dataset.sheet); });
     });
     addDesignChip();
+    /* fail-safe: boot waits on a network fetch; if it stalls, show the start panel
+       instead of leaving a blank screen (the panel is plain HTML and needs nothing) */
+    setTimeout(function () {
+      var st = $('#ed-start');
+      if (!st || !st.hidden) return;
+      var bar = $('#ed-bar');
+      var inv = $('#invite');
+      if ((!bar || bar.hidden) && (!inv || !inv.children.length)) st.hidden = false;
+    }, 2500);
     $('#ed-close').addEventListener('click', closeSheet);
     $('#ed-veil').addEventListener('click', closeSheet);
     init();
