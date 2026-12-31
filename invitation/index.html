@@ -804,7 +804,7 @@
   <!-- SAVE THE DATE -->
   <section class="names">
     <div class="wrap">
-      <figure class="photo" id="ph" hidden><img id="ph-img" alt="صورة العروسين" src=""></figure>
+      <figure class="photo" id="ph-photo" hidden><img id="ph-img" alt="صورة العروسين" src=""></figure>
       <span class="om-eyebrow">Save The Date</span>
       <h1></h1>
       <p class="latin">Ahmed &amp; Sara</p>
@@ -1048,7 +1048,7 @@
     var card = document.getElementById('lc-img'), ph = document.getElementById('ph-img');
     if (card) { card.src = url; card.hidden = false;
       document.getElementById('lc-photo').classList.add('has'); }
-    if (ph) { ph.src = url; document.getElementById('ph').hidden = false; }
+    if (ph) { ph.src = url; document.getElementById('ph-photo').hidden = false; }
   })();
 
   /* ---------- guest count stays in Arabic-Indic numerals, 1..10 ---------- */
@@ -1523,7 +1523,7 @@
     }
 
     /* 2. hero photo: the light sweep needs a layer over the image */
-    var ph = document.getElementById('ph');
+    var ph = document.getElementById('ph-photo');
     if (ph && !ph.querySelector('.om-glow')) {
       var g = document.createElement('span');
       g.className = 'om-glow'; g.setAttribute('aria-hidden', 'true');
