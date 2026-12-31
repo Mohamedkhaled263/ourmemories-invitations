@@ -81,7 +81,7 @@
       : '';
     var covers = ['01-burgundy-gold', '09-marble-gold'].map(function (t) {
       return '<a href="../edit/" style="flex:1;display:block;border-radius:10px;overflow:hidden;' +
-        'border:1px solid var(--line-2)"><img src="../' + t + '.png" alt="تصميم دعوة" ' +
+        'border:1px solid var(--line-2)"><img src="../templates/thumbs/' + t + '.webp" alt="تصميم دعوة" ' +
         'style="width:100%;display:block" loading="lazy"></a>';
     }).join('');
     main(
