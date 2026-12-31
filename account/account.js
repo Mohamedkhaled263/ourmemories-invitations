@@ -127,7 +127,7 @@
         (o.status === 'due'
           ? 'الردود وصلت الحد المجاني، فالدعوة بتقف مؤقتًا. حوّلي ' + OM.money(o.price) + ' وارفعي صورة التحويل، وأول ما نتأكد بترجع تفتح على طول.'
           : 'بنراجع التحويل. أول ما نتأكد الدعوة بترجع تفتح لوحدها.') + '</p>' +
-        '<a class="om-btn om-btn--solid om-btn--wide" href="../order/?pay=' + OM.esc(o.id) + '">' +
+        '<a class="om-btn om-btn--solid om-btn--wide" href="../order/?pay=' + OM.esc(o.id) + (o.pay_token ? '&k=' + OM.esc(o.pay_token) : '') + '">' +
         (o.status === 'due' ? 'ادفعي وكمّلي' : 'شوفي حالة الإيصال') + '</a></div>';
     }
 

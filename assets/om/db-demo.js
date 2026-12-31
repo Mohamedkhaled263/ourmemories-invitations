@@ -144,6 +144,22 @@
         status: o.status, discount: disc, duplicate: false });
     },
 
+    payView: function (orderId, payToken) {
+      var st = load();
+      var o = st.orders.filter(function (x) { return x.id === orderId; })[0];
+      if (!o || !payToken || payToken !== o.guest_token) return Promise.resolve({ valid: false });
+      return Promise.resolve({ valid: true, code: o.code, price: o.price, status: o.status,
+                               support: (st.settings || {}).support_whatsapp || '' });
+    },
+    payToken: function (orderId, guestToken) {
+      var st = load();
+      var o = st.orders.filter(function (x) { return x.id === orderId; })[0];
+      return Promise.resolve(o && guestToken === o.guest_token ? { ok: true, pay_token: o.guest_token, status: o.status } : { ok: false });
+    },
+    attachReceiptPay: function (orderId, payToken, blob, name) {
+      return this.attachReceipt(orderId, null, blob, name);
+    },
+
     attachReceipt: function (orderId, token, blob, name) {
       var st = load();
       var o = st.orders.filter(function (x) { return x.id === orderId; })[0];

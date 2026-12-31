@@ -7,7 +7,7 @@
     step: 1, packed: null, partial: null, occ: null, doc: null, template: null, link: null,
     quote: null, order: null, receipt: null, receiptPreview: '', busy: false,
     idem: 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
-    session: null, code: '', pay: {}, from: null, token: null
+    session: null, code: '', pay: {}, from: null, token: null, payToken: null
   };
   function $(s, r) { return (r || document).querySelector(s); }
   function main(html) { $('#om-main').innerHTML = html; window.scrollTo(0, 0); }
@@ -36,6 +36,7 @@
       var qs = new URLSearchParams(location.search || '');
       S.from = qs.get('from');
       S.token = qs.get('t');
+      S.payToken = qs.get('k');
       S.packed = rawPacked();
       var payId = qs.get('pay');
       if (payId) { return openPay(payId); }
@@ -76,6 +77,14 @@
 
   /* فتح شاشة الدفع لطلب موجود (من حسابها، لما الدعوة تقف) */
   function openPay(orderId) {
+    /* لينك الدفع: الطلب والتوكن بس، من أي جهاز. بيشوف شاشة الدفع وبس. */
+    if (S.payToken) {
+      return OM.db.payView(orderId, S.payToken).then(function (v) {
+        if (!v || !v.valid) return noDoc();
+        return show({ id: orderId, code: v.code, price: v.price, status: v.status,
+                      pay_token: S.payToken });
+      }).catch(function () { noDoc(); });
+    }
     function local() {
       try {
         var mine = JSON.parse(localStorage.getItem('om:myorders') || '[]');
@@ -381,11 +390,13 @@
       if (!S.receipt) return;
       var b = this;
       busyBtn(b, true, 'بنرفع الإيصال…');
-      OM.db.attachReceipt(S.order.id, S.order.token, S.receipt, 'receipt.jpg')
+      (S.order.pay_token
+        ? OM.db.attachReceiptPay(S.order.id, S.order.pay_token, S.receipt, 'receipt.jpg')
+        : OM.db.attachReceipt(S.order.id, S.order.token, S.receipt, 'receipt.jpg'))
         .then(function () { renderDone('receipt_review'); })
         .catch(function (e) { busyBtn(b, false); $('#e-receipt').textContent = e.message || 'الرفع مش نافع، جرّبي تاني'; });
     };
-    $('#om-later').onclick = function () { renderDone('pending_payment'); };
+    $('#om-later').onclick = function () { renderDone('due'); };
     OM.$$('.om-copy', document).forEach(function (b) {
       b.onclick = function () { OM.copy(b.dataset.copy, 'الرقم اتنسخ'); };
     });
@@ -439,6 +450,7 @@
       '<div style="margin-bottom:10px">' + OM.pill('live') + '</div>' +
       '<button class="om-btn om-btn--ghost om-btn--sm" id="om-copy-code">انسخي الكود</button>' +
       '</div>' +
+      '<div class="om-card" id="om-paylink" hidden style="margin-top:12px"></div>' +
       '<div class="om-btn-row" style="margin-top:14px">' +
       '<a class="om-btn om-btn--ghost" href="../account/#track">تابعي طلبك</a>' +
       (waHref ? '<a class="om-btn om-btn--ghost" href="' + OM.esc(waHref) + '" target="_blank" rel="noopener">محتاجة مساعدة؟</a>' : '') +
@@ -447,6 +459,20 @@
     );
     $('#om-copy-code').onclick = function () { OM.copy(S.code, 'الكود اتنسخ'); };
     var cl = $('#om-copy-link'); if (cl) cl.onclick = function () { OM.copy(OM.absLink(link), 'اللينك اتنسخ'); };
+    /* لينك الدفع: لو هتكمّلي من جهاز تاني أو من لابتوب */
+    if (S.order && S.order.token) {
+      OM.db.payToken(S.order.id, S.order.token).then(function (r) {
+        var box = $('#om-paylink'); if (!box || !r || !r.ok) return;
+        var url = location.origin + location.pathname + '?pay=' + S.order.id + '&k=' + r.pay_token;
+        box.innerHTML = '<div class="om-card-h"><b>لينك الدفع</b></div>' +
+          '<p class="om-sub" style="margin:8px 0 10px">لما الردود توصل ' + FREE_REPLIES + ' هتحتاجي تدفعي، واللينك ده بيفتح شاشة الدفع من أي جهاز. احتفظي بيه لو هتكمّلي من موبايل تاني أو من لابتوب.</p>' +
+          '<div class="om-btn-row">' +
+          '<a class="om-btn om-btn--ghost om-btn--sm" href="' + OM.esc(url) + '">افتحي شاشة الدفع</a>' +
+          '<button class="om-btn om-btn--ghost om-btn--sm" id="om-copy-pay">انسخي اللينك</button></div>';
+        box.hidden = false;
+        $('#om-copy-pay').onclick = function () { OM.copy(url, 'لينك الدفع اتنسخ'); };
+      }).catch(function () { });
+    }
   }
 
   function renderDone(status) {

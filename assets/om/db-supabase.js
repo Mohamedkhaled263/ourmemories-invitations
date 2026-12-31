@@ -86,6 +86,23 @@
       });
     },
 
+    payView: function (orderId, payToken) {
+      return q(client.rpc('om_pay_view', { p_order: orderId, p_token: payToken }));
+    },
+
+    payToken: function (orderId, guestToken) {
+      return q(client.rpc('om_pay_token', { p_order: orderId, p_guest_token: guestToken }));
+    },
+
+    attachReceiptPay: function (orderId, payToken, blob, name) {
+      var path = orderId + '/' + Date.now() + '-' + (name || 'receipt.jpg').replace(/[^\w.\-]/g, '_');
+      var up = client.storage.from('receipts').upload(path, blob, { contentType: blob.type || 'image/jpeg', upsert: false });
+      return up.then(function (r) {
+        if (r.error) throw fail(r.error);
+        return q(client.rpc('om_attach_receipt_pay', { p_order: orderId, p_path: path, p_pay_token: payToken }));
+      });
+    },
+
     claimOrder: function (code, phone) {
       return q(client.rpc('om_claim_order', { p_code: String(code || '').trim(), p_phone: OM.normPhone(phone) }));
     },
