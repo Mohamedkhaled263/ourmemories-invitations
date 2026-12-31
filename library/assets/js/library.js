@@ -1,6 +1,7 @@
 /* ============================================================
    Our Memories — library behaviour
-   filters · search · live preview · QR · colour switch
+   one card per design · colourways live inside the card
+   filters · live preview · QR · colour switch
    ============================================================ */
 (function () {
   var AR = '٠١٢٣٤٥٦٧٨٩';
@@ -9,18 +10,25 @@
   var cards = [].slice.call(document.querySelectorAll('.card'));
   var countEl = document.querySelector('[data-count]');
 
-  /* the one place the price lives: 350 EGP per invitation for couples.
-     the 150 EGP shop rate never appears on this page. */
-  var OM_PRICE = 350;
-  var OM_CURRENCY = 'ج.م';
+  /* the price is never written here: it comes from assets/om/pricing.js,
+     the same file the order page and the home page read. */
+  var P = window.OM_PRICING || null;
 
   (function renderPrice() {
-    var slot = document.querySelector('[data-price]');
-    if (!slot) return;
-    slot.textContent = OM_PRICE
-      ? ar(OM_PRICE) + ' ' + OM_CURRENCY + ' للدعوة'
-      : 'سعر واحد للدعوة';
+    if (!P) return;
+    if (P.render) P.render(document);
+    if (P.syncFromDb) { try { P.syncFromDb(); } catch (e) {} }
   })();
+
+  /* --- colourways. a design owns its colours; they are never separate designs --- */
+  var SKINS = {
+    anabi:     { name: 'عنابي', hex: '#4B0F1B', vars: '--env:#4B0F1B;--env-deep:#2C060E;--env-line:rgba(255,232,196,.16);--ink:#3A0B14;--ink-soft:#6B4A48;--paper:#F6EDDF;--paper-2:#EFE2CF;--gold:#B08A4B;--gold-soft:rgba(176,138,75,.42);--seal:#5E1119' },
+    kohly:     { name: 'كحلي',  hex: '#182741', vars: '--env:#182741;--env-deep:#0B1424;--env-line:rgba(226,238,255,.16);--ink:#16233C;--ink-soft:#4E5A70;--paper:#F4EFE6;--paper-2:#EAE2D4;--gold:#B08A4B;--gold-soft:rgba(176,138,75,.42);--seal:#1C2C4C' },
+    zomorrody: { name: 'زمردي', hex: '#12382C', vars: '--env:#12382C;--env-deep:#07201A;--env-line:rgba(224,245,232,.16);--ink:#10322A;--ink-soft:#4A6157;--paper:#F5EFE2;--paper-2:#EBE3D2;--gold:#B08A4B;--gold-soft:rgba(176,138,75,.42);--seal:#16443A' }
+  };
+
+  function skinOf(card) { return card.dataset.skin || 'anabi'; }
+  function slugOf(card, skin) { return (card.dataset.design || 'dantel') + '-' + skin; }
 
   /* --- thumbnails are the real scene, scaled --- */
   function fitTiles() {
@@ -28,7 +36,8 @@
       var tile = c.querySelector('.tile');
       var inner = c.querySelector('.tile-scale');
       if (!tile || !inner) return;
-      var k = tile.clientWidth / 432;
+      /* fill the tile edge to edge: no band of page colour around the envelope */
+      var k = Math.max(tile.clientWidth / 390, tile.clientHeight / 392);
       var dx = (tile.clientWidth - 390 * k) / 2;
       var dy = (tile.clientHeight - 392 * k) / 2;
       inner.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ')';
@@ -38,6 +47,36 @@
   window.addEventListener('resize', fitTiles);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTiles);
 
+  /* --- paint a card in one of its colourways --- */
+  function paintCard(card, skin) {
+    var s = SKINS[skin];
+    if (!s) return;
+    card.dataset.skin = skin;
+    card.dataset.slug = slugOf(card, skin);
+    var inner = card.querySelector('.tile-scale');
+    if (inner) {
+      inner.setAttribute('data-skin', skin);
+      inner.setAttribute('style', s.vars);
+    }
+    var tileEl = card.querySelector('.tile');
+    if (tileEl) { tileEl.setAttribute('data-skin', skin); tileEl.setAttribute('style', s.vars); }
+    var lbl = card.querySelector('[data-card-colour]');
+    if (lbl) lbl.textContent = s.name;
+    var open = card.querySelector('[data-open]');
+    if (open) open.setAttribute('data-open', card.dataset.slug);
+    card.querySelectorAll('.card-sw').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.sw === skin));
+    });
+    fitTiles();
+  }
+
+  cards.forEach(function (card) {
+    card.querySelectorAll('.card-sw').forEach(function (b) {
+      b.addEventListener('click', function () { paintCard(card, b.dataset.sw); });
+    });
+    paintCard(card, skinOf(card));
+  });
+
   /* --- filter state --- */
   var state = { q: '', occ: null, colour: null, style: null };
 
@@ -46,23 +85,25 @@
     cards.forEach(function (c) {
       var ok = true;
       if (state.occ && c.dataset.occ.indexOf(state.occ) === -1) ok = false;
-      if (state.colour && c.dataset.colour !== state.colour) ok = false;
+      if (state.colour && (c.dataset.colours || '').indexOf(state.colour) === -1) ok = false;
       if (state.style && c.dataset.style !== state.style) ok = false;
       if (state.q) {
-        var hay = (c.dataset.name + ' ' + c.dataset.colour + ' ' + c.dataset.style + ' ' + c.dataset.occ).toLowerCase();
+        var hay = (c.dataset.name + ' ' + c.dataset.colours + ' ' + c.dataset.style + ' ' + c.dataset.occ).toLowerCase();
         if (hay.indexOf(state.q.toLowerCase()) === -1) ok = false;
       }
       c.hidden = !ok;
       if (ok) shown++;
     });
     if (countEl) {
-      var fams = {};
-      cards.forEach(function (c) { if (!c.hidden) fams[c.dataset.style] = 1; });
-      var famCount = Object.keys(fams).length;
       if (shown === 0) countEl.textContent = 'مفيش تصميم';
-      else if (famCount === 1 && shown > 1) countEl.textContent = 'تصميم واحد، ' + ar(shown) + ' ألوان';
-      else countEl.textContent = ar(shown) + (shown === 1 ? ' تصميم' : ' تصاميم');
+      else if (shown === 1) countEl.textContent = 'تصميم واحد';
+      else if (shown === 2) countEl.textContent = 'تصميمان';
+      else if (shown <= 10) countEl.textContent = ar(shown) + ' تصاميم';
+      else countEl.textContent = ar(shown) + ' تصميم';
     }
+    var grid = document.querySelector('.grid');
+    if (grid) grid.classList.toggle('grid--single', shown === 1);
+    if (countEl) countEl.classList.toggle('count--single', shown === 1);
     var empty = document.querySelector('[data-empty]');
     if (empty) empty.hidden = shown !== 0;
   }
@@ -89,7 +130,7 @@
   /* --- preview modal --- */
   var modal = document.querySelector('[data-modal]');
   var frame = modal && modal.querySelector('iframe');
-  var current = null;
+  var currentCard = null;
 
   function absUrl(slug) {
     return new URL('d/' + slug + '.html', location.href).href;
@@ -111,72 +152,43 @@
     } catch (e) { box.textContent = ''; }
   }
 
-  var currentCard = null;
-
-  function familyCards(style) {
-    return cards.filter(function (c) { return c.dataset.style === style; });
-  }
-
-  function paint(card) {
-    currentCard = card;
-    current = card.dataset.slug;
-    modal.querySelector('[data-m-name]').textContent = card.dataset.name;
-    var fam = familyCards(card.dataset.style);
-    var cols = fam.map(function (c) { return c.dataset.colour; }).join(' / ');
-    modal.querySelector('[data-m-sub]').textContent = card.dataset.style + ' • ' + cols;
+  function paintModal(card) {
+    var skin = skinOf(card);
+    var s = SKINS[skin];
+    modal.querySelector('[data-m-name]').textContent = card.dataset.name + ' — ' + s.name;
+    var names = Object.keys(SKINS).map(function (k) { return SKINS[k].name; }).join(' / ');
+    modal.querySelector('[data-m-sub]').textContent = ar(Object.keys(SKINS).length) + ' ألوان · ' + names;
     modal.querySelector('[data-m-url]').textContent = showUrl(card.dataset.slug);
     modal.querySelectorAll('[data-sw]').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.dataset.sw === card.dataset.skin));
+      b.setAttribute('aria-pressed', String(b.dataset.sw === skin));
     });
+    var priceEl = modal.querySelector('[data-m-price]');
+    if (priceEl) {
+      var occ = card.dataset.occasion;
+      var name = occ && P && P.occasions ? (P.occasions.filter(function (o) { return o.id === occ; })[0] || {}).ar : null;
+      var ptxt = occ && P && P.priceText ? P.priceText(occ) : '';
+      priceEl.textContent = (name && ptxt) ? name + ' — ' + ptxt : '';
+    }
     var phone = modal.querySelector('.phone');
-    if (phone && card.dataset.hex) phone.style.setProperty('--bezel', card.dataset.hex);
+    if (phone) phone.style.setProperty('--bezel', s.hex);
     makeQR(absUrl(card.dataset.slug));
   }
 
-  function buildSwatches(style) {
-    var row = modal.querySelector('[data-sw-row]');
-    if (!row) return;
-    row.innerHTML = '';
-    familyCards(style).forEach(function (c) {
-      var b = document.createElement('button');
-      b.className = 'sw-btn';
-      b.type = 'button';
-      b.dataset.sw = c.dataset.skin;
-      b.setAttribute('aria-pressed', 'false');
-      var dot = document.createElement('span');
-      dot.className = 'swatch-dot';
-      dot.style.background = c.dataset.hex || '#000';
-      var lbl = document.createElement('span');
-      lbl.className = 'sw-lbl';
-      lbl.textContent = c.dataset.colour;
-      b.appendChild(dot);
-      b.appendChild(lbl);
-      b.addEventListener('click', function () {
-        if (frame && frame.contentWindow) {
-          frame.contentWindow.postMessage({ OM: 'skin', skin: b.dataset.sw }, '*');
-        }
-        paint(c);
-      });
-      row.appendChild(b);
-    });
-  }
-
-  function open(slug) {
-    var card = cards.filter(function (c) { return c.dataset.slug === slug; })[0];
+  function open(card) {
     if (!card || !modal) return;
+    currentCard = card;
     modal.classList.add('is-on');
     document.body.style.overflow = 'hidden';
-    buildSwatches(card.dataset.style);
-    paint(card);
+    paintModal(card);
 
     if (frame) {
-      frame.src = 'd/' + slug + '.html';
+      frame.src = 'd/' + card.dataset.slug + '.html';
       frame.onload = function () {
-        var names = modal.querySelectorAll('[data-name]');
-        if (names.length === 2) {
+        var inputs = modal.querySelectorAll('[data-name]');
+        if (inputs.length === 2) {
           frame.contentWindow.postMessage({
             OM: 'content',
-            content: { groom: names[0].value || 'أحمد', bride: names[1].value || 'سارة' }
+            content: { groom: inputs[0].value || 'أحمد', bride: inputs[1].value || 'سارة' }
           }, '*');
         }
       };
@@ -188,18 +200,31 @@
     modal.classList.remove('is-on');
     document.body.style.overflow = '';
     if (frame) frame.src = 'about:blank';
-    current = null;
+    currentCard = null;
   }
 
-  document.querySelectorAll('[data-open]').forEach(function (b) {
-    b.addEventListener('click', function () { open(b.dataset.open); });
+  cards.forEach(function (card) {
+    var btn = card.querySelector('[data-open]');
+    if (btn) btn.addEventListener('click', function () { open(card); });
   });
+
   if (modal) {
     modal.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', close); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-  }
 
-  if (modal) {
+    /* colour switch inside the preview: switches the whole design, and the card follows */
+    modal.querySelectorAll('[data-sw]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (!currentCard) return;
+        paintCard(currentCard, b.dataset.sw);
+        if (frame && frame.contentWindow) {
+          frame.contentWindow.postMessage({ OM: 'skin', skin: b.dataset.sw }, '*');
+        }
+        paintModal(currentCard);
+        if (frame) frame.src = 'd/' + currentCard.dataset.slug + '.html';
+      });
+    });
+
     /* live name edit — proof that content survives a skin change */
     var inputs = modal.querySelectorAll('[data-name]');
     function pushNames() {
@@ -213,7 +238,7 @@
 
     var copy = modal.querySelector('[data-copy]');
     if (copy) copy.addEventListener('click', function () {
-      var url = current ? absUrl(current) : modal.querySelector('[data-m-url]').textContent;
+      var url = currentCard ? absUrl(currentCard.dataset.slug) : modal.querySelector('[data-m-url]').textContent;
       navigator.clipboard.writeText(url).then(function () {
         copy.textContent = 'اتنسخ';
         setTimeout(function () { copy.textContent = 'انسخي اللينك'; }, 1600);

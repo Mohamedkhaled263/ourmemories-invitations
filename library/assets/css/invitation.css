@@ -31,6 +31,10 @@ body{
 img{max-width:100%;display:block}
 button{font:inherit;color:inherit}
 
+/* text-gold: the decorative gold is too light to read at 10-12px on cream.
+   borders, rules and shadows keep --gold; words use --gold-ink. */
+:root{--gold-ink:#7C5C2B}
+
 /* ---------------- envelope gate ---------------- */
 .inv{position:relative;background:var(--paper);overflow:hidden}
 
@@ -121,7 +125,7 @@ button{font:inherit;color:inherit}
   color:var(--ink);text-align:center;
   text-shadow:0 1px 0 rgba(255,255,255,.5);
 }
-.card-names .amp{font-family:'Amiri',serif;font-size:.6em;color:var(--gold);padding:0 2px}
+.card-names .amp{font-family:'Amiri',serif;font-size:.6em;color:var(--gold-ink);padding:0 2px}
 .card-date{font-family:'Amiri',serif;font-size:12.5px;color:var(--ink-soft)}
 
 /* flap */
@@ -250,9 +254,11 @@ button{font:inherit;color:inherit}
 .sec + .sec{border-top:1px solid var(--gold-soft)}
 .sec-h{
   font-family:'Cormorant',serif;font-weight:500;font-size:12px;letter-spacing:.42em;
-  color:var(--gold);text-indent:.42em;margin:0;
+  color:var(--gold-ink);text-indent:.42em;margin:0;
 }
 .sec-ar{font-family:'Amiri',serif;font-size:14px;color:var(--ink-soft);margin:8px 0 0}
+
+.sec--deep .sec-h{color:#D9B978}
 
 .sec--deep{
   background:
@@ -267,7 +273,7 @@ button{font:inherit;color:inherit}
 
 .save-block{display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:12px}
 .save-names{font-family:'Ruqaa',serif;font-size:42px;line-height:1.5;color:var(--ink)}
-.save-names .amp{font-family:'Amiri',serif;font-size:.6em;color:var(--gold);padding:0 3px}
+.save-names .amp{font-family:'Amiri',serif;font-size:.6em;color:var(--gold-ink);padding:0 3px}
 .save-rule{width:56px;height:1px;background:var(--gold);opacity:.55}
 .save-date{font-family:'Amiri',serif;font-size:15px;color:var(--ink-soft)}
 
@@ -324,7 +330,7 @@ button{font:inherit;color:inherit}
 .rsvp-note{font-family:'Amiri',serif;font-size:13px;color:rgba(243,228,204,.7);margin:0;min-height:18px}
 
 .foot{text-align:center;padding:28px 26px 38px;background:var(--paper-2);border-top:1px solid var(--gold-soft)}
-.foot-mark{font-family:'Cormorant',serif;font-size:11px;letter-spacing:.44em;text-indent:.44em;color:var(--gold)}
+.foot-mark{font-family:'Cormorant',serif;font-size:11px;letter-spacing:.44em;text-indent:.44em;color:var(--gold-ink)}
 .foot-ar{font-family:'Amiri',serif;font-size:13px;color:var(--ink-soft);margin-top:7px}
 .foot-reopen{
   margin-top:16px;background:none;border:1px solid var(--gold-soft);border-radius:2px;
