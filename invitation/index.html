@@ -9,13 +9,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/om/tokens.css">
+<link rel="stylesheet" href="../assets/om/tokens.css">
 <style>
   *{box-sizing:border-box}
   html,body{margin:0}
   :root{
-    --paper:linear-gradient(rgba(246,234,217,.9),rgba(246,234,217,.9)),url("/assets/om/img/paper-cream-600.webp");
-    --lace-trim:url("/assets/om/img/lace-trim-900.webp");
+    --paper:linear-gradient(rgba(246,234,217,.9),rgba(246,234,217,.9)),url("../assets/om/img/paper-cream-600.webp");
+    --lace-trim:url("../assets/om/img/lace-trim-900.webp");
     --grain:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27150%27%20height%3D%27150%27%3E%3Cfilter%20id%3D%27g%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.86%27%20numOctaves%3D%274%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20type%3D%27saturate%27%20values%3D%270%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27150%27%20height%3D%27150%27%20filter%3D%27url%28%23g%29%27%2F%3E%3C%2Fsvg%3E");
   }
   body{background:radial-gradient(120% 78% at 50% 0%, #57141F 0%, #4A101D 46%, #3A0B15 100%) fixed;
@@ -60,7 +60,7 @@
   .gate--full .env-body{inset:0;border-radius:3px;
     border:1px solid rgba(255,228,196,.14);
     background:
-      url("/assets/om/img/paper-grain.webp") center center/cover no-repeat,
+      url("../assets/om/img/paper-grain.webp") center center/cover no-repeat,
       radial-gradient(76% 40% at 50% 44%,rgba(158,66,72,.26) 0%,rgba(158,66,72,0) 72%),
       linear-gradient(180deg,rgba(26,4,9,.42) 0%,rgba(26,4,9,0) 17%,rgba(26,4,9,0) 84%,rgba(26,4,9,.30) 100%),
       radial-gradient(120% 78% at 50% 26%,#7C2334 0%,#6A1A29 38%,#57141F 72%,#430E1A 100%);
@@ -290,10 +290,10 @@
   .gal-grid img{width:100%;height:100%;object-fit:cover;display:block}
   .gal-grid figure::before{content:"";position:absolute;inset:0;border-radius:inherit;
     background-size:cover;background-position:center;opacity:.94}
-  .gal-grid .g1::before{background-image:url("/assets/om/img/examples/g1.webp")}
-  .gal-grid .g2::before{background-image:url("/assets/om/img/examples/g2.webp")}
-  .gal-grid .g3::before{background-image:url("/assets/om/img/examples/g3.webp")}
-  .gal-grid .g4::before{background-image:url("/assets/om/img/examples/g4.webp")}
+  .gal-grid .g1::before{background-image:url("../assets/om/img/examples/g1.webp")}
+  .gal-grid .g2::before{background-image:url("../assets/om/img/examples/g2.webp")}
+  .gal-grid .g3::before{background-image:url("../assets/om/img/examples/g3.webp")}
+  .gal-grid .g4::before{background-image:url("../assets/om/img/examples/g4.webp")}
   .gal-grid figure.has-photo::before{display:none}
   .gal-grid img{position:relative;z-index:1}
   .gal-grid .ex{position:absolute;z-index:2;inset-inline-start:8px;bottom:8px;font-family:var(--om-ui);
@@ -698,10 +698,10 @@
             <stop offset="1" stop-color="#5A1522"/>
           </linearGradient>
           <pattern id="lacepat" width="112" height="15" patternUnits="userSpaceOnUse">
-            <image href="/assets/om/img/lace-real.webp" width="112" height="15" preserveAspectRatio="none"/>
+            <image href="../assets/om/img/lace-real.webp" width="112" height="15" preserveAspectRatio="none"/>
           </pattern>
           <pattern id="pgrain" width="374" height="427" patternUnits="userSpaceOnUse">
-            <image href="/assets/om/img/paper-grain.webp" width="374" height="427" preserveAspectRatio="xMidYMid slice"/>
+            <image href="../assets/om/img/paper-grain.webp" width="374" height="427" preserveAspectRatio="xMidYMid slice"/>
           </pattern>
           <linearGradient id="flapshade" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#000" stop-opacity="0"/>
@@ -735,7 +735,7 @@
       <span class="lc-rule"></span>
     </div>
     <button class="seal" id="seal" type="button" aria-label="افتح الدعوة">
-      <img class="seal-img" src="/assets/om/img/seal-wax.webp" alt="" draggable="false">
+      <img class="seal-img" src="../assets/om/img/seal-wax.webp" alt="" draggable="false">
     </button>
   </div>
   <div class="stack">
