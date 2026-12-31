@@ -193,7 +193,10 @@
 
   .gate .line{font-family:var(--om-latin);font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;
     color:rgba(243,227,207,.82);margin:0}
-  .gate .g-names{font-family:var(--om-latin);font-size:23px;letter-spacing:.05em;color:var(--om-cream-100);margin:0}
+  .gate .g-names{font-family:var(--om-display);font-weight:700;font-size:27px;letter-spacing:0;
+    color:var(--om-cream-100);margin:0;line-height:1.5}
+  .gate .g-names-en{font-family:var(--om-latin);font-size:11px;letter-spacing:.3em;text-transform:uppercase;
+    color:rgba(243,227,207,.72);margin:6px 0 0}
   .gate .cta{min-height:48px;padding:0 22px;border:0;border-radius:0;position:relative;
     background:transparent;color:var(--om-cream-100);font-family:var(--om-latin);font-size:12px;
     letter-spacing:.26em;text-transform:uppercase;font-weight:400;
@@ -232,15 +235,15 @@
   .dow,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
   .days{row-gap:11px}
   .dow span{font-family:var(--om-ui);font-size:9.5px;letter-spacing:.06em;color:rgba(217,195,180,.55);padding-bottom:8px}
-  .days span{font-family:var(--om-ui);font-size:13px;color:rgba(243,227,207,.72);height:34px;position:relative;
-    display:flex;align-items:center;justify-content:center}
+  .days span{font-family:var(--om-ui);font-size:13px;color:rgba(243,227,207,.72);height:46px;position:relative;
+    display:flex;align-items:flex-start;justify-content:center;line-height:30px;padding-top:3px}
   .days span.out{opacity:.22}
   .days span.day{color:var(--om-gold-500);font-weight:600}
-  .days span.day::before{ /* a thin gold ring around the wedding day */
-    content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;
-    width:28px;height:28px;border-radius:50%;border:1px solid rgba(201,164,92,.75)}
-  .days span.day::after{ /* the heart, under the day, clear enough to read on a phone */
-    content:"♥";position:absolute;left:50%;translate:-50% 0;bottom:-10px;font-size:16px;font-weight:700;
+  .days span.day::before{ /* the ring holds the number itself */
+    content:"";position:absolute;left:50%;top:2px;translate:-50% 0;
+    width:30px;height:30px;border-radius:50%;border:1px solid rgba(201,164,92,.75)}
+  .days span.day::after{ /* the heart sits under the number, inside the same cell */
+    content:"♥";position:absolute;left:50%;translate:-50% 0;bottom:2px;font-size:12px;font-weight:700;
     color:var(--om-gold-500);line-height:1;
     text-shadow:0 0 5px var(--om-wine-900),0 0 5px var(--om-wine-900),0 0 5px var(--om-wine-900)}
   .cal .note{font-family:var(--om-body);font-size:14px;color:rgba(243,227,207,.85);margin:var(--om-4) 0 0}
@@ -294,7 +297,7 @@
   .sw li{display:flex;align-items:center;gap:8px;font-family:var(--om-ui);font-size:13px;
     color:rgba(243,227,207,.88)}
   .sw i{display:block;width:24px;height:24px;border-radius:50%;background:var(--c);
-    box-shadow:inset 0 1px 1px rgba(255,255,255,.34), inset 0 -2px 4px rgba(0,0,0,.22),
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.14), inset 0 -2px 4px rgba(0,0,0,.3),
       0 0 0 1px rgba(201,164,92,.65), 0 0 0 3px rgba(0,0,0,.22), 0 3px 8px -3px rgba(0,0,0,.7)}
 
   .k{font-family:var(--om-latin);font-size:14px;letter-spacing:.36em;text-transform:uppercase;
@@ -347,8 +350,8 @@
     text-transform:uppercase;color:var(--om-gold-500);margin-bottom:8px}
   .info-row p{margin:0;font-family:var(--om-body);font-size:16px;line-height:2.05;color:rgba(243,227,207,.92)}
   .info-row .sw{margin-top:var(--om-3)}
-  .sw li{font-family:var(--om-latin);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
-    color:rgba(243,227,207,.78)}
+  .sw li{font-family:var(--om-latin);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;
+    color:rgba(243,227,207,.9)}
   footer .k{margin-bottom:var(--om-3)}
   .wl-names{font-family:var(--om-latin);font-size:19px;color:var(--om-cream-100);margin:0 0 var(--om-5)}
 
@@ -362,11 +365,15 @@
     text-transform:uppercase;margin:0 0 var(--om-3);line-height:1.6;color:var(--om-wine-900)}
   .rsvp p.ask{font-family:var(--om-body);font-size:14.5px;color:var(--om-ink-600);margin:0 0 var(--om-5);line-height:1.9}
   .pick{display:grid;gap:0;margin-bottom:var(--om-5);border-top:1px solid rgba(107,26,42,.22)}
-  .pick button{min-height:62px;padding:0 2px;border:0;border-bottom:1px solid rgba(107,26,42,.22);
-    border-radius:0;background:transparent;color:var(--om-ink-900);font-family:var(--om-body);
-    font-size:16.5px;cursor:pointer;text-align:start;display:flex;align-items:center;gap:12px;
-    transition:box-shadow var(--om-t-fast) var(--om-ease), color var(--om-t-fast) var(--om-ease)}
-  .pick button::before{content:"";width:15px;height:15px;border-radius:50%;flex:0 0 auto;
+  .pick button{min-height:64px;padding:0 2px;border:0;border-bottom:1px solid rgba(107,26,42,.22);
+    border-radius:0;background:transparent;color:var(--om-ink-900);
+    cursor:pointer;text-align:start;display:grid;grid-template-columns:auto 1fr;column-gap:12px;
+    align-items:center;transition:box-shadow var(--om-t-fast) var(--om-ease), color var(--om-t-fast) var(--om-ease)}
+  .pick-txt{display:flex;flex-direction:column;gap:3px;text-align:start}
+  .pick-en{font-family:var(--om-latin);font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:inherit;line-height:1.5}
+  .pick-ar{font-family:var(--om-body);font-size:13px;line-height:1.6;opacity:.72}
+  .pick button::before{content:"";width:15px;height:15px;border-radius:50%;
     border:1px solid rgba(107,26,42,.45);
     transition:background var(--om-t-fast) var(--om-ease), border-color var(--om-t-fast) var(--om-ease)}
   .pick button:hover::before{border-color:var(--om-wine-800)}
@@ -416,12 +423,24 @@
   .rsvp.is-paused .pick,.rsvp.is-paused .field,.rsvp.is-paused .send,.rsvp.is-paused p.ask,.rsvp.is-paused .om-cap{display:none}
   .rsvp.is-paused .paused{display:block}
   .send[disabled]{opacity:.65}
-  .send{width:100%;min-height:60px;margin-top:var(--om-4);border:1px solid var(--om-wine-800);
-    border-radius:2px;background:var(--om-wine-800);color:var(--om-cream-100);
-    font-family:var(--om-latin);font-size:13px;font-weight:400;letter-spacing:.26em;text-transform:uppercase;
-    cursor:pointer;
-    box-shadow:0 14px 26px -18px rgba(42,15,22,.9);
-    transition:background var(--om-t-fast) var(--om-ease), box-shadow var(--om-t-fast) var(--om-ease)}
+  /* SEND RSVP: caps on a hairline, the way the gate button reads, not a solid block */
+  .send{width:100%;min-height:52px;margin-top:var(--om-4);border:0;border-radius:0;position:relative;
+    background:transparent;color:var(--om-wine-900);
+    font-family:var(--om-latin);font-size:12px;font-weight:400;letter-spacing:.26em;text-transform:uppercase;
+    cursor:pointer;box-shadow:none;
+    transition:color var(--om-t-fast) var(--om-ease)}
+  .send::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:6px;
+    width:min(230px,calc(100% - 44px));height:1px;background:rgba(201,164,92,.62);
+    transition:background var(--om-t-fast) var(--om-ease)}
+  .send:hover::after,.send:focus-visible::after{background:rgba(201,164,92,.95)}
+
+  /* guest count: a quiet stepper, capped at what the invitation allows */
+  .stepper{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:var(--om-2)}
+  .stepper button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,164,92,.55);
+    background:transparent;color:var(--om-wine-900);font-family:var(--om-body);font-size:19px;line-height:1;
+    cursor:pointer}
+  .stepper button:disabled{opacity:.32}
+  .stepper span{font-family:var(--om-ui);font-size:20px;color:var(--om-wine-900);min-width:24px;text-align:center}
   .send:hover{background:#5A1522}
   .send:focus-visible{outline:none;box-shadow:0 0 0 2px var(--om-cream-100),0 0 0 4px var(--om-gold-600)}
   .thanks{display:none;text-align:center;padding:var(--om-5) 0 0;border:0;border-top:1px solid rgba(201,164,92,.5);border-radius:0}
@@ -440,9 +459,14 @@
   .music.is-on{opacity:1;pointer-events:auto}
   .music:focus-visible{outline:none;box-shadow:var(--om-focus)}
   .music svg{width:19px;height:19px}
+  .music .eq{display:none;align-items:flex-end;gap:2px;height:15px}
+  .music[aria-pressed="true"] .eq{display:flex}
+  .music[aria-pressed="true"] .mi-note{display:none}
+  .music .eq i{width:2px;background:currentColor;border-radius:1px;height:6px}
   footer{padding:var(--om-6) 0 var(--om-8);text-align:center}
-  footer .mark{font-family:var(--om-latin);font-size:10.5px;letter-spacing:.32em;color:rgba(243,227,207,.55);display:block}
-  .replay{display:inline-block;min-height:48px;margin:0 auto var(--om-4);padding:0 6px;
+  footer .mark{font-family:var(--om-latin);font-size:10.5px;letter-spacing:.32em;color:rgba(243,227,207,.55);
+    display:block;margin-top:6px}
+  .replay{display:inline-block;min-height:48px;margin:6px auto 18px;padding:0 6px;
     border:0;border-bottom:1px solid rgba(201,164,92,.55);border-radius:0;background:transparent;
     color:rgba(243,227,207,.82);font-family:var(--om-latin);font-size:11.5px;letter-spacing:.22em;
     text-transform:uppercase;cursor:pointer}
@@ -596,8 +620,8 @@
   /* buttons: press + sheen */
   .cta,.send,.replay,.pick button,.act{transition:transform .16s ease-out}
   .cta:active,.send:active,.replay:active,.pick button:active,.act:active{transform:scale(.98)}
-  html[data-motion="full"] .cta{position:relative;overflow:hidden}
-  html[data-motion="full"] .cta::after{content:"";position:absolute;inset:0;pointer-events:none;
+  html[data-motion="full"] main .cta{position:relative;overflow:hidden}
+  html[data-motion="full"] main .cta::after{content:"";position:absolute;inset:0;pointer-events:none;
     background:linear-gradient(100deg,transparent 40%,rgba(255,240,214,.32) 50%,transparent 60%);
     transform:translateX(-120%);animation:omBtnSheen 12s ease-in-out 2.5s infinite}
   @keyframes omBtnSheen{0%{transform:translateX(-120%)}12%{transform:translateX(120%)}100%{transform:translateX(120%)}}
@@ -618,7 +642,14 @@
   @keyframes omEdgeBreath{0%{border-color:rgba(201,164,92,.5)}100%{border-color:rgba(201,164,92,.85)}}
   html:not([data-motion="off"]) .gate:not(.is-opening) .seal{animation:omSealBreath 4.6s ease-in-out infinite alternate}
   html:not([data-motion="off"]) .gate:not(.is-opening) .env-body{animation:omEnvFloat 7s ease-in-out infinite alternate}
-  html:not([data-motion="off"]) .gate:not(.is-opening) .cta{animation:omEdgeBreath 5s ease-in-out infinite alternate}
+  /* the gate's box is gone: no border to breathe. A small gold chevron under the
+     hairline does the waiting instead. */
+  .gate .cta::after{content:"";position:absolute;left:50%;bottom:1px;width:7px;height:7px;
+    border-right:1px solid var(--om-gold-500);border-bottom:1px solid var(--om-gold-500);
+    transform:translateX(-50%) rotate(45deg);opacity:.9}
+  html:not([data-motion="off"]) .gate .cta::after{animation:omChevBob 2.6s ease-in-out infinite}
+  @keyframes omChevBob{0%,100%{transform:translateX(-50%) translateY(0) rotate(45deg)}
+    50%{transform:translateX(-50%) translateY(4px) rotate(45deg)}}
   @keyframes omBreath{0%{opacity:.32;transform:scaleX(.86)}100%{opacity:.8;transform:scaleX(1)}}
   .om-dust i{position:absolute;width:3px;height:3px;border-radius:50%;
     background:radial-gradient(circle,#F0D8A8,rgba(240,216,168,0));
@@ -664,9 +695,9 @@
   .om-news-t{display:block;font-family:var(--om-latin);font-size:10.5px;letter-spacing:.34em;
     text-transform:uppercase;color:var(--om-gold-500);margin-top:5px;white-space:nowrap;
     direction:ltr;unicode-bidi:isolate}
-  .om-news-t i{display:inline-block;font-style:normal;opacity:0;transform:translateY(4px)}
+  .om-news-t i{display:inline-block;font-style:normal;opacity:1;transform:none}
   .om-news.on .om-news-k{animation:omFade .5s ease-out both}
-  .om-news.on .om-news-t i{animation:omType .3s ease-out forwards}
+  .om-news.on .om-news-t i{animation:none}
   @keyframes omType{to{opacity:1;transform:none}}
   @keyframes omFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
   html[data-motion="off"] .om-news-t i{opacity:1;transform:none;animation:none}
@@ -811,9 +842,9 @@
   </div>
   <div class="stack">
     <p class="line">A Love Letter From</p>
-    <p class="g-names">Ahmed &amp; Sara</p>
+    <p class="g-names">أحمد وسارة</p>
+    <p class="g-names-en">Ahmed &amp; Sara</p>
     <p class="om-news" id="news">
-      <span class="om-news-k">خبر الموسم</span>
       <span class="om-news-t">AN UNMISSABLE EVENT</span>
     </p>
     <button class="cta" id="open" type="button">Open The Invitation</button>
@@ -824,7 +855,8 @@
 
 <audio id="track" loop preload="none" data-src=""></audio>
 <button class="music" id="music" type="button" aria-pressed="false" aria-label="الموسيقى">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+  <svg class="mi-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
     <path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.2"/><circle cx="17" cy="16" r="2.2"/>
   </svg>
 </button>
@@ -837,10 +869,9 @@
       <figure class="photo" id="ph-photo" hidden></figure>
       <span class="om-eyebrow">Save The Date</span>
       <h1></h1>
-      <p class="latin">Ahmed &amp; Sara</p>
       <div class="rule"></div>
       <p class="cover-when">الجمعة ٢١ مايو ٢٠٢٧</p>
-      <p class="verse">مستنيينكم تشاركونا اليوم ده</p>
+      <p class="verse">مستنيينكم</p>
     </div>
   </section>
 
@@ -895,11 +926,10 @@
       <p class="k">Guest Info</p>
       <div class="info-row">
         <span class="lbl">Dress Code</span>
-        <p>سواريه وألواننا عنابي وذهبي، بس تعالوا باللي يريحكم</p>
+        <p>سواريه، وألواننا عنابي وذهبي.</p>
         <ul class="sw">
-          <li><i style="--c:#8B2A3E"></i>Burgundy</li>
+          <li><i style="--c:#6E1B2E"></i>Burgundy</li>
           <li><i style="--c:#C9A45C"></i>Gold</li>
-          <li><i style="--c:#F6EAD9"></i>Cream</li>
         </ul>
       </div>
       <div class="info-row"><span class="lbl">Parking</span><p>باركينج مجاني عند القاعة</p></div>
@@ -926,12 +956,12 @@
   <section class="gal">
     <div class="wrap">
       <p class="k">Photo Gallery</p>
-      <p class="om-ar">لقطات من يومنا، ومن اللي فات من حكايتنا</p>
+      <p class="om-ar">لقطات من يومنا. الصور دي أمثلة، وبتتبدل بصوركم.</p>
       <div class="gal-grid">
-        <figure class="g1"><span class="ex">مثال</span></figure>
-        <figure class="g2"><span class="ex">مثال</span></figure>
-        <figure class="g3"><span class="ex">مثال</span></figure>
-        <figure class="g4"><span class="ex">مثال</span></figure>
+        <figure class="g1"></figure>
+        <figure class="g2"></figure>
+        <figure class="g3"></figure>
+        <figure class="g4"></figure>
       </div>
     </div>
   </section>
@@ -952,7 +982,7 @@
       <span><b id="cd-h">—</b><i>ساعة</i></span><em>·</em>
       <span><b id="cd-m">—</b><i>دقيقة</i></span>
     </p>
-    <p class="cd-note">عدّينا الأيام ولسه مستنيينكم</p>
+    <p class="cd-note">فاضل شوية ونشوفكم</p>
   </div>
   </section>
 
@@ -961,18 +991,25 @@
   <section class="rsvp" id="rsvp">
     <div class="wrap">
       <p class="k">Rsvp</p>
-      <h2>Please Reply By 1 May</h2>
-      <p class="ask">ياريت تقولولنا قبل ١ مايو</p>
+      <h2>Please Reply</h2>
+      <p class="ask">ياريت تعرفونا قبل ١ مايو</p>
       <div id="om-ident" hidden>
       <div class="field field--text"><label for="gn">اسمك</label><input id="gn" type="text" autocomplete="name" maxlength="60" placeholder="الاسم زي ما تحب ننادي بيه"></div>
       <div class="field field--text"><label for="ph">موبايلك · اختياري</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="عشان لو احتجنا نطمن عليك"></div>
       </div>
       <div class="pick">
-        <button type="button" data-go="yes" aria-pressed="false">بكل فرح هكون موجود</button>
-        <button type="button" data-go="no" aria-pressed="false">للأسف مش هقدر</button>
+        <button type="button" data-go="yes" aria-pressed="false"><span class="pick-txt"><span class="pick-en">Joyfully Accept</span><span class="pick-ar">بكل فرح هكون موجود</span></span></button>
+        <button type="button" data-go="no" aria-pressed="false"><span class="pick-txt"><span class="pick-en">Regretfully Decline</span><span class="pick-ar">للأسف مش هقدر</span></span></button>
       </div>
       <p class="om-cap">كل دعوة لشخصين</p>
-      <div class="field"><label for="nm">Number of Guests</label><input id="nm" type="text" inputmode="numeric" autocomplete="off" maxlength="2" value="١"></div>
+      <div class="field"><label for="gnum">Number of Guests</label>
+        <div class="stepper" role="group" aria-label="عدد الضيوف">
+          <button type="button" id="gminus" aria-label="أقل">−</button>
+          <span id="gnum">١</span>
+          <button type="button" id="gplus" aria-label="أكتر">+</button>
+        </div>
+        <input id="nm" type="hidden" value="١">
+      </div>
       <div class="field field--area" id="om-msg-wrap" hidden><label for="msg">رسالة للعروسين · اختياري</label><textarea id="msg" rows="3" maxlength="280" placeholder="كلمة حلوة تفضل معاهم"></textarea></div>
       <button class="send" id="send" type="button">SEND RSVP</button>
       <p class="rsvp-msg" id="rsvp-msg" role="status" hidden></p>
@@ -993,7 +1030,7 @@
   <section class="gifts" id="gifts" data-instapay="ahmed.sara@instapay" hidden>
     <div class="wrap">
       <p class="k">Gift</p>
-      <p class="ask">وجودكم هو الهدية، ولو حبيتوا تزيدوا حاجة، التحويل على إنستاباي.</p>
+      <p class="ask">وجودكم هو الهدية. ولو حبيتوا، التحويل على إنستاباي.</p>
       <button class="gift" id="gift-btn" type="button" aria-expanded="false" aria-controls="gift-panel">
         <span class="gift-art" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1054,18 +1091,45 @@
   var music = document.getElementById('music');
   var playing = false, ctx = null, timer = null, busy = false;
 
-  /* the couple's own track. No track chosen means no button and no sound. */
+  /* the couple's own track if they picked one; otherwise a soft pad generated in
+     the browser, so the button is never a dead circle and nothing is downloaded */
   var track = document.getElementById('track');
   var trackSrc = track ? (track.getAttribute('data-src') || '') : '';
-  if (!trackSrc) { music.remove(); music = null; }
+  var pad = null;
+  function padOn() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!pad) {
+      var ac = new AC();
+      var master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
+      var lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 880; lp.connect(master);
+      [196, 246.94, 293.66].forEach(function (f, i) {
+        var o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+        var g = ac.createGain(); g.gain.value = [0.16, 0.1, 0.07][i];
+        var lfo = ac.createOscillator(); lfo.frequency.value = 0.07 + i * 0.02;
+        var lg = ac.createGain(); lg.gain.value = 0.04;
+        lfo.connect(lg); lg.connect(g.gain);
+        o.connect(g); g.connect(lp); o.start(); lfo.start();
+      });
+      pad = { ac: ac, master: master };
+    }
+    if (pad.ac.state === 'suspended') pad.ac.resume();
+    pad.master.gain.cancelScheduledValues(pad.ac.currentTime);
+    pad.master.gain.setTargetAtTime(0.05, pad.ac.currentTime, 0.8);
+  }
+  function padOff() {
+    if (!pad) return;
+    pad.master.gain.cancelScheduledValues(pad.ac.currentTime);
+    pad.master.gain.setTargetAtTime(0, pad.ac.currentTime, 0.25);
+  }
   function startMusic() {
     if (!music || playing) return;
-    track.play().catch(function () {});
+    if (trackSrc) track.play().catch(function () {}); else padOn();
     playing = true; music.setAttribute('aria-pressed', 'true');
   }
   function stopMusic() {
     if (!music) return;
-    track.pause();
+    if (trackSrc) track.pause(); else padOff();
     playing = false; music.setAttribute('aria-pressed', 'false');
   }
   if (music) music.addEventListener('click', function () { playing ? stopMusic() : startMusic(); });
@@ -1083,7 +1147,8 @@
       Array.prototype.forEach.call(document.querySelectorAll(sel), function (n) { n.textContent = v; });
     };
     set('.names h1', arFull);
-    set('.latin, .g-names, .wl-names', enFull);
+    set('.g-names', arFull);
+    set('.g-names-en, .latin, .wl-names', enFull);
     Array.prototype.forEach.call(document.querySelectorAll('.seal-mono'), function (n) {
       n.innerHTML = '';
       ini.forEach(function (ch) { var i = document.createElement('i'); i.textContent = ch; n.appendChild(i); });
@@ -1115,18 +1180,24 @@
     }
   })();
 
-  /* ---------- guest count stays in Arabic-Indic numerals, 1..10 ---------- */
+  /* ---------- guest count: a quiet stepper, capped the way the invitation says ---------- */
   (function () {
-    var g = document.getElementById('nm');
-    if (!g) return;
-    var AR = '٠١٢٣٤٥٦٧٨٩';
-    var toAr = function (d) { return AR.charAt(+d); };
-    g.addEventListener('input', function () {
-      var latin = g.value.replace(/[٠-٩]/g, function (d) { return String(AR.indexOf(d)); }).replace(/[^0-9]/g, '');
-      if (!latin) { g.value = ''; return; }
-      var n = Math.min(10, Math.max(1, parseInt(latin, 10)));
-      g.value = String(n).replace(/[0-9]/g, toAr);
-    });
+    var hidden = document.getElementById('nm');
+    var out = document.getElementById('gnum');
+    var minus = document.getElementById('gminus');
+    var plus = document.getElementById('gplus');
+    if (!hidden || !out || !minus || !plus) return;
+    var MAX = 2;                             /* كل دعوة لشخصين */
+    var n = 1;
+    function paint() {
+      out.textContent = ar(n);
+      hidden.value = ar(n);
+      minus.disabled = n <= 1;
+      plus.disabled = n >= MAX;
+    }
+    minus.addEventListener('click', function () { if (n > 1) { n--; paint(); } });
+    plus.addEventListener('click', function () { if (n < MAX) { n++; paint(); } });
+    paint();
   })();
 
   function reveal() {
@@ -1151,7 +1222,7 @@
   function openIt() {
     if (busy) return;
     busy = true;
-    startMusic();                 // the tap is the gesture the browser wants
+    /* no autoplay: the music button is the only thing that starts sound */
     var large = gate.classList.contains('gate--full') && !REDUCED;
     if (large) {
       gate.classList.add('is-opening');
@@ -1165,13 +1236,15 @@
   }
   document.getElementById('open').addEventListener('click', openIt);
   document.getElementById('replay').addEventListener('click', function () {
+    /* back to the sealed envelope, and it waits for a tap: re-opening by itself
+       took the guest straight past the thing they asked to see again */
     window.scrollTo(0, 0);
     inv.classList.remove('is-on');
     gate.classList.remove('is-gone', 'is-opening');
     document.body.style.overflow = 'hidden';
     busy = false;
+    if (music) music.classList.remove('is-on');
     void gate.offsetWidth;
-    setTimeout(openIt, 40);
   });
   document.getElementById('seal').addEventListener('click', openIt);
   document.querySelector('.env').addEventListener('click', openIt);
@@ -1443,11 +1516,30 @@
         special(e.target);
         io.unobserve(e.target);
       });
-    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.32 }) : null;
+    }, { rootMargin: '0px 0px 8% 0px', threshold: 0.08 }) : null;
 
     Array.prototype.forEach.call(document.querySelectorAll('.om-rev'), function (n) {
       if (io) io.observe(n); else n.classList.add('om-in');
     });
+
+    /* fail-safe: a reveal that never fires is a blank section, so anything the
+       observer missed is shown anyway - once as the page settles, and again on
+       scroll for anyone moving faster than the observer */
+    function sweep() {
+      Array.prototype.forEach.call(document.querySelectorAll('.om-rev:not(.om-in)'), function (n) {
+        var r = n.getBoundingClientRect();
+        if (r.top < window.innerHeight * 1.15 && r.bottom > -40) { n.classList.add('om-in'); special(n); }
+      });
+    }
+    setTimeout(sweep, 1800);
+    setTimeout(function () {
+      Array.prototype.forEach.call(document.querySelectorAll('.om-rev:not(.om-in)'), function (n) { n.classList.add('om-in'); special(n); });
+    }, 6000);
+    var sweepT = null;
+    window.addEventListener('scroll', function () {
+      if (sweepT) return;
+      sweepT = setTimeout(function () { sweepT = null; sweep(); }, 120);
+    }, { passive: true });
 
     /* --- the rule breathes only on the section that is centred --- */
     if ('IntersectionObserver' in window) {
