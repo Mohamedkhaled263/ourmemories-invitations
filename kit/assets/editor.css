@@ -31,21 +31,21 @@ body.ed .inv-music{bottom:var(--ed-h)}
 @keyframes edUp{from{transform:translateY(28px);opacity:.4}to{transform:none;opacity:1}}
 .ed-sheet-head{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;
   border-bottom:1px solid rgba(200,162,74,.18)}
-.ed-sheet-head span{font-size:15px;color:var(--ed-gold);letter-spacing:.02em}
+.ed-sheet-head span{font-size:16px;color:#EBD8B4;letter-spacing:.02em}
 .ed-x{margin-inline-start:auto;width:34px;height:34px;border-radius:50%;border:1px solid rgba(200,162,74,.4);
   background:transparent;color:#E9D6AE;font-size:14px;cursor:pointer}
 .ed-sheet-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
   padding:14px 14px 22px;color:var(--ed-ink);font-family:'Noto Naskh Arabic','Amiri',serif}
-.ed-hint{font-size:12px;line-height:1.9;opacity:.62;margin:0 0 12px}
+.ed-hint{font-size:13px;line-height:1.9;opacity:.88;margin:0 0 12px}
 .ed-group{border:1px solid rgba(200,162,74,.22);border-radius:10px;padding:12px;margin-bottom:12px;
   background:rgba(255,253,248,.03)}
-.ed-group>h3{margin:0 0 10px;font-size:13px;font-weight:400;color:var(--ed-gold);display:flex;align-items:center;gap:8px}
+.ed-group>h3{margin:0 0 10px;font-size:13.5px;font-weight:400;color:#EBD8B4;display:flex;align-items:center;gap:8px}
 .ed-group>h3 .ed-tools{margin-inline-start:auto;display:flex;gap:6px}
 .ed-mini{width:28px;height:28px;border-radius:7px;border:1px solid rgba(200,162,74,.35);background:transparent;
   color:#E9D6AE;font-size:12px;cursor:pointer;line-height:1}
 .ed-mini[disabled]{opacity:.25}
 .ed-field{margin-bottom:10px}
-.ed-field label{display:block;font-size:11.5px;opacity:.68;margin-bottom:4px}
+.ed-field label{display:block;font-size:13px;opacity:1;color:#EBD8B4;margin-bottom:5px}
 .ed-field input,.ed-field textarea,.ed-field select{width:100%;background:rgba(255,253,248,.05);
   border:1px solid rgba(200,162,74,.3);border-radius:8px;padding:10px 11px;color:#F7EBD3;
   font-family:inherit;font-size:14px;outline:none}
@@ -94,7 +94,7 @@ body.ed .inv-music{bottom:var(--ed-h)}
 /* save sheet */
 .ed-link{width:100%;min-height:76px;font-size:11.5px;direction:ltr;text-align:left;word-break:break-all;
   font-family:ui-monospace,monospace;line-height:1.5}
-.ed-note{font-size:11.5px;line-height:1.85;opacity:.66;margin-top:10px}
+.ed-note{font-size:12.5px;line-height:1.85;opacity:.85;margin-top:10px}
 
 /* start screen */
 .ed-start{position:fixed;inset:0;z-index:90;overflow-y:auto;background:
