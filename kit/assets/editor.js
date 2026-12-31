@@ -196,15 +196,21 @@
   }
 
   /* ---------- sheet plumbing ---------- */
-  function openSheet(kind) {
+  var SHEET_TITLES = {
+    occasion: 'المناسبة', bg: 'الخلفية', music: 'الموسيقى',
+    text: 'الكلام والأفكار', colors: 'الألوان', save: 'حفظ ومشاركة',
+    design: 'التصميم'
+  };
+  var SHEET_BUILDERS = { occasion: sheetOccasion, bg: sheetBg, music: sheetMusic,
+    text: sheetText, colors: sheetColors, save: sheetSave, design: sheetDesign };
+  function openSheet(kind, section) {
     var body = $('#ed-body');
     body.innerHTML = '';
-    $('#ed-title').textContent = {
-      occasion: 'المناسبة', bg: 'الخلفية', music: 'الموسيقى',
-      text: 'الكلام والأفكار', colors: 'الألوان', save: 'حفظ ومشاركة',
-      design: 'التصميم'
-    }[kind] || '';
-    ({ occasion: sheetOccasion, bg: sheetBg, music: sheetMusic, text: sheetText, colors: sheetColors, save: sheetSave, design: sheetDesign }[kind] || function () {})(body);
+    /* a section id opens the text sheet straight at that section, so a section
+       can never land on a sheet that does not exist and show an empty body */
+    if (!SHEET_BUILDERS[kind]) { section = section || kind; kind = 'text'; }
+    $('#ed-title').textContent = (section && SEC[section]) ? SEC[section] : (SHEET_TITLES[kind] || '');
+    (SHEET_BUILDERS[kind] || function () {})(body, section);
     $('#ed-sheet').hidden = false;
     $('#ed-veil').hidden = false;
     $('#ed-sheet').scrollTop = 0;
@@ -418,6 +424,33 @@
     }
   }
 
+  /* ---------- her own photo: one photo, downscaled, hard budget ---------- */
+  var PHOTO_MAX_BYTES = 38000;
+  function shrinkPhoto(file, done) {
+    var fr = new FileReader();
+    fr.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var steps = [[760, .68], [760, .55], [640, .5], [560, .45], [480, .4]], i = 0;
+        (function attempt() {
+          var long = Math.max(img.width, img.height);
+          var sc = Math.min(1, steps[i][0] / long);
+          var w = Math.round(img.width * sc), h = Math.round(img.height * sc);
+          var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+          cv.getContext('2d').drawImage(img, 0, 0, w, h);
+          var url = cv.toDataURL('image/jpeg', steps[i][1]);
+          var bytes = Math.round((url.length - 23) * 3 / 4);
+          if (bytes <= PHOTO_MAX_BYTES || i === steps.length - 1) done(url, Math.round(bytes / 1024), bytes <= PHOTO_MAX_BYTES);
+          else { i++; attempt(); }
+        })();
+      };
+      img.onerror = function () { done(null, 0, false); };
+      img.src = fr.result;
+    };
+    fr.onerror = function () { done(null, 0, false); };
+    fr.readAsDataURL(file);
+  }
+
   /* ---------- save ---------- */
   function sheetSave(body) {
     var g = group('ابعتي دعوتك');
@@ -516,6 +549,12 @@
       var link = base + '#d=' + packed;
       ta.value = link;
       if (ta2) ta2.value = link;
+      var size = document.createElement('p');
+      size.className = 'ed-note'; size.style.cssText = 'margin-top:8px';
+      if (link.length > 60000) { size.style.color = '#B3261E'; size.textContent = 'اللينك بقى ' + Math.round(link.length / 1024) + ' كيلو، وواتساب ممكن يقطعه. شيل صورتك أو صغرها.'; }
+      else if (link.length > 30000) { size.textContent = 'اللينك ' + Math.round(link.length / 1024) + ' كيلو. بيمشي على واتساب، بس متزوديش صور.'; }
+      else { size.textContent = 'اللينك ' + Math.round(link.length / 1024) + ' كيلو. تمام.'; }
+      g.appendChild(size);
     });
   }
   window.__edSheetSave = sheetSave;
@@ -543,8 +582,8 @@
      content grew to ~8300px, past what the browser can paint as one layer -
      which is why the sheet went blank while she was typing. One section opens
      at a time now, so the sheet body stays a few hundred pixels tall. */
-  function sheetText(body) {
-    var view = null;                     // null = the list; otherwise the section being edited
+  function sheetText(body, initial) {
+    var view = initial ? 'sec:' + initial : null;   // null = the list; otherwise the section being edited
     renderText();
 
     function renderText() {
@@ -821,6 +860,33 @@
           fz.appendChild(rg); sub.appendChild(fz);
           g.appendChild(sub);
         });
+        var own = document.createElement('div'); own.className = 'ed-field';
+        own.style.cssText = 'margin-top:10px;padding-top:10px;border-top:1px solid rgba(0,0,0,.12)';
+        own.innerHTML = '<label>صورتك انت (صورة واحدة بس تدخل اللينك)</label>';
+        var inp = document.createElement('input');
+        inp.type = 'file'; inp.accept = 'image/*';
+        inp.style.cssText = 'width:100%;font:12px/1.6 system-ui;color:inherit';
+        inp.addEventListener('change', function () {
+          var f = inp.files && inp.files[0];
+          if (!f) return;
+          toast('بنجهز صورتك…');
+          shrinkPhoto(f, function (url, kb, ok) {
+            if (!url) { toast('الصورة دي مش راضية تتقرا، جربي صورة تانية'); return; }
+            d.photos = d.photos || [];
+            if (!d.photos.length) d.photos.push({ src: url, alt: 'صورة', focus: [50, 1.45] });
+            else d.photos[0].src = url;
+            d.photos[0].own = true;
+            touch(); renderText();
+            toast((ok ? 'صورتك دخلت — ' : 'صورتك دخلت على أضيق حجم — ') + kb + ' كيلو');
+          });
+        });
+        own.appendChild(inp);
+        var note = document.createElement('p');
+        note.className = 'ed-note'; note.style.marginTop = '6px';
+        note.textContent = 'صورة واحدة بس تقدر تمشي في اللينك، والألبوم لسه صور جاهزة.';
+        own.appendChild(note);
+        g.appendChild(own);
+
         g.appendChild(btn('+ ضيف صورة', function () {
           d.photos = d.photos || [];
           d.photos.push({ src: KIT + 'photos/0' + (d.photos.length % 6 + 1) + '.jpg', alt: 'صورة', focus: [50, 1.45] });

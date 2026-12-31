@@ -376,6 +376,15 @@
     background:transparent;font-family:var(--om-display);font-size:26px;font-weight:700;color:var(--om-wine-900);
     text-align:start;border-radius:0}
   .field input:focus{outline:none;border-bottom-color:var(--om-gold-600)}
+  .field--text input{font-family:var(--om-body);font-size:17px;font-weight:400;letter-spacing:0}
+  .field--text input::placeholder{color:rgba(42,15,22,.42)}
+  .rsvp-msg{font-family:var(--om-body);font-size:13.5px;color:#8A2B2B;margin:var(--om-3) 0 0;text-align:center}
+  .paused{display:none;text-align:center;padding:var(--om-5) 0 0;border-top:1px solid rgba(201,164,92,.5)}
+  .paused b{display:block;font-family:var(--om-display);font-size:24px;margin-bottom:8px;color:var(--om-wine-900)}
+  .paused span{font-family:var(--om-body);font-size:14px;color:var(--om-ink-600);line-height:1.9}
+  .rsvp.is-paused .pick,.rsvp.is-paused .field,.rsvp.is-paused .send,.rsvp.is-paused p.ask,.rsvp.is-paused .om-cap{display:none}
+  .rsvp.is-paused .paused{display:block}
+  .send[disabled]{opacity:.65}
   .send{width:100%;min-height:60px;margin-top:var(--om-4);border:1px solid var(--om-wine-800);
     border-radius:2px;background:var(--om-wine-800);color:var(--om-cream-100);
     font-family:var(--om-latin);font-size:13px;font-weight:400;letter-spacing:.26em;text-transform:uppercase;
@@ -387,7 +396,7 @@
   .thanks{display:none;text-align:center;padding:var(--om-5) 0 0;border:0;border-top:1px solid rgba(201,164,92,.5);border-radius:0}
   .thanks b{display:block;font-family:var(--om-display);font-size:24px;margin-bottom:8px}
   .thanks span{font-family:var(--om-body);font-size:14px;color:var(--om-ink-600);line-height:1.9}
-  .rsvp.is-done .pick,.rsvp.is-done .field,.rsvp.is-done .send,.rsvp.is-done p.ask{display:none}
+  .rsvp.is-done .pick,.rsvp.is-done .field,.rsvp.is-done .send,.rsvp.is-done p.ask,.rsvp.is-done .om-cap{display:none}
   .rsvp.is-done .thanks{display:block}
 
   /* music */
@@ -922,6 +931,10 @@
       <p class="k">Rsvp</p>
       <h2>Please Reply By 1 May</h2>
       <p class="ask">ياريت تقولولنا قبل ١ مايو</p>
+      <div id="om-ident" hidden>
+      <div class="field field--text"><label for="gn">اسمك</label><input id="gn" type="text" autocomplete="name" maxlength="60" placeholder="الاسم زي ما تحب ننادي بيه"></div>
+      <div class="field field--text"><label for="ph">موبايلك · اختياري</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="عشان لو احتجنا نطمن عليك"></div>
+      </div>
       <div class="pick">
         <button type="button" data-go="yes" aria-pressed="false">بكل فرح هكون موجود</button>
         <button type="button" data-go="no" aria-pressed="false">للأسف مش هقدر</button>
@@ -929,6 +942,11 @@
       <p class="om-cap">كل دعوة لشخصين</p>
       <div class="field"><label for="nm">Number of Guests</label><input id="nm" type="text" inputmode="numeric" autocomplete="off" maxlength="2" value="١"></div>
       <button class="send" id="send" type="button">SEND RSVP</button>
+      <p class="rsvp-msg" id="rsvp-msg" role="status" hidden></p>
+      <div class="paused" id="paused" hidden>
+        <b>الدعوة متوقفة دلوقتي</b>
+        <span id="paused-msg"></span>
+      </div>
       <div class="thanks" id="thanks">
         <b>وصلنا ردّك</b>
         <span id="thanks-msg"></span>
@@ -1092,7 +1110,30 @@
   document.querySelector('.env').addEventListener('click', openIt);
   document.body.style.overflow = 'hidden';
 
-  /* ---------- rsvp ---------- */
+  /* ---------- rsvp: the guest page records the reply on the order ---------- */
+  /* the same publishable values as assets/om/config.js; this page stands alone */
+  var SB = { url: 'https://rnbxmkkziyiwysjsafjt.supabase.co',
+             key: 'sb_publishable_SKz-NbW_-sg09-HqxhIm6Q_jxxSMgRt' };
+  var SUPPORT_AR = '٠١٠١٢٨١٤٨٦٩';
+  var ORDER = (function () {
+    var q = new URLSearchParams(location.search);
+    var o = q.get('o');
+    if (!o) { var m = /(?:^#|&)o=([0-9a-fA-F-]{36})/.exec(location.hash || ''); if (m) o = m[1]; }
+    return o && /^[0-9a-fA-F-]{36}$/.test(o) ? o : null;
+  })();
+
+  function ar(v) { return String(v).replace(/[0-9]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'[+c]; }); }
+  function num(v) {
+    var s = String(v == null ? '' : v).replace(/[٠-٩]/g, function (c) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(c)); });
+    s = s.replace(/[^0-9]/g, '');
+    return s ? parseInt(s, 10) : 0;
+  }
+  function sbHeaders() { return { apikey: SB.key, Authorization: 'Bearer ' + SB.key, 'Content-Type': 'application/json' }; }
+  function sbRpc(fn, body) {
+    return fetch(SB.url + '/rest/v1/rpc/' + fn, { method: 'POST', headers: sbHeaders(), body: JSON.stringify(body) })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); });
+  }
+
   var pick = null;
   Array.prototype.forEach.call(document.querySelectorAll('.pick button'), function (b) {
     b.addEventListener('click', function () {
@@ -1100,18 +1141,85 @@
       Array.prototype.forEach.call(document.querySelectorAll('.pick button'), function (o) {
         o.setAttribute('aria-pressed', o === b ? 'true' : 'false');
       });
+      var m = document.getElementById('rsvp-msg'); if (m) m.hidden = true;
     });
   });
+
+  var rsvpBox = document.getElementById('rsvp');
+  function showPaused(text) {
+    if (!rsvpBox) return;
+    var t = document.getElementById('paused-msg');
+    if (t) t.textContent = text;
+    rsvpBox.classList.add('is-paused');
+  }
+  function showThanks(row) {
+    var n = row.guests || 0;
+    document.getElementById('thanks-msg').textContent = row.attending
+      ? 'فرحنا إنكم معانا يا ' + row.guest_name + '. سجلنا ' + ar(n) + (n === 1 ? ' مكان' : ' أماكن') + ' باسمكم، ومستنيينكم يوم ٢١.'
+      : 'زعلنا إنكم مش هتقدروا يا ' + row.guest_name + '. هنبعتلكم صور اليوم.';
+    rsvpBox.classList.add('is-done');
+  }
+
+  /* an order id in the link: ask the order whether replies are open */
+  if (ORDER) {
+    sbRpc('om_invite_state', { p_order: ORDER }).then(function (st) {
+      if (!st) {
+        showPaused('اللينك ده مش متعرّف عليه. لو وصلك من العروسين كلّمهم على ' + SUPPORT_AR + ' ونبعتلك لينك جديد.');
+        return;
+      }
+      var ident = document.getElementById('om-ident');
+      if (ident) ident.hidden = false;
+      if (st.state === 'paused') {
+        var cap = st.free || st.limit || 0;
+        var why = cap
+          ? 'استنفدنا الحد المسموح من الردود (' + ar(cap) + ' ردود).'
+          : 'الردود مقفولة دلوقتي.';
+        showPaused(why + ' لو محتاج تسجل ردك أو تعدّله كلّمنا على ' + SUPPORT_AR + '.');
+      }
+    }).catch(function () { /* leave the form usable if the check itself fails */ });
+  }
+
   document.getElementById('send').addEventListener('click', function () {
-    var n = parseInt(document.getElementById('nm').value, 10) || 1;
+    var btn = this;
+    var msg = document.getElementById('rsvp-msg');
+    var name = (document.getElementById('gn').value || '').trim();
+    var phone = (document.getElementById('ph').value || '').trim();
+    var n = num(document.getElementById('nm').value);
+    function fail(t) { if (msg) { msg.hidden = false; msg.textContent = t; } }
     if (!pick) { document.querySelector('.pick button').focus(); return; }
-    var box = document.getElementById('rsvp');
-    document.getElementById('thanks-msg').textContent = pick === 'yes'
-      ? 'فرحنا إنكم معانا. سجلنا ' + ar(n) + ' أماكن باسمكم، ومستنيينكم يوم ٢١.'
-      : 'زعلنا إنكم مش هتقدروا. هنبعتلكم صور اليوم.';
-    box.classList.add('is-done');
+    var ident = document.getElementById('om-ident');
+    var needsName = !!(ident && !ident.hidden);
+    if (needsName && name.length < 2) { fail('اكتب اسمك الأول عشان نعرف مين رد.'); document.getElementById('gn').focus(); return; }
+    if (!name) name = 'ضيف';
+    if (pick === 'yes' && !(n >= 1 && n <= 2)) { fail('كل دعوة لشخصين، يعني من ١ لـ ٢.'); document.getElementById('nm').focus(); return; }
+    if (msg) msg.hidden = true;
+    /* only the columns we actually have: anything left out takes its default */
+    var row = {
+      order_id: ORDER,
+      guest_name: name,
+      attending: pick === 'yes',
+      guests: pick === 'yes' ? n : 0
+    };
+    if (phone) row.phone = phone;
+    if (!ORDER) { showThanks(row); return; }   /* no order in the link: preview behaviour */
+    btn.disabled = true;
+    var label = btn.textContent;
+    btn.textContent = 'بنسجل ردك…';
+    fetch(SB.url + '/rest/v1/rsvps', {
+      method: 'POST', headers: sbHeaders(), body: JSON.stringify(row)
+    }).then(function (r) {
+      if (r.ok) return true;
+      return Promise.reject(r.status);
+    }).then(function () {
+      btn.disabled = false; btn.textContent = label;
+      showThanks(row);
+    }).catch(function (code) {
+      btn.disabled = false; btn.textContent = label;
+      fail((code === 401 || code === 403)
+        ? 'مقدرناش نسجل ردك دلوقتي. جرّب تاني بعد شوية أو كلّمنا على ' + SUPPORT_AR + '.'
+        : 'النت فصل وردك متسجلش. جرّب تاني.');
+    });
   });
-  function ar(v) { return String(v).replace(/[0-9]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'[+c]; }); }
 
   /* ---------- add to calendar, from the same date the page shows ---------- */
   (function () {
