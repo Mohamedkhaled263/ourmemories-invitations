@@ -165,30 +165,6 @@
 
   function fullMode() { return document.body.dataset.sections === 'full'; }
 
-  function actionsRow(d, root) {
-    if (!d.actions) return;
-    var c = d.copy, a = d.actions;
-    var row = el('div', 'inv-actions');
-    var cal = el('button', 'inv-btn inv-btn--ghost', '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg> ' + esc(a.calendarAr));
-    cal.type = 'button';
-    cal.addEventListener('click', function () { downloadIcs(d); });
-    var share = el('button', 'inv-btn inv-btn--ghost', '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M12 3v12M8 7l4-4 4 4"/></svg> ' + esc(a.shareAr));
-    share.type = 'button';
-    var note = el('span', 'inv-actions-note', esc(a.copiedAr));
-    share.addEventListener('click', function () {
-      var url = location.href;
-      if (navigator.share) { navigator.share({ title: a.shareTitleAr || document.title, url: url }).catch(function () { }); return; }
-      try {
-        var t = document.createElement('textarea');
-        t.value = url; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
-        document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t);
-        note.classList.add('is-on'); setTimeout(function () { note.classList.remove('is-on'); }, 2200);
-      } catch (e) { window.prompt(a.shareAr, url); }
-    });
-    row.appendChild(cal); row.appendChild(share); row.appendChild(note);
-    root.appendChild(row);
-  }
-
   function photosSection(d, root) {
     if (!d.photos || !d.photos.length) return;
     var sec = el('section', 'inv-sec inv-sec--light inv-photos-sec');
@@ -617,7 +593,6 @@
       var fn = SECTIONS[id];
       if (!fn) return;
       fn(d, root);
-      if (id === 'details' && fullMode() && d.actions) actionsRow(d, root);
     });
     addBackgrounds(d, root);
     mountMusic(d, root);
