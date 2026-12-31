@@ -218,7 +218,7 @@
   .names .verse{font-family:var(--om-body);font-size:15px;line-height:2.1;color:var(--om-ink-900);margin:0 auto;max-width:290px}
 
   /* calendar */
-  .cal{padding:var(--om-7) 0;text-align:center}
+  .cal{padding:var(--om-7) 0 var(--om-5);text-align:center}
   .cal .k{font-size:11px;letter-spacing:.16em;color:var(--om-gold-500);margin:0 0 var(--om-3)}
   .cal h2{font-family:var(--om-display);font-weight:700;font-size:24px;margin:0 0 var(--om-4)}
   .month{width:100%;border-top:1px solid rgba(201,164,92,.28);border-bottom:1px solid rgba(201,164,92,.28);
@@ -241,6 +241,8 @@
 
   /* countdown */
   .cd{display:flex;justify-content:center;gap:0;flex-wrap:wrap;padding:var(--om-5) 0}
+  /* folded into Mark The Date: keep the gap the separate section used to give it */
+  .cal .cd{padding-top:calc(var(--om-5) + var(--om-7))}
   .cd .cd-h{flex:0 0 100%;text-align:center;margin:0 0 var(--om-5);font-size:14px;letter-spacing:.36em;
     color:var(--om-gold-500)}
   .cd-line{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;
@@ -832,42 +834,6 @@
     </div>
   </section>
 
-  <!-- MARK THE DATE -->
-  <section class="cal">
-    <div class="wrap">
-      <p class="k">Mark The Date</p>
-      <h2>مايو ٢٠٢٧</h2>
-      <div class="month">
-        <div class="dow"><span>أحد</span><span>إثنين</span><span>ثلاثاء</span><span>أربعاء</span><span>خميس</span><span>جمعة</span><span>سبت</span></div>
-        <div class="days" id="days"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- COUNTDOWN -->
-  <section class="cd" aria-label="Countdown">
-    <p class="cd-line">
-      <span><b id="cd-d">—</b><i>يوم</i></span><em>·</em>
-      <span><b id="cd-h">—</b><i>ساعة</i></span><em>·</em>
-      <span><b id="cd-m">—</b><i>دقيقة</i></span>
-    </p>
-    <p class="cd-note">عدّينا الأيام ولسه مستنيينكم</p>
-  </section>
-
-  <!-- PHOTO GALLERY -->
-  <section class="gal">
-    <div class="wrap">
-      <p class="k">Photo Gallery</p>
-      <p class="om-ar">لقطات من يومنا، ومن اللي فات من حكايتنا</p>
-      <div class="gal-grid">
-        <figure class="g1"><img id="g-img" alt="" hidden><span class="ex">مثال</span></figure>
-        <figure class="g2"><span class="ex">مثال</span></figure>
-        <figure class="g3"><span class="ex">مثال</span></figure>
-        <figure class="g4"><span class="ex">مثال</span></figure>
-      </div>
-    </div>
-  </section>
-
   <!-- THE DAY -->
   <section class="day">
     <div class="wrap">
@@ -879,21 +845,6 @@
         <li><b>٩:٣٠</b><span>العشاء</span></li>
         <li><b>١١:٠٠</b><span>التورتة والاحتفال</span></li>
       </ul>
-    </div>
-  </section>
-
-  <!-- OUR STORY -->
-  <section class="story">
-    <span class="om-drape om-drape-l" aria-hidden="true"></span>
-    <span class="om-drape om-drape-r" aria-hidden="true"></span>
-    <span class="om-crystals" aria-hidden="true"></span>
-    <div class="wrap">
-      <p class="k">Our Story</p>
-      <ol>
-        <li><b>٢٠٢١</b><span>أول مرة اتقابلنا — قعدة قهوة اتكلمت فيها لحد آخر الليل.</span></li>
-        <li><b>٢٠٢٣</b><span>أول سفرية — أسبوع على البحر، وأول صورة لينا سوا.</span></li>
-        <li><b>٢٠٢٦</b><span>الطلب — في نفس المكان اللي اتقابلنا فيه أول مرة.</span></li>
-      </ol>
     </div>
   </section>
 
@@ -914,6 +865,56 @@
       <div class="info-row"><span class="lbl">Gifts</span><p>وجودكم في الفرح أحلى هدية</p></div>
     </div>
   </section>
+
+  <!-- OUR STORY -->
+  <section class="story">
+    <span class="om-drape om-drape-l" aria-hidden="true"></span>
+    <span class="om-drape om-drape-r" aria-hidden="true"></span>
+    <span class="om-crystals" aria-hidden="true"></span>
+    <div class="wrap">
+      <p class="k">Our Story</p>
+      <ol>
+        <li><b>٢٠٢١</b><span>أول مرة اتقابلنا — قعدة قهوة اتكلمت فيها لحد آخر الليل.</span></li>
+        <li><b>٢٠٢٣</b><span>أول سفرية — أسبوع على البحر، وأول صورة لينا سوا.</span></li>
+        <li><b>٢٠٢٦</b><span>الطلب — في نفس المكان اللي اتقابلنا فيه أول مرة.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PHOTO GALLERY -->
+  <section class="gal">
+    <div class="wrap">
+      <p class="k">Photo Gallery</p>
+      <p class="om-ar">لقطات من يومنا، ومن اللي فات من حكايتنا</p>
+      <div class="gal-grid">
+        <figure class="g1"><img id="g-img" alt="" hidden><span class="ex">مثال</span></figure>
+        <figure class="g2"><span class="ex">مثال</span></figure>
+        <figure class="g3"><span class="ex">مثال</span></figure>
+        <figure class="g4"><span class="ex">مثال</span></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARK THE DATE -->
+  <section class="cal">
+    <div class="wrap">
+      <p class="k">Mark The Date</p>
+      <h2>مايو ٢٠٢٧</h2>
+      <div class="month">
+        <div class="dow"><span>أحد</span><span>إثنين</span><span>ثلاثاء</span><span>أربعاء</span><span>خميس</span><span>جمعة</span><span>سبت</span></div>
+        <div class="days" id="days"></div>
+      </div>
+    </div>
+  <div class="cd" role="group" aria-label="Countdown">
+    <p class="cd-line">
+      <span><b id="cd-d">—</b><i>يوم</i></span><em>·</em>
+      <span><b id="cd-h">—</b><i>ساعة</i></span><em>·</em>
+      <span><b id="cd-m">—</b><i>دقيقة</i></span>
+    </p>
+    <p class="cd-note">عدّينا الأيام ولسه مستنيينكم</p>
+  </div>
+  </section>
+
 
   <!-- RSVP -->
   <section class="rsvp" id="rsvp">
