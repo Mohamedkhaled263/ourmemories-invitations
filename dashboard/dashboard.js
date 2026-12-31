@@ -88,7 +88,7 @@
 
   function go(tab) {
     S.tab = tab;
-    paintNav(S.stats && S.stats.awaiting ? S.stats.awaiting : 0);
+    paintNav(badgeCount(S.stats));
     main('<div class="om-skel" style="height:80px"></div><div class="om-skel"></div>');
     ({ overview: tabOverview, orders: tabOrders, customers: tabCustomers, pricing: tabPricing,
        content: tabContent, settings: tabSettings, audit: tabAudit }[tab] || tabOverview)();
@@ -98,7 +98,7 @@
   function tabOverview() {
     OM.db.staff.stats().then(function (st) {
       S.stats = st;
-      paintNav(st.awaiting || 0);
+      paintNav(badgeCount(st));
       var bs = st.by_status || {};
       var maxN = 1;
       Object.keys(bs).forEach(function (k) { if (bs[k] > maxN) maxN = bs[k]; });
@@ -126,6 +126,10 @@
       }
 
       var alerts = '';
+      if (st.due_count) alerts += '<a class="om-item" href="#" data-jump="due"><div class="om-item-top">' +
+        '<b class="om-item-name">' + st.due_count + ' طلب عدّى الخمسة ردود ومستني دفع</b>' +
+        '<span class="om-pill om-pill--due">مستحق</span></div>' +
+        '<div class="om-item-meta"><span>' + OM.money(st.due_amount || 0) + ' مستنية</span></div></a>';
       if (st.awaiting) alerts += '<a class="om-item" href="#" data-jump="review"><div class="om-item-top">' +
         '<b class="om-item-name">' + st.awaiting + ' إيصال مستني مراجعة</b><span class="om-pill om-pill--receipt_review">راجع</span></div>' +
         '<div class="om-item-meta"><span>افتح الطلبات واتأكد من التحويل</span></div></a>';
@@ -133,7 +137,16 @@
         '<b class="om-item-name">' + st.stale_unpaid + ' طلب من غير دفع من ٢٤ ساعة</b><span class="om-pill om-pill--pending_payment">متابعة</span></div>' +
         '<div class="om-item-meta"><span>ابعتلها تذكير على واتساب</span></div></a>';
 
+      var dueBanner = st.due_count ? (
+        '<button class="om-card om-card--gold" id="due-banner" style="width:100%;text-align:right;margin-bottom:14px">' +
+        '<div style="font-size:30px;line-height:1.2;font-weight:600">' + st.due_count + '</div>' +
+        '<div style="font-size:15px;margin-top:2px">' + (st.due_count === 1 ? 'طلب مقفول' : 'طلبات مقفولة') +
+        ' ومستنية دفع · ' + OM.money(st.due_amount || 0) + '</div>' +
+        '<div class="om-tiny muted" style="margin-top:6px">الدعوة بتفضل مقفولة لحد ما يدفعوا</div>' +
+        '</button>') : '';
+
       main(
+        dueBanner +
         (alerts ? '<h2 class="om-h2">محتاج منك دلوقتي</h2><div class="om-list">' + alerts + '</div>' : '') +
         '<h2 class="om-h2">الأرقام</h2>' +
         '<div class="om-stats">' +
@@ -150,10 +163,13 @@
         '<h2 class="om-h2">الطلبات بالحالة</h2><div class="om-card"><div class="om-bars">' + bars + '</div></div>' +
         '<h2 class="om-h2">أكتر المناسبات</h2><div class="om-card"><div class="om-bars">' + (occBars || '<p class="om-sub" style="margin:0">لسه مفيش.</p>') + '</div></div>'
       );
+      var db = $('#due-banner');
+      if (db) db.onclick = function () { S.filter.status = 'due'; S.filter.stale = false; go('orders'); };
       OM.$$('[data-jump]').forEach(function (a) {
         a.onclick = function (e) {
           e.preventDefault();
           if (a.dataset.jump === 'review') { S.filter.status = 'receipt_review'; S.filter.stale = false; }
+          else if (a.dataset.jump === 'due') { S.filter.status = 'due'; S.filter.stale = false; }
           else { S.filter.status = 'all'; S.filter.stale = true; }
           go('orders');
         };
@@ -162,6 +178,10 @@
       main('<div class="om-empty"><b>مش قادرين نجيب الأرقام</b>' + OM.esc(e.message) +
         '<div style="margin-top:14px"><button class="om-btn om-btn--ghost" onclick="location.reload()">جرّب تاني</button></div></div>');
     });
+  }
+  function badgeCount(st) {
+    if (!st) return 0;
+    return (st.awaiting || 0) + (st.due_count || 0);
   }
   function stat(v, label) { return '<div class="om-stat"><b>' + v + '</b><span>' + label + '</span></div>'; }
 
@@ -203,6 +223,50 @@
     loadOrders();
   }
 
+  /* ---------------- الردود ---------------- */
+  function renderRsvps(box, rows) {
+    if (!box) return;
+    if (!rows.length) { box.innerHTML = '<p class="om-sub" style="margin:10px 0 0">مفيش ردود لسه.</p>'; return; }
+    var yes = rows.filter(function (r) { return r.attending; });
+    var heads = yes.reduce(function (n, r) { return n + (+r.guests || 1); }, 0);
+    box.innerHTML = '<p class="om-sub" style="margin:10px 0 8px">' + yes.length + ' أكّدوا · ' + heads + ' فرد متوقع · ' +
+      (rows.length - yes.length) + ' اعتذروا</p>' +
+      '<div class="om-list">' + rows.map(function (r) {
+        return '<div class="om-item"><div class="om-item-top"><b class="om-item-name">' + OM.esc(r.guest_name || 'بدون اسم') + '</b>' +
+          '<span class="om-pill ' + (r.attending ? 'om-pill--paid' : 'om-pill--cancelled') + '">' +
+          (r.attending ? 'هيحضر' : 'مش هيحضر') + '</span></div>' +
+          '<div class="om-item-meta">' + (r.attending ? '<span>' + (+r.guests || 1) + ' أفراد</span>' : '') +
+          (r.phone ? '<span class="ltr">' + OM.esc(r.phone) + '</span>' : '') +
+          '<span>' + OM.fromNow(r.created_at) + '</span></div>' +
+          (r.message ? '<p class="om-sub" style="margin:6px 0 0">' + OM.esc(r.message) + '</p>' : '') +
+          '</div>';
+      }).join('') + '</div>';
+  }
+
+  function csvCell(v) {
+    var t = (v == null ? '' : String(v)).replace(/"/g, '""');
+    return '"' + t + '"';
+  }
+
+  function downloadRsvpsCsv(o, rows) {
+    var head = ['الاسم', 'الحضور', 'عدد الأفراد', 'الموبايل', 'الرسالة', 'الوقت'];
+    var lines = [head.map(csvCell).join(',')];
+    rows.forEach(function (r) {
+      lines.push([r.guest_name, r.attending ? 'هيحضر' : 'مش هيحضر', (+r.guests || 0),
+        r.phone || '', r.message || '', OM.fmtDate(r.created_at, true)].map(csvCell).join(','));
+    });
+    /* BOM عشان إكسل يفتح العربي صح */
+    var blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    var name = 'ردود-' + (o.guest_name || o.code || 'طلب').replace(/[\\/:*?"<>|]/g, '-') +
+      '-' + (o.created_at ? String(o.created_at).slice(0, 10) : '') + '.csv';
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    OM.toast('نزل الملف');
+  }
+
   function debounce(fn, ms) {
     var t; return function () { var a = arguments, c = this; clearTimeout(t); t = setTimeout(function () { fn.apply(c, a); }, ms); };
   }
@@ -218,12 +282,16 @@
       }
       box.innerHTML = '<div class="om-list">' + S.orders.map(function (row) {
         var o = row.order;
-        var stale = o.status === 'pending_payment' && (Date.now() - new Date(o.created_at)) > 24 * 3600 * 1000;
+        var stale = o.status === 'live' && (Date.now() - new Date(o.created_at)) > 24 * 3600 * 1000;
+        var rc = o.replies_count == null ? null : +o.replies_count;
+        var lim = o.free_replies == null ? 5 : +o.free_replies;
+        var repliesChip = rc == null ? '' : '<span' + (rc >= lim ? ' style="color:var(--warn)"' : '') + '>' + rc + ' / ' + lim + ' ردود</span>';
         return '<button class="om-item" data-id="' + OM.esc(o.id) + '">' +
           '<div class="om-item-top"><b class="om-item-name">' + OM.esc(o.guest_name || 'بدون اسم') + '</b>' + OM.pill(o.status) + '</div>' +
           '<div class="om-item-meta"><span class="ltr">#' + OM.esc(o.code) + '</span>' +
           '<span>' + OM.esc(OM.occName(o.occasion)) + '</span>' +
           '<span>' + OM.money(o.price) + '</span>' +
+          repliesChip +
           '<span>' + OM.fromNow(o.created_at) + '</span>' +
           (stale ? '<span style="color:var(--warn)">محتاج متابعة</span>' : '') + '</div></button>';
       }).join('') + '</div>';
@@ -255,6 +323,21 @@
         (o.paid_at ? '<div class="om-kv"><span>اتدفع</span><b>' + OM.fmtDate(o.paid_at, true) + '</b></div>' : '') +
         (o.version > 1 ? '<div class="om-kv"><span>نسخة</span><b>' + o.version + '</b></div>' : '') +
         '</div>' +
+
+        (function () {
+          var rc = o.replies_count == null ? 0 : +o.replies_count;
+          var lim = o.free_replies == null ? 5 : +o.free_replies;
+          var left = Math.max(0, lim - rc);
+          return '<div class="om-card" style="margin-bottom:12px">' +
+            '<div class="om-card-h"><b>الردود</b><b class="ltr" style="font-size:19px">' + rc + ' / ' + lim + '</b></div>' +
+            '<div class="om-bars" style="margin-top:8px"><div class="om-bar">' +
+            '<span>' + (rc >= lim ? 'وصلت الحد' : 'فاضل ' + left + (left === 1 ? ' رد' : ' ردود')) + '</span>' +
+            '<i style="width:' + Math.min(100, Math.round(rc / Math.max(lim, 1) * 100)) + '%"></i><em>' + rc + '</em></div></div>' +
+            '<div id="s-rsvps"><p class="om-sub" style="margin:10px 0 0">بنجيب الردود…</p></div>' +
+            '<div class="om-btn-row" style="margin-top:12px">' +
+            '<button class="om-btn om-btn--ghost" id="s-csv">نزّل الردود (CSV)</button></div>' +
+            '</div>';
+        })() +
 
         '<div class="om-btn-row" style="margin-bottom:12px">' +
         (waCust ? '<a class="om-btn om-btn--solid" href="' + OM.esc(waCust) + '" target="_blank" rel="noopener">واتساب العميلة</a>' : '') +
@@ -305,6 +388,20 @@
       OM.sheet(o.guest_name || 'الطلب', h, { after: function (root) {
         $('#s-copy-code', root).onclick = function () { OM.copy(o.code, 'الكود اتنسخ'); };
         var ci = $('#s-copy-inv', root); if (ci) ci.onclick = function () { OM.copy(OM.absLink(o.invitation_link), 'اللينك اتنسخ'); };
+
+        var rsvpBox = $('#s-rsvps', root);
+        var rsvpRows = [];
+        OM.db.staff.rsvps(o.id).then(function (rows) {
+          rsvpRows = rows || [];
+          renderRsvps(rsvpBox, rsvpRows);
+        }).catch(function (e) {
+          if (rsvpBox) rsvpBox.innerHTML = '<p class="om-sub" style="margin:10px 0 0">مش قادرين نجيب الردود: ' + OM.esc(e.message) + '</p>';
+        });
+        var csvBtn = $('#s-csv', root);
+        if (csvBtn) csvBtn.onclick = function () {
+          if (!rsvpRows.length) { OM.toast('مفيش ردود لسه'); return; }
+          downloadRsvpsCsv(o, rsvpRows);
+        };
 
         OM.$$('[data-to]', root).forEach(function (b) {
           b.onclick = function () {

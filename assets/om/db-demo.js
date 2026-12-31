@@ -364,6 +364,8 @@
         return Promise.resolve({ order: strip(o), events: eventsOf(st, o.id) });
       },
 
+      rsvps: function () { return Promise.resolve([]); },
+
       setStatus: function (id, status, note) {
         var st = load(); var me = needStaff(st);
         var o = st.orders.filter(function (x) { return x.id === id; })[0];

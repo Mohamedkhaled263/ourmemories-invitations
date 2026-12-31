@@ -203,6 +203,14 @@
           });
       },
 
+      rsvps: function (orderId) {
+        return q(client.from('rsvps')
+          .select('id,guest_name,attending,guests,phone,message,created_at')
+          .eq('order_id', orderId)
+          .order('created_at', { ascending: false })
+          .limit(500));
+      },
+
       setStatus: function (id, status, note) {
         return q(client.rpc('om_set_status', { p_order: id, p_status: status, p_note: note || null }));
       },

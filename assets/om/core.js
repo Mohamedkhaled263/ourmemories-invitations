@@ -80,47 +80,48 @@
 
   /* ---------- الحالات ---------- */
   var STATUS = {
-    pending_payment: {
-      ar: 'بانتظار الدفع', short: 'لسه متدفعش', who: 'عليها',
-      desc: 'الطلب اتسجل ومستني تحويل فودافون كاش أو إنستاباي.',
-      next: [{ to: 'paid_processing', label: 'الدفع وصل', tone: 'ok' },
-             { to: 'cancelled', label: 'إلغاء الطلب', tone: 'danger' }]
-    },
-    receipt_review: {
-      ar: 'الإيصال قيد المراجعة', short: 'بنراجع الإيصال', who: 'علينا',
-      desc: 'وصلنا إيصال التحويل. بنتأكد منه وبنفعّله على طول.',
-      next: [{ to: 'paid_processing', label: 'الإيصال صح، فعّله', tone: 'ok' },
-             { to: 'rejected', label: 'ارفض الإيصال', tone: 'danger' }]
-    },
-    paid_processing: {
-      ar: 'جاري التجهيز', short: 'بنجهز', who: 'علينا',
-      desc: 'الدفع اتأكد. بنجهز الدعوة النهائية.',
-      next: [{ to: 'ready', label: 'الدعوة جاهزة', tone: 'ok' },
+    live: {
+      ar: 'شغالة', short: 'الدعوة شغالة', who: 'عليها',
+      desc: 'الدعوة اتنشرت والردود بتتجمع. أول ٥ ردود مجانية.',
+      next: [{ to: 'paid', label: 'اتدفعت', tone: 'ok' },
              { to: 'cancelled', label: 'إلغاء', tone: 'danger' }]
     },
-    ready: {
-      ar: 'جاهزة', short: 'جاهزة للتسليم', who: 'علينا',
-      desc: 'الدعوة جاهزة ومستنية تتبعت لها على واتساب.',
+    due: {
+      ar: 'مستحق', short: 'عدّت الخمسة ومستنية دفع', who: 'علينا',
+      desc: 'الردود وصلت الحد المجاني والدعوة اتقفلت. أول ما تدفع، بترجع تفتح.',
+      next: [{ to: 'receipt_review', label: 'استنى الإيصال', tone: 'ghost' },
+             { to: 'paid', label: 'اتدفعت', tone: 'ok' },
+             { to: 'cancelled', label: 'إلغاء', tone: 'danger' }]
+    },
+    receipt_review: {
+      ar: 'إيصال قيد المراجعة', short: 'راجع الإيصال', who: 'علينا',
+      desc: 'العميلة رفعت صورة التحويل. راجعها وقلّها صح ولا لأ.',
+      next: [{ to: 'paid', label: 'الإيصال صح، فعّلها', tone: 'ok' },
+             { to: 'due', label: 'ارفض الإيصال', tone: 'danger' },
+             { to: 'cancelled', label: 'إلغاء', tone: 'danger' }]
+    },
+    paid: {
+      ar: 'مدفوع', short: 'اتدفع', who: 'علينا',
+      desc: 'الدفع اتأكد. الدعوة مفتوحة من غير حد للردود.',
       next: [{ to: 'delivered', label: 'تم التسليم', tone: 'ok' },
-             { to: 'paid_processing', label: 'رجّع للتجهيز', tone: 'ghost' }]
+             { to: 'cancelled', label: 'إلغاء', tone: 'danger' }]
     },
     delivered: {
       ar: 'تم التسليم', short: 'وصلتلها', who: 'خلص',
-      desc: 'الدعوة وصلت للعميلة. لو حبت تعدل، بنعملها نسخة جديدة.',
-      next: [{ to: 'ready', label: 'رجّع لجاهزة', tone: 'ghost' }]
-    },
-    rejected: {
-      ar: 'الإيصال مرفوض', short: 'محتاج إيصال تاني', who: 'عليها',
-      desc: 'الإيصال مش واضح أو مش مطابق. محتاجة ترفع واحد تاني.',
-      next: [{ to: 'pending_payment', label: 'استنى إيصال جديد', tone: 'ok' },
-             { to: 'cancelled', label: 'إلغاء', tone: 'danger' }]
+      desc: 'الدعوة وصلت للعميلة وكل حاجة تمام.',
+      next: [{ to: 'paid', label: 'رجّع لمدفوع', tone: 'ghost' }]
     },
     cancelled: {
       ar: 'ملغي', short: 'ملغي', who: 'خلص',
       desc: 'الطلب اتلغى.', next: []
     }
   };
-  var STATUS_ORDER = ['pending_payment','receipt_review','paid_processing','ready','delivered','rejected','cancelled'];
+  /* الحالات القديمة لسه بتتقري، عشان أي طلب أو لينك قديم ما يقعش */
+  STATUS.pending_payment = STATUS.live;
+  STATUS.paid_processing = STATUS.paid;
+  STATUS.ready = STATUS.paid;
+  STATUS.rejected = STATUS.due;
+  var STATUS_ORDER = ['live','due','receipt_review','paid','delivered','cancelled'];
   OM.STATUS = STATUS; OM.STATUS_ORDER = STATUS_ORDER;
   function st(k) { return STATUS[k] || { ar: k, short: k, desc: '', next: [] }; }
   OM.st = st;
