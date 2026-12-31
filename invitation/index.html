@@ -379,6 +379,7 @@
   .field--text input{font-family:var(--om-body);font-size:17px;font-weight:400;letter-spacing:0}
   .field--text input::placeholder{color:rgba(42,15,22,.42)}
   .rsvp-msg{font-family:var(--om-body);font-size:13.5px;color:#8A2B2B;margin:var(--om-3) 0 0;text-align:center}
+  .rsvp-note{font-family:var(--om-body);font-size:13.5px;line-height:1.9;color:var(--om-ink-600);margin:var(--om-3) 0 0;text-align:center;max-width:320px;margin-inline:auto}
   .paused{display:none;text-align:center;padding:var(--om-5) 0 0;border-top:1px solid rgba(201,164,92,.5)}
   .paused b{display:block;font-family:var(--om-display);font-size:24px;margin-bottom:8px;color:var(--om-wine-900)}
   .paused span{font-family:var(--om-body);font-size:14px;color:var(--om-ink-600);line-height:1.9}
@@ -457,6 +458,7 @@
   .flow-one .thanks{border-top-color:rgba(201,164,92,.4)}
   .flow-one .thanks b{color:var(--om-cream-100)}
   .flow-one .thanks span{color:rgba(243,227,207,.82)}
+  .flow-one .rsvp-note{color:rgba(243,227,207,.82)}
   .flow-one .rsvp::after{opacity:.3}
   .sliver{display:none!important}
   .inner{display:none}
@@ -943,6 +945,7 @@
       <div class="field"><label for="nm">Number of Guests</label><input id="nm" type="text" inputmode="numeric" autocomplete="off" maxlength="2" value="١"></div>
       <button class="send" id="send" type="button">SEND RSVP</button>
       <p class="rsvp-msg" id="rsvp-msg" role="status" hidden></p>
+      <p class="rsvp-note" id="rsvp-note" role="status" hidden></p>
       <div class="paused" id="paused" hidden>
         <b>الدعوة متوقفة دلوقتي</b>
         <span id="paused-msg"></span>
@@ -1152,6 +1155,17 @@
     if (t) t.textContent = text;
     rsvpBox.classList.add('is-paused');
   }
+  /* a link with no order is the demo: nothing can be recorded, so say so plainly
+     instead of showing the thanks a real reply earns */
+  var DEMO_NOTE = 'اللينك ده للعرض بس، والرد مش بيتسجل. لو اللينك وصلك من العروسين، اطلب منهم يبعتوهولك تاني.';
+  function showDemoNote() {
+    var n = document.getElementById('rsvp-note');
+    var m = document.getElementById('rsvp-msg');
+    if (m) m.hidden = true;
+    if (!n) return;
+    n.textContent = DEMO_NOTE;
+    n.hidden = false;
+  }
   function showThanks(row) {
     var n = row.guests || 0;
     document.getElementById('thanks-msg').textContent = row.attending
@@ -1201,7 +1215,7 @@
       guests: pick === 'yes' ? n : 0
     };
     if (phone) row.phone = phone;
-    if (!ORDER) { showThanks(row); return; }   /* no order in the link: preview behaviour */
+    if (!ORDER) { showDemoNote(); return; }   /* no order in the link: demo, nothing is recorded and nothing claims to be */
     btn.disabled = true;
     var label = btn.textContent;
     btn.textContent = 'بنسجل ردك…';
