@@ -294,19 +294,6 @@ create table if not exists public.rsvps (
 create index if not exists rsvps_order_idx on public.rsvps (order_id, created_at desc);
 alter table public.rsvps enable row level security;
 
-drop policy if exists rsvps_public_insert on public.rsvps;
-create policy rsvps_public_insert on public.rsvps for insert to anon, authenticated
-  with check (public.om_rsvp_open(order_id));
-
-drop policy if exists rsvps_staff_read on public.rsvps;
-create policy rsvps_staff_read on public.rsvps for select to authenticated
-  using (public.om_is_staff());
-
-drop policy if exists rsvps_own_read on public.rsvps;
-create policy rsvps_own_read on public.rsvps for select to authenticated
-  using (order_id in (select id from public.orders where customer_id = auth.uid()));
-
-
 -- هل الطلب لسه بياخد ردود؟
 create or replace function public.om_rsvp_open(p_order uuid)
 returns boolean language sql stable security definer set search_path = public, pg_temp as $$
@@ -370,3 +357,17 @@ create trigger om_on_rsvp after insert on public.rsvps
 -- 7) الصلاحيات ---------------------------------------------------------------
 grant execute on function public.om_rsvp_open(uuid)   to anon, authenticated;
 grant execute on function public.om_invite_state(uuid) to anon, authenticated;
+
+
+-- الصلاحيات على الجدول (بعد الدوال، لأن السياسة بتتحقق منها)
+drop policy if exists rsvps_public_insert on public.rsvps;
+create policy rsvps_public_insert on public.rsvps for insert to anon, authenticated
+  with check (public.om_rsvp_open(order_id));
+
+drop policy if exists rsvps_staff_read on public.rsvps;
+create policy rsvps_staff_read on public.rsvps for select to authenticated
+  using (public.om_is_staff());
+
+drop policy if exists rsvps_own_read on public.rsvps;
+create policy rsvps_own_read on public.rsvps for select to authenticated
+  using (order_id in (select id from public.orders where customer_id = auth.uid()));
