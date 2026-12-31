@@ -159,7 +159,32 @@
     </div>
   </div>
 </div>
-<script src="assets/om/pricing.js"></script>
+<script>
+/* price + config come from the site's own files when the library is served
+   inside the site (../assets/om/), and fall back to the copy that ships with
+   this folder when it is served on its own. one source, never two numbers. */
+(function () {
+  function load(src) {
+    return new Promise(function (res) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = function () { res(true); };
+      s.onerror = function () { res(false); };
+      document.head.appendChild(s);
+    });
+  }
+  window.OM_BOOT = (async function () {
+    await load('../assets/om/config.js');
+    var ok = await load('../assets/om/pricing.js');
+    if (!ok || !window.OM_PRICING) await load('assets/om/pricing.js');
+    if (window.OM_PRICING) {
+      if (window.OM_PRICING.syncFromDb) { try { await window.OM_PRICING.syncFromDb(); } catch (e) {} }
+      if (window.OM_PRICING.render) window.OM_PRICING.render(document);
+    }
+    document.dispatchEvent(new Event('om-pricing-ready'));
+  })();
+})();
+</script>
 <script src="assets/js/vendor/qrcode.js"></script>
 <script src="assets/js/invitation.js"></script>
 <script src="assets/js/library.js"></script>

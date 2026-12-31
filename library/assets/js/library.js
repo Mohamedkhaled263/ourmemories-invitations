@@ -10,15 +10,10 @@
   var cards = [].slice.call(document.querySelectorAll('.card'));
   var countEl = document.querySelector('[data-count]');
 
-  /* the price is never written here: it comes from assets/om/pricing.js,
-     the same file the order page and the home page read. */
-  var P = window.OM_PRICING || null;
-
-  (function renderPrice() {
-    if (!P) return;
-    if (P.render) P.render(document);
-    if (P.syncFromDb) { try { P.syncFromDb(); } catch (e) {} }
-  })();
+  /* the price is never written here: it comes from the site's pricing.js,
+     loaded with config.js so the numbers match the dashboard, the order page
+     and the home page. if that file never arrives, no price is shown. */
+  function pricing() { return window.OM_PRICING || null; }
 
   /* --- colourways. a design owns its colours; they are never separate designs --- */
   var SKINS = {
@@ -127,6 +122,12 @@
 
   apply();
 
+  /* the price file arrives after this script: repaint the open preview then */
+  document.addEventListener('om-pricing-ready', function () {
+    if (window.OM_PRICING && window.OM_PRICING.render) window.OM_PRICING.render(document);
+    if (currentCard) paintModalPrice(currentCard);
+  });
+
   /* --- preview modal --- */
   var modal = document.querySelector('[data-modal]');
   var frame = modal && modal.querySelector('iframe');
@@ -152,6 +153,17 @@
     } catch (e) { box.textContent = ''; }
   }
 
+  function paintModalPrice(card) {
+    if (!modal || !card) return;
+    var priceEl = modal.querySelector('[data-m-price]');
+    if (!priceEl) return;
+    var P = pricing();
+    var occ = card.dataset.occasion;
+    var name = (occ && P && P.occasions) ? (P.occasions.filter(function (o) { return o.id === occ; })[0] || {}).ar : null;
+    var ptxt = (occ && P && P.priceText) ? P.priceText(occ) : '';
+    priceEl.textContent = (name && ptxt) ? name + ' — ' + ptxt : '';
+  }
+
   function paintModal(card) {
     var skin = skinOf(card);
     var s = SKINS[skin];
@@ -162,13 +174,7 @@
     modal.querySelectorAll('[data-sw]').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.sw === skin));
     });
-    var priceEl = modal.querySelector('[data-m-price]');
-    if (priceEl) {
-      var occ = card.dataset.occasion;
-      var name = occ && P && P.occasions ? (P.occasions.filter(function (o) { return o.id === occ; })[0] || {}).ar : null;
-      var ptxt = occ && P && P.priceText ? P.priceText(occ) : '';
-      priceEl.textContent = (name && ptxt) ? name + ' — ' + ptxt : '';
-    }
+    paintModalPrice(card);
     var phone = modal.querySelector('.phone');
     if (phone) phone.style.setProperty('--bezel', s.hex);
     makeQR(absUrl(card.dataset.slug));
