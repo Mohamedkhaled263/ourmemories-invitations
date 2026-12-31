@@ -380,6 +380,29 @@
   .field--text input::placeholder{color:rgba(42,15,22,.42)}
   .rsvp-msg{font-family:var(--om-body);font-size:13.5px;color:#8A2B2B;margin:var(--om-3) 0 0;text-align:center}
   .rsvp-note{font-family:var(--om-body);font-size:13.5px;line-height:1.9;color:var(--om-ink-600);margin:var(--om-3) 0 0;text-align:center;max-width:320px;margin-inline:auto}
+  .thanks-sub{display:block;margin-top:6px;font-size:13px;opacity:.82}
+  .field--area textarea{width:100%;min-height:86px;resize:vertical;font-family:var(--om-body);font-size:16px;
+    line-height:1.8;color:var(--om-wine-900);background:rgba(255,255,255,.34);border:1px solid rgba(42,15,22,.16);
+    border-radius:2px;padding:10px 12px;margin-top:2px}
+  .field--area textarea:focus{outline:none;border-color:var(--om-gold-600)}
+  .field--area textarea::placeholder{color:rgba(42,15,22,.42)}
+
+  /* gifts: only drawn when the couple has an InstaPay handle */
+  .gifts{text-align:center;padding:var(--om-7) 0 var(--om-8)}
+  .gifts .ask{font-family:var(--om-body);font-size:14.5px;color:rgba(243,227,207,.82);margin:0 auto var(--om-5);line-height:1.9;max-width:300px}
+  .gift{display:inline-flex;flex-direction:column;align-items:center;gap:10px;background:none;border:0;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+  .gift-art{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:var(--om-wine-800);
+    color:var(--om-gold-500);box-shadow:0 16px 30px -20px rgba(0,0,0,.95),inset 0 0 0 1px rgba(201,164,92,.75);
+    transition:transform var(--om-t-base) var(--om-ease)}
+  .gift:active .gift-art{transform:scale(.96)}
+  .gift-art svg{width:34px;height:34px;display:block}
+  .gift-cap{font-family:var(--om-body);font-size:13px;color:rgba(243,227,207,.82);letter-spacing:.02em}
+  .gift-panel{margin:var(--om-4) auto 0;max-width:300px;border-top:1px solid rgba(201,164,92,.5);padding-top:var(--om-4)}
+  .gift-panel[hidden]{display:none}
+  .gift-lbl{font-family:var(--om-body);font-size:12px;color:var(--om-gold-500);letter-spacing:.14em;margin:0 0 6px}
+  .gift-handle{font-family:var(--om-ui);font-size:17px;color:var(--om-cream-100);margin:0 0 12px;word-break:break-all}
+  .gift-copy{font-family:var(--om-body);font-size:13px;color:var(--om-cream-100);background:rgba(201,164,92,.16);
+    border:1px solid rgba(201,164,92,.55);border-radius:2px;padding:9px 16px;cursor:pointer}
   .paused{display:none;text-align:center;padding:var(--om-5) 0 0;border-top:1px solid rgba(201,164,92,.5)}
   .paused b{display:block;font-family:var(--om-display);font-size:24px;margin-bottom:8px;color:var(--om-wine-900)}
   .paused span{font-family:var(--om-body);font-size:14px;color:var(--om-ink-600);line-height:1.9}
@@ -804,7 +827,7 @@
   <!-- SAVE THE DATE -->
   <section class="names">
     <div class="wrap">
-      <figure class="photo" id="ph-photo" hidden><img id="ph-img" alt="صورة العروسين" src=""></figure>
+      <figure class="photo" id="ph-photo" hidden></figure>
       <span class="om-eyebrow">Save The Date</span>
       <h1></h1>
       <p class="latin">Ahmed &amp; Sara</p>
@@ -943,6 +966,7 @@
       </div>
       <p class="om-cap">كل دعوة لشخصين</p>
       <div class="field"><label for="nm">Number of Guests</label><input id="nm" type="text" inputmode="numeric" autocomplete="off" maxlength="2" value="١"></div>
+      <div class="field field--area"><label for="msg">رسالة للعروسين · اختياري</label><textarea id="msg" rows="3" maxlength="280" placeholder="كلمة حلوة تفضل معاهم"></textarea></div>
       <button class="send" id="send" type="button">SEND RSVP</button>
       <p class="rsvp-msg" id="rsvp-msg" role="status" hidden></p>
       <p class="rsvp-note" id="rsvp-note" role="status" hidden></p>
@@ -953,6 +977,30 @@
       <div class="thanks" id="thanks">
         <b>وصلنا ردّك</b>
         <span id="thanks-msg"></span>
+        <span class="thanks-sub" id="thanks-note" hidden></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- GIFTS: drawn only when the couple left an InstaPay handle -->
+  <section class="gifts" id="gifts" data-instapay="ahmed.sara@instapay" hidden>
+    <div class="wrap">
+      <p class="k">Gift</p>
+      <p class="ask">وجودكم هو الهدية، ولو حبيتوا تزيدوا حاجة، التحويل على إنستاباي.</p>
+      <button class="gift" id="gift-btn" type="button" aria-expanded="false" aria-controls="gift-panel">
+        <span class="gift-art" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3.5 9.5h17v3.2h-17z"/><path d="M5 12.7V20h14v-7.3"/>
+            <path d="M12 9.5V20"/><path d="M12 9.5c-1.2-2.6-2.4-4-3.9-4a1.9 1.9 0 0 0 0 3.8c1 0 2.4-.4 3.9-.9z" transform="translate(0 .2)"/>
+            <path d="M12 9.5c1.2-2.6 2.4-4 3.9-4a1.9 1.9 0 0 1 0 3.8c-1 0-2.4-.4-3.9-.9z" transform="translate(0 .2)"/>
+          </svg>
+        </span>
+        <span class="gift-cap" id="gift-cap">افتح الهدية</span>
+      </button>
+      <div class="gift-panel" id="gift-panel" hidden>
+        <p class="gift-lbl">إنستاباي</p>
+        <p class="gift-handle" id="gift-handle" dir="ltr"></p>
+        <button class="gift-copy" id="gift-copy" type="button">انسخ العنوان</button>
       </div>
     </div>
   </section>
@@ -1045,10 +1093,19 @@
     var m = location.search.match(/[?&]p=([^&]+)/);
     if (!m) return;
     var url = decodeURIComponent(m[1]);
-    var card = document.getElementById('lc-img'), ph = document.getElementById('ph-img');
+    var card = document.getElementById('lc-img'), fig = document.getElementById('ph-photo');
     if (card) { card.src = url; card.hidden = false;
       document.getElementById('lc-photo').classList.add('has'); }
-    if (ph) { ph.src = url; document.getElementById('ph-photo').hidden = false; }
+    if (fig) {
+      var ph = document.getElementById('ph-img');
+      if (!ph) {
+        ph = document.createElement('img');
+        ph.id = 'ph-img'; ph.alt = 'صورة العروسين';
+        fig.appendChild(ph);
+      }
+      ph.src = url;
+      fig.hidden = false;
+    }
   })();
 
   /* ---------- guest count stays in Arabic-Indic numerals, 1..10 ---------- */
@@ -1167,12 +1224,53 @@
     n.hidden = false;
   }
   function showThanks(row) {
+    /* an invitation that says it is paused must never also thank anyone */
+    if (rsvpBox && rsvpBox.classList.contains('is-paused')) return;
     var n = row.guests || 0;
     document.getElementById('thanks-msg').textContent = row.attending
       ? 'فرحنا إنكم معانا يا ' + row.guest_name + '. سجلنا ' + ar(n) + (n === 1 ? ' مكان' : ' أماكن') + ' باسمكم، ومستنيينكم يوم ٢١.'
       : 'زعلنا إنكم مش هتقدروا يا ' + row.guest_name + '. هنبعتلكم صور اليوم.';
+    var tn = document.getElementById('thanks-note');
+    if (tn) {
+      if (row.message) { tn.textContent = 'رسالتك وصلت للعروسين.'; tn.hidden = false; }
+      else { tn.hidden = true; }
+    }
     rsvpBox.classList.add('is-done');
   }
+
+  /* ---------- gifts: a gift the guest taps, then the couple's InstaPay ---------- */
+  (function () {
+    var sec = document.getElementById('gifts');
+    if (!sec) return;
+    var handle = (sec.getAttribute('data-instapay') || '').trim();
+    if (!handle) return;                     /* no handle: no section at all */
+    var btn = document.getElementById('gift-btn');
+    var panel = document.getElementById('gift-panel');
+    var out = document.getElementById('gift-handle');
+    var cap = document.getElementById('gift-cap');
+    var copy = document.getElementById('gift-copy');
+    if (!btn || !panel || !out) return;
+    out.textContent = handle;
+    sec.hidden = false;
+    btn.addEventListener('click', function () {
+      var open = panel.hidden;
+      panel.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (cap) cap.textContent = open ? 'اقفل الهدية' : 'افتح الهدية';
+    });
+    if (copy) copy.addEventListener('click', function () {
+      var done = function () { copy.textContent = 'اتنسخ'; setTimeout(function () { copy.textContent = 'انسخ العنوان'; }, 1800); };
+      if (navigator.clipboard) navigator.clipboard.writeText(handle).then(done, fallback); else fallback();
+      function fallback() {
+        try {
+          var t = document.createElement('textarea');
+          t.value = handle; t.style.position = 'fixed'; t.style.opacity = '0';
+          document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t);
+          done();
+        } catch (err) { copy.textContent = 'اختار العنوان وانسخه'; }
+      }
+    });
+  })();
 
   /* an order id in the link: ask the order whether replies are open */
   if (ORDER) {
@@ -1198,6 +1296,8 @@
     var msg = document.getElementById('rsvp-msg');
     var name = (document.getElementById('gn').value || '').trim();
     var phone = (document.getElementById('ph').value || '').trim();
+    var msgEl = document.getElementById('msg');
+    var note = msgEl ? (msgEl.value || '').trim() : '';
     var n = num(document.getElementById('nm').value);
     function fail(t) { if (msg) { msg.hidden = false; msg.textContent = t; } }
     if (!pick) { document.querySelector('.pick button').focus(); return; }
@@ -1215,6 +1315,7 @@
       guests: pick === 'yes' ? n : 0
     };
     if (phone) row.phone = phone;
+    if (note) row.message = note.slice(0, 280);
     if (!ORDER) { showDemoNote(); return; }   /* no order in the link: demo, nothing is recorded and nothing claims to be */
     btn.disabled = true;
     var label = btn.textContent;

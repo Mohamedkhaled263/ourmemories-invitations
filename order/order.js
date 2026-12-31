@@ -230,6 +230,9 @@
       '<input id="f-phone" class="ltr" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="01xxxxxxxxx" value="' + OM.esc(s.phone || '') + '">' +
       '<div class="om-hint">١١ رقم، زي 01012345678. عليه هنتواصل معاك.</div>' +
       '<div class="om-err" id="e-phone"></div></div>' +
+      '<div class="om-field"><label for="f-instapay">إنستاباي بتاعكم (اختياري)</label>' +
+      '<input id="f-instapay" class="ltr" type="text" autocomplete="off" placeholder="name@instapay" value="' + OM.esc((S.doc && S.doc.gifts && S.doc.gifts.instapay) || '') + '">' +
+      '<div class="om-hint">لو كتبتيه، الضيوف بيلاقوا قسم هدايا في الدعوة فيه العنوان ده. لو سبتيه فاضي، القسم مش بيظهر.</div></div>' +
       (S.session ? '' :
         '<div class="om-field"><label for="f-pass">كلمة سر لمتابعة طلبك (اختياري)</label>' +
         '<input id="f-pass" type="password" autocomplete="new-password" placeholder="٦ حروف على الأقل">' +
@@ -272,6 +275,7 @@
     var passEl = $('#f-pass');
     var pass = passEl ? passEl.value : '';
     var code = ($('#f-code').value || '').trim();
+    var instapay = ($('#f-instapay') ? $('#f-instapay').value : '').trim();
     $('#e-name').textContent = ''; $('#e-phone').textContent = '';
     var bad = false;
     if (name.length < 2) { $('#e-name').textContent = 'اكتبي اسمك'; bad = true; }
@@ -293,7 +297,7 @@
     }
     chain.then(function () {
       if (S.from && OM.db.newVersion) {
-        return OM.db.newVersion({ parent: S.from, token: S.token, data: S.doc || S.partial,
+        return OM.db.newVersion({ parent: S.from, token: S.token, data: withInstapay(S.doc || S.partial, instapay),
           link: S.link, template: S.template }).then(function (v) {
           v.duplicate = false;
           return v;
@@ -301,7 +305,7 @@
       }
       return OM.db.createOrder({
         occasion: S.occ, name: name, phone: phone, template: S.template,
-        invitation_data: S.doc || S.partial, invitation_link: S.link,
+        invitation_data: withInstapay(S.doc || S.partial, instapay), invitation_link: S.link,
         discount_code: code || null, idem: S.idem
       });
     }).then(function (r) {
@@ -317,6 +321,17 @@
       busyBtn(btn, false);
       err(e.message || 'حصلت مشكلة، جرّبي تاني');
     });
+  }
+
+  /* the InstaPay handle rides with the invitation document, so the page that
+     renders the couple's link finds it in the same place the editor writes it */
+  function withInstapay(data, instapay) {
+    if (!instapay) return data;
+    var out;
+    try { out = JSON.parse(JSON.stringify(data || {})); } catch (err) { out = {}; }
+    out.gifts = out.gifts || {};
+    out.gifts.instapay = instapay;
+    return out;
   }
 
   function saveLocal(r, name, phone) {

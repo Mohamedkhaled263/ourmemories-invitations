@@ -60,9 +60,9 @@
   var SEC = {
     cover: 'الغلاف', names: 'الأسماء', details: 'الزمان والمكان', countdown: 'العد التنازلي',
     schedule: 'ترتيب اليوم', photos: 'ألبوم الصور', story: 'الحكاية', verse: 'آية أو اقتباس',
-    guestinfo: 'معلومات للضيوف', rsvp: 'تأكيد الحضور'
+    guestinfo: 'معلومات للضيوف', rsvp: 'تأكيد الحضور', gifts: 'الهدايا'
   };
-  var ADDABLE = ['verse', 'photos', 'story', 'guestinfo', 'schedule', 'countdown'];
+  var ADDABLE = ['verse', 'photos', 'story', 'guestinfo', 'schedule', 'countdown', 'gifts'];
 
   var SAMPLE = {
     wedding: 'أحمد وسارة', katb: 'أحمد وسارة', engagement: 'أحمد وسارة',
@@ -698,6 +698,7 @@
       if (id === 'schedule') return (d.schedule || []).map(function (s) { return s.titleAr; }).filter(Boolean).join(' · ');
       if (id === 'photos') return (d.photos || []).length + ' صورة';
       if (id === 'story') return (d.story && d.story.titleAr) || '';
+      if (id === 'gifts') return get('gifts.instapay') || 'لسه فاضي — مش بيظهر';
       if (id === 'verse') return (d.verse && d.verse.sourceAr) || '';
       if (id === 'guestinfo') return (d.guestInfo && d.guestInfo.titleAr) || '';
       if (id === 'rsvp') return get('rsvp.titleAr') || '';
@@ -828,6 +829,12 @@
           d.schedule.push({ time: '', titleAr: '', noteAr: '' });
           touch(); renderText();
         }, 'ed-add'));
+      } else if (id === 'gifts') {
+        g.appendChild(field('إنستاباي بتاعكم', 'gifts.instapay', { ltr: true }));
+        var gn = document.createElement('p');
+        gn.className = 'ed-note';
+        gn.textContent = 'اكتبي عنوان إنستاباي اللي الضيوف يحوّلوا عليه. لو سبتيه فاضي، قسم الهدايا مش بيظهر خالص في الدعوة.';
+        g.appendChild(gn);
       } else if (id === 'photos') {
         g.appendChild(field('عنوان القسم', 'copy.photosTitleAr'));
         (d.photos || []).forEach(function (ph, i) {

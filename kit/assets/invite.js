@@ -557,11 +557,52 @@
   };
   window.__reset = function () { orig = collect(); };
 
+  /* ---------- gifts: drawn only when the couple left an InstaPay handle ---------- */
+  function giftsSection(d, root) {
+    var g = d.gifts || {};
+    var handle = String(g.instapay || '').trim();
+    if (!handle) return;                    /* nothing filled: no section at all */
+    var c = d.copy || {};
+    var sec = el('section', 'inv-sec');
+    sec.id = 'gifts';
+    sec.appendChild(el('div', 'inv-frame'));
+    heading(sec, c.giftsTitleAr || 'هدية', c.giftsTitleEn || 'Gift');
+    var line = el('p', 'inv-k', esc(c.giftsLineAr || 'لو حبيتوا تجيبوا هدية، التحويل على إنستاباي.'));
+    line.style.cssText = 'text-align:center;line-height:1.9;margin:0 auto 18px;max-width:300px';
+    sec.appendChild(line);
+
+    var btn = el('button', 'inv-btn inv-btn--solid', esc(c.giftOpenAr || 'افتح الهدية'));
+    btn.type = 'button'; btn.id = 'inv-gift-open';
+    btn.style.cssText = 'display:block;margin:0 auto';
+    var panel = el('div', 'inv-field');
+    panel.id = 'inv-gift-panel';
+    panel.hidden = true;
+    panel.style.cssText = 'margin:16px auto 0;max-width:300px;text-align:center';
+    panel.innerHTML = '<div class="inv-k" style="margin:0 0 6px">InstaPay · إنستاباي</div>' +
+      '<div id="inv-gift-handle" dir="ltr" style="font-size:17px;line-height:1.7;word-break:break-all;margin:0 0 12px">' + esc(handle) + '</div>' +
+      '<button type="button" class="inv-btn" id="inv-gift-copy">' + esc(c.giftCopyAr || 'انسخ العنوان') + '</button>';
+    sec.appendChild(btn);
+    sec.appendChild(panel);
+    root.appendChild(sec);
+
+    var openAr = c.giftOpenAr || 'افتح الهدية', closeAr = c.giftCloseAr || 'اقفل الهدية';
+    btn.addEventListener('click', function () {
+      panel.hidden = !panel.hidden;
+      btn.textContent = panel.hidden ? openAr : closeAr;
+    });
+    var cp = panel.querySelector('#inv-gift-copy');
+    cp.addEventListener('click', function () {
+      var done = function () { cp.textContent = 'اتنسخ'; setTimeout(function () { cp.textContent = c.giftCopyAr || 'انسخ العنوان'; }, 1800); };
+      if (navigator.clipboard) navigator.clipboard.writeText(handle).then(done, done); else done();
+    });
+  }
+
   /* ---------- the sections, by name, so the document can order them ---------- */
   var SECTIONS = {
     cover: coverSection, names: namesSection, details: detailsSection,
     countdown: countdownSection, schedule: scheduleSection, photos: photosSection,
-    story: storySection, verse: verseSection, guestinfo: guestInfoSection, rsvp: rsvpSection
+    story: storySection, verse: verseSection, guestinfo: guestInfoSection, rsvp: rsvpSection,
+    gifts: giftsSection
   };
   function defaultLayout() {
     return fullMode()
@@ -594,6 +635,9 @@
       if (!fn) return;
       fn(d, root);
     });
+    if (layout.indexOf('gifts') < 0 && d.gifts && String(d.gifts.instapay || '').trim()) {
+      giftsSection(d, root);
+    }
     addBackgrounds(d, root);
     mountMusic(d, root);
     if (fullMode()) scrollReveal(root);
