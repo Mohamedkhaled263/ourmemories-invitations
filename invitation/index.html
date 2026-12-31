@@ -246,11 +246,11 @@
   .cd-line{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;
     gap:0 6px;margin:0;direction:rtl}
   .cd-line span{display:inline-flex;align-items:baseline;gap:4px}
-  .cd-line b{font-family:var(--om-display);font-weight:700;font-size:38px;line-height:1.05;
+  .cd-line b{font-family:var(--om-display);font-weight:700;font-size:57px;line-height:1.05;
     color:var(--om-cream-100);font-variant-numeric:tabular-nums;letter-spacing:.01em}
-  .cd-line i{font-style:normal;font-family:var(--om-ui);font-size:10px;letter-spacing:.16em;
+  .cd-line i{font-style:normal;font-family:var(--om-ui);font-size:12px;letter-spacing:.16em;
     color:var(--om-gold-500);opacity:.85}
-  .cd-line em{font-style:normal;color:rgba(201,164,92,.45);font-size:15px;line-height:1}
+  .cd-line em{font-style:normal;color:rgba(201,164,92,.45);font-size:17px;line-height:1}
 
   /* details */
   .det{padding:var(--om-7) 0}
@@ -849,8 +849,7 @@
     <p class="cd-line">
       <span><b id="cd-d">—</b><i>يوم</i></span><em>·</em>
       <span><b id="cd-h">—</b><i>ساعة</i></span><em>·</em>
-      <span><b id="cd-m">—</b><i>دقيقة</i></span><em>·</em>
-      <span><b id="cd-s">—</b><i>ثانية</i></span>
+      <span><b id="cd-m">—</b><i>دقيقة</i></span>
     </p>
     <p class="cd-note">عدّينا الأيام ولسه مستنيينكم</p>
   </section>
@@ -964,13 +963,12 @@
     function tick() {
       var t = Math.max(0, target - Date.now());
       var d = Math.floor(t / 864e5), h = Math.floor(t % 864e5 / 36e5),
-          m = Math.floor(t % 36e5 / 6e4), s = Math.floor(t % 6e4 / 1000);
+          m = Math.floor(t % 36e5 / 6e4);
       document.getElementById('cd-d').textContent = ar(d);
       document.getElementById('cd-h').textContent = ar(h);
       document.getElementById('cd-m').textContent = ar(m);
-      document.getElementById('cd-s').textContent = ar(s);
     }
-    tick(); setInterval(tick, 1000);
+    tick(); setInterval(tick, 15000);
   })();
 
   /* ---------- opening: the envelope goes, the invitation arrives, music starts ---------- */
@@ -1247,7 +1245,7 @@
     })();
 
     /* --- countdown numbers roll when they change --- */
-    var cdNodes = ['cd-d', 'cd-h', 'cd-m', 'cd-s'].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    var cdNodes = ['cd-d', 'cd-h', 'cd-m'].map(function (id) { return document.getElementById(id); }).filter(Boolean);
     function roll(el) {
       if (mode === 'off' || RM || !el.classList) return;
       if (el.getAttribute('data-rolled')) return;
