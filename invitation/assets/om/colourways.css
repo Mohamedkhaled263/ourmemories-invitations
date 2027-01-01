@@ -1,0 +1,77 @@
+/* Our Memories - the ten colourway tables.
+   One block per shipped envelope render. Values are sampled from that render's
+   own backdrop and wax, so the CSS room matches the photograph it hands over to.
+   --on-room-rgb is the ink that sits on the room: cream on a dark room, a deep
+   tint of the room's own hue on a light one, so the gate text never depends on a
+   colourway being dark. --orn-rgb/--orn-a carry the flap lattice: pale gold on a
+   dark room, a deep bronze at a higher alpha on a light one, so the star reads at
+   the same strength as it does on burgundy instead of vanishing.
+   kraft-wax is the one mid-tone room: cream ink on it measured 4.75, and a dark
+   ink measured 2.81, because a mid room caps contrast whichever way you go. Its
+   plane is therefore 25% darker than the sampled one, which puts the same cream
+   ink at 6.91. That is the only colourway whose gate does not sit on the exact
+   sampled tone. */
+html[data-colourway="black-tie"]{
+  --room-rgb:28 23 18; --room-deep-rgb:24 20 15; --room-line-rgb:46 42 37; --room-lift-rgb:107 104 101;
+  --seal-rgb:85 45 51;
+  --on-room-rgb:243 227 207;
+  --orn-rgb:240 216 168; --orn-a:.17;
+}
+html[data-colourway="burgundy-letter"]{
+  --room-rgb:61 18 22; --room-deep-rgb:52 15 19; --room-line-rgb:77 37 41; --room-lift-rgb:129 101 104;
+  --seal-rgb:87 43 50;
+  --on-room-rgb:243 227 207;
+  --orn-rgb:240 216 168; --orn-a:.17;
+}
+html[data-colourway="dusty-blue"]{
+  --room-rgb:182 195 202; --room-deep-rgb:155 166 172; --room-line-rgb:188 200 206; --room-lift-rgb:208 216 221;
+  --seal-rgb:91 49 56;
+  --on-room-rgb:47 51 53;
+  --orn-rgb:110 84 44; --orn-a:.42;
+  --flora-filter:brightness(.72) saturate(1.7) drop-shadow(0 1px 1px rgb(var(--ink-rgb) / .30));
+}
+html[data-colourway="emerald-palace"]{
+  --room-rgb:14 42 31; --room-deep-rgb:12 36 26; --room-line-rgb:33 59 49; --room-lift-rgb:98 117 109;
+  --seal-rgb:85 46 51;
+  --on-room-rgb:243 227 207;
+  --orn-rgb:240 216 168; --orn-a:.17;
+}
+html[data-colourway="ivory-blush"]{
+  --room-rgb:194 163 152; --room-deep-rgb:165 139 129; --room-line-rgb:199 170 160; --room-lift-rgb:215 195 188;
+  --seal-rgb:91 49 56;
+  --on-room-rgb:50 42 40;
+  --orn-rgb:110 84 44; --orn-a:.42;
+  --flora-filter:brightness(.72) saturate(1.7) drop-shadow(0 1px 1px rgb(var(--ink-rgb) / .30));
+}
+html[data-colourway="kraft-wax"]{
+  --room-rgb:114 88 62; --room-deep-rgb:73 56 40; --room-line-rgb:94 76 58; --room-lift-rgb:163 146 130;
+  --seal-rgb:90 48 54;
+  --on-room-rgb:243 227 207;
+  --orn-rgb:240 216 168; --orn-a:.30;
+}
+html[data-colourway="marble-gold"]{
+  --room-rgb:206 202 191; --room-deep-rgb:175 172 162; --room-line-rgb:210 206 196; --room-lift-rgb:223 221 213;
+  --seal-rgb:92 49 56;
+  --on-room-rgb:54 53 50;
+  --orn-rgb:110 84 44; --orn-a:.42;
+  --flora-filter:brightness(.72) saturate(1.7) drop-shadow(0 1px 1px rgb(var(--ink-rgb) / .30));
+}
+html[data-colourway="midnight-nile"]{
+  --room-rgb:25 33 55; --room-deep-rgb:21 28 47; --room-line-rgb:43 51 71; --room-lift-rgb:106 111 125;
+  --seal-rgb:85 45 55;
+  --on-room-rgb:243 227 207;
+  --orn-rgb:240 216 168; --orn-a:.17;
+}
+html[data-colourway="olive-grove"]{
+  --room-rgb:49 55 36; --room-deep-rgb:42 47 31; --room-line-rgb:65 71 54; --room-lift-rgb:121 125 113;
+  --seal-rgb:85 48 51;
+  --on-room-rgb:243 227 207;
+  --orn-rgb:240 216 168; --orn-a:.17;
+}
+html[data-colourway="terracotta-sand"]{
+  --room-rgb:204 174 138; --room-deep-rgb:173 148 117; --room-line-rgb:208 180 147; --room-lift-rgb:222 202 179;
+  --seal-rgb:91 49 56;
+  --on-room-rgb:53 45 36;
+  --orn-rgb:110 84 44; --orn-a:.42;
+  --flora-filter:brightness(.72) saturate(1.7) drop-shadow(0 1px 1px rgb(var(--ink-rgb) / .30));
+}
