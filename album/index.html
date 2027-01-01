@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF4E7">
+<title>ألبوم الفرح</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../invitation/assets/om/tokens.css">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    background:
+      linear-gradient(rgb(var(--paper-rgb) / .9),rgb(var(--paper-rgb) / .9)),
+      url("../invitation/assets/om/img/paper-cream-600.webp");
+    background-size:cover;
+    color:var(--om-ink-900);
+    font-family:var(--om-ui);
+    -webkit-font-smoothing:antialiased;
+    overflow:hidden;
+  }
+  .alb{height:100dvh;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 0 calc(14px + env(safe-area-inset-bottom))}
+
+  /* the top line: close, the house mark, share */
+  .alb-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px}
+  .alb-top button{width:38px;height:38px;border:0;background:none;color:rgb(var(--ink-rgb) / .55);
+    font-size:17px;line-height:1;display:grid;place-items:center;border-radius:50%;cursor:pointer}
+  .alb-top button:focus-visible{outline:none;box-shadow:0 0 0 3px rgb(var(--ink-rgb) / .18)}
+  .alb-brand{font:600 11px/1 var(--om-serif);letter-spacing:.42em;text-transform:uppercase;
+    color:var(--om-gold-600);white-space:nowrap}
+  .alb-brand b{display:block;font:700 15px/1.5 var(--om-calligraphy);letter-spacing:0;
+    text-transform:none;color:var(--om-wine-700);margin-top:3px;text-align:center}
+
+  .alb-count{margin:8px 0 0;text-align:center;font:400 11px/1 var(--om-ui);letter-spacing:.2em;
+    color:rgb(var(--ink-rgb) / .45);direction:rtl}
+
+  /* one photograph a page, the way the album reads */
+  .alb-stage{flex:1;min-height:0;display:grid;place-items:center;padding:12px 18px;touch-action:pan-y}
+  .alb-card{margin:0;width:100%;max-width:520px;height:100%;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:14px}
+  .alb-kicker{margin:0;font:500 10.5px/1.5 var(--om-ui);letter-spacing:.28em;
+    color:rgb(var(--ink-rgb) / .5);text-transform:none}
+  .alb-frame{width:100%;display:grid;place-items:center;
+    background:#FFFDF8;box-shadow:0 22px 40px -30px rgb(var(--ink-rgb) / .55),0 0 0 1px rgb(var(--ink-rgb) / .10);
+    padding:10px;border-radius:3px;overflow:hidden}
+  .alb-frame img{max-width:100%;max-height:calc(100dvh - 300px);width:auto;height:auto;display:block;
+    object-fit:contain;border-radius:2px;background:#F3EDE2}
+  .alb-caption{margin:0;font:400 clamp(17px,4.6vw,21px)/1.7 var(--om-serif);color:var(--om-wine-800);
+    text-align:center;max-width:32ch}
+  .alb-caption small{display:block;font:400 11.5px/1.9 var(--om-ui);color:rgb(var(--ink-rgb) / .45);
+    letter-spacing:.06em;margin-top:4px}
+
+  .alb-dots{display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 16px 0}
+  .alb-dots button{width:6px;height:6px;border-radius:50%;border:0;padding:0;cursor:pointer;
+    background:rgb(var(--ink-rgb) / .18)}
+  .alb-dots button[aria-current="true"]{background:var(--om-gold-600);width:16px;border-radius:999px}
+
+  /* the empty album, and the couple's own note at the foot */
+  .alb-empty{flex:1;display:grid;place-items:center;text-align:center;padding:0 28px}
+  .alb-empty p{margin:0;font:400 16px/2 var(--om-serif);color:rgb(var(--ink-rgb) / .6);max-width:30ch}
+  .alb-empty b{display:block;font:700 20px/1.6 var(--om-calligraphy);color:var(--om-wine-700);margin-bottom:6px}
+  .alb-foot{margin:10px 0 0;text-align:center;font:400 10.5px/1.6 var(--om-ui);letter-spacing:.22em;
+    color:rgb(var(--ink-rgb) / .35);text-transform:uppercase}
+
+  @media (prefers-reduced-motion:no-preference){
+    .alb-card{animation:albIn .45s ease both}
+    @keyframes albIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  }
+</style>
+</head>
+<body>
+<div class="alb">
+  <header class="alb-top">
+    <button id="alb-x" type="button" aria-label="إغلاق">✕</button>
+    <div class="alb-brand">Our Memories<b id="alb-names">ألبوم الفرح</b></div>
+    <button id="alb-share" type="button" aria-label="شارك الألبوم">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>
+      </svg>
+    </button>
+  </header>
+  <p class="alb-count" id="alb-count"></p>
+  <main class="alb-stage" id="alb-stage"></main>
+  <nav class="alb-dots" id="alb-dots" aria-label="تنقل بين الصور"></nav>
+  <p class="alb-foot">OUR MEMORIES</p>
+</div>
+
+<script src="../invitation/assets/published.js"></script>
+<script>
+(function () {
+  'use strict';
+  var AR = '٠١٢٣٤٥٦٧٨٩';
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  var stage = document.getElementById('alb-stage');
+  var dots = document.getElementById('alb-dots');
+  var count = document.getElementById('alb-count');
+  var namesEl = document.getElementById('alb-names');
+
+  var photos = [], at = 0, couple = '';
+
+  function photoSrc(src) {
+    if (!src) return '';
+    if (/^(https?:|data:|\/\/)/.test(src)) return src;
+    if (src.indexOf('photos/') === 0) return '../kit/' + src;
+    /* the editor stores the invitation page's own paths, so they resolve there */
+    if (src.indexOf('assets/') === 0) return '../invitation/' + src;
+    return src;
+  }
+
+  function draw() {
+    stage.innerHTML = '';
+    dots.innerHTML = '';
+    if (!photos.length) {
+      var box = document.createElement('div'); box.className = 'alb-empty';
+      box.innerHTML = '<p><b>الألبوم لسه فاضي</b>صور الضيوف هتنزل هنا أول ما تبدأ.</p>';
+      stage.appendChild(box);
+      count.textContent = '';
+      return;
+    }
+    var p = photos[at];
+    var card = document.createElement('figure'); card.className = 'alb-card';
+    var kicker = document.createElement('figcaption'); kicker.className = 'alb-kicker';
+    kicker.textContent = couple ? 'من فرح ' + couple : 'من يوم الفرح';
+    var frame = document.createElement('div'); frame.className = 'alb-frame';
+    var im = document.createElement('img');
+    im.src = photoSrc(p.src || p.url || '');
+    im.alt = p.alt || ('صورة ' + ar(at + 1));
+    im.loading = 'eager'; im.decoding = 'async';
+    frame.appendChild(im);
+    var cap = document.createElement('p'); cap.className = 'alb-caption';
+    cap.innerHTML = esc(p.caption || 'لحظة من يوم الفرح') +
+      (p.by ? '<small>' + esc(p.by) + '</small>' : '');
+    card.appendChild(kicker); card.appendChild(frame); card.appendChild(cap);
+    stage.appendChild(card);
+
+    count.textContent = ar(at + 1) + ' من ' + ar(photos.length);
+    photos.forEach(function (_, i) {
+      var b = document.createElement('button'); b.type = 'button';
+      b.setAttribute('aria-label', 'صورة ' + ar(i + 1));
+      if (i === at) b.setAttribute('aria-current', 'true');
+      b.onclick = function () { go(i); };
+      dots.appendChild(b);
+    });
+  }
+
+  function go(i) {
+    if (!photos.length) return;
+    at = (i + photos.length) % photos.length;
+    draw();
+  }
+
+  /* a swipe, the arrow keys, or a tap on the dots */
+  var x0 = null, y0 = null;
+  stage.addEventListener('pointerdown', function (e) { x0 = e.clientX; y0 = e.clientY; });
+  stage.addEventListener('pointerup', function (e) {
+    if (x0 == null) return;
+    var dx = e.clientX - x0, dy = e.clientY - y0;
+    x0 = y0 = null;
+    if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy)) return;
+    go(at + (dx < 0 ? 1 : -1));   /* RTL: a swipe to the left is the next page */
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') go(at + 1);
+    else if (e.key === 'ArrowRight') go(at - 1);
+  });
+
+  document.getElementById('alb-x').addEventListener('click', function () {
+    if (history.length > 1) history.back(); else location.href = '../invitation/';
+  });
+  document.getElementById('alb-share').addEventListener('click', function () {
+    var data = { title: document.title, url: location.href };
+    if (navigator.share) navigator.share(data).catch(function () {});
+  });
+
+  /* the couple's own document: their names, and their photos until guests add */
+  function boot() {
+    var d = (window.OM_PUB && window.OM_PUB.doc) || null;
+    if (d) {
+      var c = d.couple || {};
+      var g = (c.groom && (c.groom.ar || c.groom.en)) || '';
+      var b = (c.bride && (c.bride.ar || c.bride.en)) || '';
+      couple = [g, b].filter(Boolean).join(' و ');
+      if (couple) {
+        namesEl.textContent = couple;
+        document.title = 'ألبوم ' + couple;
+      }
+      photos = (d.photos || []).filter(function (p) { return p && (p.src || p.url); });
+    }
+    draw();
+  }
+  if (window.OM_PUB && window.OM_PUB.ready) window.OM_PUB.ready.then(boot).catch(boot);
+  else boot();
+})();
+</script>
+</body>
+</html>
