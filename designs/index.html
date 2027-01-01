@@ -43,7 +43,7 @@ h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:26px;letter-
   <div class="rule"></div>
   <article class="card" data-design="the-letter" data-colourways="burgundy-letter,emerald-palace,ivory-blush,midnight-nile,black-tie,olive-grove">
     <a class="tile" id="tile" href="/invitation/" aria-label="معاينة الرسالة العنابية">
-      <img id="shot" src="/assets/om/img/colourways/burgundy-letter.webp" alt="معاينة الدعوة">
+      <img id="shot" src="../assets/om/img/colourways/burgundy-letter.webp" alt="معاينة الدعوة">
     </a>
     <div class="meta">
       <div class="name">الرسالة</div>
@@ -75,7 +75,7 @@ h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:26px;letter-
     </div>
   </article>
 </div>
-<script src="/assets/om/pricing.js?v=after5"></script>
+<script src="../assets/om/pricing.js?v=after5"></script>
 <script>
 (function(){
   var sws=[].slice.call(document.querySelectorAll('.sw'));
@@ -85,7 +85,7 @@ h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:26px;letter-
     if(current){current.classList.remove('on');current.setAttribute('aria-pressed','false');}
     current=b; b.classList.add('on'); b.setAttribute('aria-pressed','true');
     var slug=b.getAttribute('data-slug'), page=b.getAttribute('data-page');
-    shot.src='/assets/om/img/colourways/'+slug+'.webp';
+    shot.src='../assets/om/img/colourways/'+slug+'.webp';
     var sn=document.getElementById('selname'); if(sn) sn.textContent=(b.getAttribute('data-full')||'')+' · ست ألوان';
     tile.href='/invitation/'; tile.setAttribute('aria-label','معاينة '+(b.getAttribute('data-full')||''));
     open.setAttribute('data-page',page);
