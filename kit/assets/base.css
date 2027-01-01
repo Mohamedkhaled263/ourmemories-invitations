@@ -233,3 +233,15 @@ body{background:var(--inv-bg);color:var(--inv-surface);font-family:var(--inv-ser
 
 /* one instruction per action: the cover button is the instruction */
 .inv-cover .inv-hint{display:none}
+
+/* ---------- a photo the client placed inside the page ----------
+   Full bleed, edge to edge, no frame and no caption box: the same rule every
+   other line on the invitation follows. The photo sits after whichever section
+   the client pointed it at. */
+.inv-band{margin:0;padding:0;display:block;position:relative;overflow:hidden;
+  background:var(--inv-ink,#2b0b13);line-height:0}
+.inv-band img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.inv-band::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(0,0,0,.30),rgba(0,0,0,0) 18%,rgba(0,0,0,0) 82%,rgba(0,0,0,.30))}
+.inv-band figcaption{position:absolute;left:0;right:0;bottom:18px;text-align:center;
+  font:400 13.5px/1.7 var(--inv-body,serif);color:rgba(255,255,255,.94);letter-spacing:.01em}

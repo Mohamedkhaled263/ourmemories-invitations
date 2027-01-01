@@ -315,6 +315,16 @@
     gap:7px;color:var(--om-cream-100);font-weight:600}
   .cd .cd-note{flex:0 0 100%;text-align:center;margin:var(--om-4) 0 0;
     font-family:var(--om-body);font-size:13.5px;color:rgb(var(--on-room-rgb) / .72)}
+  /* a photo placed inside the page: full-bleed, edge to edge, no frame and no
+     caption box. Where it sits is the client's choice, not a fixed template. */
+  .om-band{margin:0;padding:0;position:relative;overflow:hidden;background:var(--om-wine-900);display:block}
+  .om-band img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 42%}
+  .om-band--tall img{aspect-ratio:3/4}
+  .om-band::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(to bottom,rgb(var(--c-080204-rgb) / .34),rgb(var(--c-080204-rgb) / 0) 20%,
+      rgb(var(--c-080204-rgb) / 0) 80%,rgb(var(--c-080204-rgb) / .34))}
+  .om-band[hidden]{display:none}
+
   .gal{padding:var(--om-7) 0}
   .gal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .gal-grid figure{margin:0;position:relative;aspect-ratio:3/4;border-radius:64px 64px 3px 3px;will-change:transform;transform:translate3d(0,var(--py,0),0);
@@ -736,24 +746,11 @@
   .story.om-curtain .om-crystals{animation:omCrystal 2.4s ease-out .50s 1 both}
   @keyframes omCrystal{0%{opacity:0;transform:translateY(-8px)}35%{opacity:.9}100%{opacity:.2;transform:none}}
 
-  /* TIME & PLACE: baroque frame that draws itself, plus a chandelier */
+  /* TIME & PLACE: a chandelier ornament over the text. No frame: the words sit on
+     the room itself, the way every other line on this page does. */
   .det{position:relative}
-  .om-frame,.om-chand{display:none}
-  html[data-frame="baroque"] .om-frame{display:block;position:absolute;inset:4px 2px;z-index:0;
-    width:calc(100% - 4px);height:calc(100% - 8px);pointer-events:none;opacity:.85}
-  html[data-frame="baroque"] .om-chand{display:block;width:64px;height:40px;margin:0 auto var(--om-2);
+  .om-chand{display:block;width:64px;height:40px;margin:0 auto var(--om-2);
     color:var(--om-gold-500);opacity:.9}
-  .om-frame rect,.om-frame path{fill:none;stroke:var(--om-gold-600);stroke-width:1.1;
-    vector-effect:non-scaling-stroke;stroke-dasharray:1600;stroke-dashoffset:1600}
-  .det.om-frame-in .om-frame rect,.det.om-frame-in .om-frame path{animation:omDraw 2.6s cubic-bezier(.4,.1,.3,1) forwards}
-  .det.om-frame-in .om-frame path:nth-child(3){animation-delay:.40s}
-  .det.om-frame-in .om-frame path:nth-child(4){animation-delay:.40s}
-  .det.om-frame-in .om-frame path:nth-child(5){animation-delay:.75s}
-  .det.om-frame-in .om-frame path:nth-child(6){animation-delay:.75s}
-  .det.om-frame-in .om-frame path:nth-child(7){animation-delay:1.05s}
-  .det.om-frame-in .om-frame path:nth-child(8){animation-delay:1.05s}
-  @keyframes omDraw{to{stroke-dashoffset:0}}
-  html[data-motion="off"] .om-frame rect,html[data-motion="off"] .om-frame path{stroke-dashoffset:0}
 
   /* THE DAY: icons in sequence, connecting line fills as you scroll */
   .day .wrap{position:relative}
@@ -783,7 +780,7 @@
 <body>
 
 <!-- the sealed envelope: large and full-bleed by default, the small card with ?env=small -->
-<div class="gate gate--full" id="gate">
+<div class="gate gate--full" id="gate" data-part="intro">
   <div class="env" role="img" aria-label="ظرف كبير عليه شمع بختم">
     <div class="env-body"></div>
     <div class="sliver" aria-hidden="true"></div>
@@ -864,6 +861,20 @@
 
 <main id="inv">
 
+  <!-- =====================================================================
+       The invitation has three parts, in this order and no other:
+         1. الدخلة  - the gate above: one full-screen envelope that opens.
+         2. البودي  - everything the guest reads: names, the invitation, the
+                      photos, time and place, the day, guest info, the story,
+                      the gallery, the date, the countdown.
+         3. الحاجات اللي في الآخر - the closing items: RSVP, the gift, the sign-off.
+       Sections never move between the three parts; inside the body they can be
+       reordered, and photos can be placed between any of them.
+       ===================================================================== -->
+
+  <!-- ===== PART 2 · البودي ===== -->
+  <div class="part" data-part="body">
+
   <!-- SAVE THE DATE -->
   <section class="names">
     <div class="wrap">
@@ -884,16 +895,15 @@
     </div>
   </section>
 
+  <!-- a photo inside the page, placed by the client -->
+  <figure class="om-band" data-slot="body" data-photo="examples/g3.webp">
+    <img src="assets/om/img/examples/g3.webp" alt="" loading="lazy" decoding="async">
+  </figure>
+
   <!-- TIME & PLACE -->
   <section class="det">
     <div class="wrap">
       <svg class="om-chand" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M32 1v9"/><path d="M12 22q20-15 40 0"/><path d="M12 22v7M52 22v7M32 18v11"/><circle cx="12" cy="31" r="2"/><circle cx="32" cy="31" r="2.2"/><circle cx="52" cy="31" r="2"/></svg>
-      <svg class="om-frame" viewBox="0 0 320 460" preserveAspectRatio="none" aria-hidden="true">
-        <rect x="10" y="10" width="300" height="440" rx="3"/>
-        <path d="M10 64 Q10 10 64 10"/><path d="M256 10 Q310 10 310 64"/>
-        <path d="M10 396 Q10 450 64 450"/><path d="M256 450 Q310 450 310 396"/>
-        <path d="M160 6 q13 9 0 18 q-13 -9 0 -18"/><path d="M160 454 q13 -9 0 -18 q-13 9 0 18"/>
-      </svg>
       <p class="k">Time &amp; Place</p>
       <h2 id="venue">فندق سميراميس إنتركونتيننتال</h2>
       <p class="addr" id="addr">كورنيش النيل، جاردن سيتي، القاهرة</p>
@@ -961,8 +971,6 @@
       <div class="gal-grid">
         <figure class="g1"></figure>
         <figure class="g2"></figure>
-        <figure class="g3"></figure>
-        <figure class="g4"></figure>
       </div>
     </div>
   </section>
@@ -987,6 +995,15 @@
   </div>
   </section>
 
+  </div><!-- /PART 2 -->
+
+  <!-- ===== PART 3 · الحاجات اللي في الآخر ===== -->
+  <div class="part" data-part="close">
+
+  <!-- a photo inside the closing too, if the client wants one there -->
+  <figure class="om-band om-band--tall" data-slot="close" data-photo="examples/g4.webp">
+    <img src="assets/om/img/examples/g4.webp" alt="" loading="lazy" decoding="async">
+  </figure>
 
   <!-- RSVP -->
   <section class="rsvp" id="rsvp">
@@ -1057,6 +1074,7 @@
     <button class="replay" id="replay" type="button">Re-open Envelope</button>
     <span class="mark">OUR MEMORIES</span>
   </footer>
+  </div><!-- /PART 3 -->
 </main>
 
 <script>
@@ -1709,7 +1727,6 @@
   (function () {
     var root = document.documentElement;
     var mode = root.getAttribute('data-motion') || 'calm';
-    if (/[?&]frame=baroque/.test(location.search)) root.setAttribute('data-frame', 'baroque');
 
     /* 1. society news: the Latin line types in after the seal appears */
     var news = document.getElementById('news');

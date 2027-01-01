@@ -167,12 +167,15 @@
 
   function photosSection(d, root) {
     if (!d.photos || !d.photos.length) return;
+    /* only the photos the client left in the album; the rest are placed inline */
+    var album = d.photos.filter(function (p) { return p && (!p.where || p.where === 'album'); });
+    if (!album.length) return;
     var sec = el('section', 'inv-sec inv-sec--light inv-photos-sec');
     sec.id = 'photos';
     sec.appendChild(el('div', 'inv-frame'));
     heading(sec, (d.copy && d.copy.photosTitleAr) || 'ألبوم الصور', d.copy.photosTitleEn || HEAD_EN.photos);
     var grid = el('div', 'inv-gallery');
-    d.photos.forEach(function (p, i) {
+    album.forEach(function (p, i) {
       var b = el('button', 'inv-shot');
       b.type = 'button';
       b.setAttribute('aria-label', p.alt || 'photo ' + (i + 1));
@@ -187,6 +190,26 @@
     });
     sec.appendChild(grid);
     root.appendChild(sec);
+  }
+
+  /* ---------- photos the client placed inside the page ----------
+     A photo can sit after any section, not only in the album. The album keeps
+     the ones left on 'album'; every other photo is dropped in as a full-bleed
+     band directly after the section it was pointed at. */
+  function inlinePhotoBands(d, root) {
+    var placed = (d.photos || []).filter(function (p) { return p && p.where === 'inline'; });
+    placed.forEach(function (p) {
+      var fig = el('figure', 'inv-band');
+      var img = new Image();
+      img.src = photoSrc(p.src); img.alt = p.alt || ''; img.loading = 'lazy';
+      var f = p.focus || [50, 1.45];
+      img.style.objectPosition = (f[0] || 50) + '% ' + (f[1] > 1 ? Math.round(50 - (f[1] - 1) * 40) : 42) + '%';
+      fig.appendChild(img);
+      if (p.caption) fig.appendChild(el('figcaption', null, esc(p.caption)));
+      var anchor = p.after ? root.querySelector('#' + p.after) : null;
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(fig, anchor.nextSibling);
+      else root.appendChild(fig);
+    });
   }
 
   function openLightbox(src, alt) {
@@ -639,6 +662,7 @@
     if (layout.indexOf('gifts') < 0 && d.gifts && String(d.gifts.instapay || '').trim()) {
       giftsSection(d, root);
     }
+    inlinePhotoBands(d, root);
     addBackgrounds(d, root);
     mountMusic(d, root);
     if (fullMode()) scrollReveal(root);

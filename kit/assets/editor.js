@@ -856,6 +856,27 @@
           });
           s.addEventListener('change', function () { ph.src = s.value; touch(); });
           sel.appendChild(s); sub.appendChild(sel);
+          var pl = document.createElement('div'); pl.className = 'ed-field';
+          pl.innerHTML = '<label>الصورة دي تتحط فين؟</label>';
+          var ps = document.createElement('select');
+          var o0 = document.createElement('option');
+          o0.value = 'album'; o0.textContent = 'في الألبوم';
+          ps.appendChild(o0);
+          (state.doc.layout || []).forEach(function (id) {
+            if (id === 'photos') return;
+            var o = document.createElement('option');
+            o.value = 'inline:' + id;
+            o.textContent = 'صورة كبيرة بعد: ' + (SEC[id] || id);
+            ps.appendChild(o);
+          });
+          ps.value = (ph.where === 'inline' && ph.after) ? 'inline:' + ph.after : 'album';
+          ps.addEventListener('change', function () {
+            if (ps.value === 'album') { delete ph.where; delete ph.after; }
+            else { ph.where = 'inline'; ph.after = ps.value.split(':')[1]; }
+            touch();
+            toast('الصورة هتتحط ' + (ps.value === 'album' ? 'في الألبوم' : 'بعد القسم اللي اخترتيه'));
+          });
+          pl.appendChild(ps); sub.appendChild(pl);
           var fz = document.createElement('div'); fz.className = 'ed-field';
           fz.innerHTML = '<label>الاقتراب من الوش (تكبير الصورة)</label>';
           var rg = document.createElement('input');
