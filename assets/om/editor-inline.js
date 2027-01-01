@@ -212,11 +212,11 @@
   }
 
   function dressPhotoSheet() {
-    var sheet = $('#ed-sheet'), body = $('#ed-body');
-    if (!sheet || !body || sheet.getAttribute('data-dressed')) return;
+    var body = $('#ed-body');
+    if (!body) return;
     var inp = $('input[type=file]', body);
-    if (!inp) return;
-    sheet.setAttribute('data-dressed', '1');
+    if (!inp || inp.getAttribute('data-dressed')) return;
+    inp.setAttribute('data-dressed', '1');
     inp.setAttribute('aria-label', 'ارفعي صورة من جهازك');
     var own = inp.parentNode;
     var b = document.createElement('button');
@@ -227,12 +227,22 @@
     inp.style.opacity = '0'; inp.style.overflow = 'hidden';
   }
 
+  function watchSheet() {
+    var body = $('#ed-body');
+    if (!body || body.__watched) return;
+    body.__watched = true;
+    var mo = new MutationObserver(function () { dressPhotoSheet(); });
+    mo.observe(body, { childList: true, subtree: true });
+    dressPhotoSheet();
+  }
+
   function wrapSheet() {
     if (window.__ed && window.__ed.openSheet && !window.__ed.__sheetWrapped) {
       var origSheet = window.__ed.openSheet;
       window.__ed.openSheet = function (id) {
         var r = origSheet.apply(this, arguments);
-        if (id === 'photos') setTimeout(dressPhotoSheet, 40);
+        watchSheet();
+        setTimeout(dressPhotoSheet, 0);
         return r;
       };
       window.__ed.__sheetWrapped = true;
