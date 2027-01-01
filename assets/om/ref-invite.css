@@ -1,0 +1,57 @@
+/* OUR MEMORIES — the reference look, applied to the editor's preview and the ten
+   colourway templates (kit). Same layer as assets/om/ref-look.css: cream paper,
+   burgundy lace edges, English caps headings between two short rules, burgundy
+   pills, diamond dividers. Loaded last so it overrides base.css and theme.css. */
+
+:root{
+  --ref-lace:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='56' viewBox='0 0 24 56' fill='none' stroke='%235F2E35' stroke-width='.9' stroke-linecap='round'%3E%3Cpath d='M12 0v56' stroke-opacity='.5'/%3E%3Cpath d='M12 8c-6 3-9 8-9 14 0 5 4 9 9 9s9-4 9-9c0-6-3-11-9-14z' stroke-opacity='.55'/%3E%3Cpath d='M12 22c-2 2-3 4-3 6' stroke-opacity='.5'/%3E%3Cpath d='M12 22c2 2 3 4 3 6' stroke-opacity='.5'/%3E%3Ccircle cx='12' cy='35' r='1.6' fill='%235F2E35' stroke='none' fill-opacity='.55'/%3E%3Cpath d='M4 40c4 2 6 5 8 9 2-4 4-7 8-9' stroke-opacity='.45'/%3E%3Cpath d='M12 49v7' stroke-opacity='.4'/%3E%3C/svg%3E");
+}
+
+/* the palette every kit template reads */
+body{
+  --inv-bg:#FEFAF5; --inv-bg-2:#F5F2EF;
+  --inv-surface:#FFFDF9; --inv-surface-2:#FFFFFF;
+  --inv-ink:#2A0F16; --inv-ink-soft:#5C3A40;
+  --inv-accent:#5F2E35; --inv-accent-2:#4A222A;
+  --inv-line:rgba(95,46,53,.3); --inv-line-soft:rgba(95,46,53,.14);
+  --inv-gold-grad:linear-gradient(180deg,#5F2E35 0%,#4A222A 100%);
+  background:#FEFAF5; color:#2A0F16;
+}
+
+/* sections sit on the same paper; the old light/dark split is gone */
+.inv-bg,.inv-sec,.inv-sec--light,.inv-sec--dark,.inv-frame{background:#FEFAF5;color:#2A0F16}
+.inv-sec{position:relative}
+.inv-sec::before,.inv-sec::after{
+  content:"";position:absolute;top:0;bottom:0;width:20px;pointer-events:none;z-index:0;
+  background:var(--ref-lace) repeat-y center top/20px 56px;opacity:.45;
+}
+.inv-sec::before{left:0}
+.inv-sec::after{right:0;transform:scaleX(-1)}
+
+/* headings: English caps, letterspaced, between two short rules */
+.inv-h-en{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:#5F2E35;
+}
+.inv-h-en::before,.inv-h-en::after{
+  content:"";display:block;width:20px;height:1px;background:currentColor;opacity:.75;flex:0 0 auto;
+}
+.inv-h,.inv-h-ar{color:#2A0F16}
+.inv-k,.inv-tl-time,.inv-mile-date,.inv-info-ico{color:#5F2E35}
+
+/* every action is a burgundy pill */
+.inv-btn,.inv-btn--solid,.inv-btn--ghost{
+  background:#5F2E35;color:#FEFAF5;border:0;border-radius:999px;
+  letter-spacing:.16em;text-transform:uppercase;
+}
+.inv-card,.inv-shot,.inv-field{
+  background:#FFFDF9;border-color:rgba(95,46,53,.18);box-shadow:none;
+}
+.inv-orn{color:#5F2E35;opacity:.45}
+.inv-cd-cell{border-color:rgba(95,46,53,.18)}
+
+/* type that base.css painted in cream because the room was dark */
+.inv,body{color:#2A0F16}
+.inv-names h1,.inv-names .inv-latin,.inv-names .inv-ar,.inv-mile-title,.inv-tl-title,
+.inv-h,.inv-h-ar,.inv-card,.inv-info-body{color:#2A0F16}
+.inv-names .inv-amp,.inv-names .inv-pre{color:#5F2E35}
