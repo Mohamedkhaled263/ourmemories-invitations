@@ -926,7 +926,7 @@
     </div>
     <div class="lace" aria-hidden="true"></div>
     <div class="letter-card" aria-hidden="true">
-      <span class="lc-photo" id="lc-photo"><img id="lc-img" alt="" hidden></span>
+      <span class="lc-photo" id="lc-photo"></span>
       <span class="lc-eyebrow">A Love Letter From</span>
       <span class="lc-names"></span>
       <span class="lc-rule"></span>
@@ -1280,6 +1280,9 @@
     if (!m) return;
     var url = decodeURIComponent(m[1]);
     var card = document.getElementById('lc-img'), fig = document.getElementById('ph-photo');
+    if (!card) { var holder = document.getElementById('lc-photo');
+      if (holder) { card = document.createElement('img'); card.id = 'lc-img';
+        card.alt = ''; holder.appendChild(card); } }
     if (card) { card.src = url; card.hidden = false;
       document.getElementById('lc-photo').classList.add('has'); }
     if (fig) {
