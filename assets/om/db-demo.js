@@ -237,6 +237,8 @@
         .map(function (o) { return { order: strip(o), events: eventsOf(st, o.id) }; }));
     },
 
+    myRsvps: function () { return Promise.resolve([]); },
+
     cloneOrder: function (id, token) {
       var st = load(), me = curUser(st);
       var o = st.orders.filter(function (x) { return x.id === id; })[0];

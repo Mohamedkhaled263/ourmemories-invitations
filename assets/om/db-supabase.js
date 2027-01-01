@@ -165,6 +165,10 @@
         });
     },
 
+    myRsvps: function (orderId) {
+      return q(client.rpc('om_my_rsvps', { p_order: orderId })).then(function (rows) { return rows || []; });
+    },
+
     newVersion: function (p) {
       return q(client.rpc('om_new_version', { p_parent: p.parent, p_token: p.token || null,
         p_data: p.data || {}, p_link: p.link || null, p_template: p.template || null }));

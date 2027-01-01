@@ -88,6 +88,23 @@
     });
   }
 
+  function rsvpListHtml(rows) {
+    if (!rows.length) return '<p class="om-sub">لسه مفيش ردود من الضيوف.</p>';
+    var yes = rows.filter(function (r) { return r.attending; });
+    var heads = yes.reduce(function (n, r) { return n + (+r.guests || 1); }, 0);
+    return '<p class="om-sub" style="margin:0 0 8px">' + yes.length + ' أكّدوا · ' + heads + ' فرد متوقع · ' +
+      (rows.length - yes.length) + ' اعتذروا</p>' +
+      '<div class="om-list">' + rows.map(function (r) {
+        return '<div class="om-item"><div class="om-item-top"><b class="om-item-name">' + OM.esc(r.guest_name || 'بدون اسم') + '</b>' +
+          '<span class="om-pill ' + (r.attending ? 'om-pill--paid' : 'om-pill--cancelled') + '">' +
+          (r.attending ? 'هيحضر' : 'مش هيحضر') + '</span></div>' +
+          '<div class="om-item-meta">' + (r.attending ? '<span>' + (+r.guests || 1) + ' أفراد</span>' : '') +
+          (r.created_at ? '<span>' + OM.fromNow(r.created_at) + '</span>' : '') + '</div>' +
+          (r.message ? '<p class="om-sub" style="margin:6px 0 0">' + OM.esc(r.message) + '</p>' : '') +
+          '</div>';
+      }).join('') + '</div>';
+  }
+
   function openOrder(row) {
     var o = row.order, ev = row.events || [];
     var support = (OM.state.settings.support_whatsapp || '');
@@ -120,6 +137,8 @@
     });
     h += '</div>';
 
+    h += '<h2 class="om-h2" style="margin-top:22px">ردود الضيوف</h2><div id="d-rsvps"><p class="om-sub">بنجيب الردود…</p></div>';
+
     if (o.status === 'due' || o.status === 'receipt_review') {
       h += '<div class="om-card om-card--gold" style="margin-top:12px">' +
         '<b class="gold">' + (o.status === 'due' ? 'الدعوة واقفة لحد الدفع' : 'الإيصال قيد المراجعة') + '</b>' +
@@ -147,6 +166,14 @@
     }
 
     OM.sheet(orderTitle(o), h, { after: function (root) {
+      var rb = $('#d-rsvps', root);
+      if (rb && o.id) {
+        OM.db.myRsvps(o.id).then(function (rows) {
+          rb.innerHTML = rsvpListHtml(rows || []);
+        }).catch(function () {
+          rb.innerHTML = '<p class="om-sub">مش قادرين نجيب الردود دلوقتي.</p>';
+        });
+      }
       var c = $('#d-copy', root); if (c) c.onclick = function () { OM.copy(OM.absLink(o.delivered_link), 'اللينك اتنسخ'); };
       var e = $('#d-edit', root); if (e) e.onclick = function () { editAgain(o); };
       var dl = $('#d-dl', root); if (dl) dl.onclick = function () { downloadCopy(o); };
