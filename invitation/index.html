@@ -4,6 +4,7 @@
   <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>if(/[?&]preview=gate\b/.test(location.search))document.documentElement.setAttribute("data-gate-only","");</script>
 <meta name="theme-color" content="#4A101D">
 <title>دعوة فرح</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,7 +26,10 @@
   .wrap{max-width:var(--om-maxw);margin:0 auto;padding:0 var(--om-gutter)}
 
   /* ---------- the sealed envelope, full screen ---------- */
-  .gate{
+  html[data-gate-only] body>*:not(#gate){display:none!important}
+html[data-gate-only] .petals{display:none!important}
+html[data-gate-only]{overflow:hidden}
+.gate{
   /* the flap lattice has a default so the closed gate is finished before any
      colourway state loads; the ten tables override it per room */
   --orn-rgb:240 216 168; --orn-a:.17;
