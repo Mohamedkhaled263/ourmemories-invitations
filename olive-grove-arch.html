@@ -117,7 +117,12 @@
   .lc-eyebrow{font-family:var(--om-latin);font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--om-gold-500)}
   .lc-names{font-family:var(--om-display);font-weight:700;font-size:27px;color:var(--om-cream-100);line-height:1.5;
     text-shadow:0 1px 14px rgb(var(--c-080204-rgb) / .55)}
-  .lc-rule{display:block;width:44px;height:1px;background:rgb(var(--gold-rgb) / .8)}
+  .lc-rule{display:none}
+  .lc-date{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:138px;height:40px;padding:0 16px;margin-top:2px}
+  .lc-date svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 2px 5px rgb(var(--c-080204-rgb) / .38))}
+  .lc-date span{position:relative;font-family:var(--om-latin);font-size:12.5px;letter-spacing:.26em;color:#4A2B2B;direction:ltr}
+  .lc-lily{position:absolute;left:-19%;bottom:-2%;width:40%;height:auto;pointer-events:none;
+    filter:drop-shadow(0 6px 8px rgb(var(--c-080204-rgb) / .42))}
 
   .petals{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
   .petals i{position:absolute;top:-8%;display:block;width:10px;height:7px;opacity:0;
@@ -939,9 +944,10 @@
     <div class="lace" aria-hidden="true"></div>
     <div class="letter-card" aria-hidden="true">
       <span class="lc-photo" id="lc-photo"></span>
-      <span class="lc-eyebrow">A Love Letter From</span>
+      <span class="lc-eyebrow">Save The Date</span>
       <span class="lc-names"></span>
-      <span class="lc-rule"></span>
+      <span class="lc-date"><svg viewBox="0 0 150 42" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="lcdateg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf7"/><stop offset=".55" stop-color="#f6ecdc"/><stop offset="1" stop-color="#d9c7ae"/></linearGradient></defs><path d="M5 0 A5.00 5.00 0 0 0 15.00 0.00 A5.00 5.00 0 0 0 25.00 0.00 A5.00 5.00 0 0 0 35.00 0.00 A5.00 5.00 0 0 0 45.00 0.00 A5.00 5.00 0 0 0 55.00 0.00 A5.00 5.00 0 0 0 65.00 0.00 A5.00 5.00 0 0 0 75.00 0.00 A5.00 5.00 0 0 0 85.00 0.00 A5.00 5.00 0 0 0 95.00 0.00 A5.00 5.00 0 0 0 105.00 0.00 A5.00 5.00 0 0 0 115.00 0.00 A5.00 5.00 0 0 0 125.00 0.00 A5.00 5.00 0 0 0 135.00 0.00 A5.00 5.00 0 0 0 145.00 0.00 A5.25 5.25 0 0 0 150.00 10.50 A5.25 5.25 0 0 0 150.00 21.00 A5.25 5.25 0 0 0 150.00 31.50 A5.25 5.25 0 0 0 150.00 42.00 A5.00 5.00 0 0 0 140.00 42.00 A5.00 5.00 0 0 0 130.00 42.00 A5.00 5.00 0 0 0 120.00 42.00 A5.00 5.00 0 0 0 110.00 42.00 A5.00 5.00 0 0 0 100.00 42.00 A5.00 5.00 0 0 0 90.00 42.00 A5.00 5.00 0 0 0 80.00 42.00 A5.00 5.00 0 0 0 70.00 42.00 A5.00 5.00 0 0 0 60.00 42.00 A5.00 5.00 0 0 0 50.00 42.00 A5.00 5.00 0 0 0 40.00 42.00 A5.00 5.00 0 0 0 30.00 42.00 A5.00 5.00 0 0 0 20.00 42.00 A5.00 5.00 0 0 0 10.00 42.00 A5.00 5.00 0 0 0 0.00 42.00 A5.25 5.25 0 0 0 0.00 31.50 A5.25 5.25 0 0 0 0.00 21.00 A5.25 5.25 0 0 0 0.00 10.50 A5.25 5.25 0 0 0 0.00 0.00 Z" fill="url(#lcdateg)" stroke="#c9b596" stroke-width=".7"/></svg><span>21 . 05 . 2027</span></span>
+      <svg class="lc-lily" viewBox="0 0 200 220" aria-hidden="true"><defs><linearGradient id="liliva" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf7"/><stop offset=".55" stop-color="#f1e6d4"/><stop offset="1" stop-color="#c8b598"/></linearGradient><linearGradient id="lilivb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#d7c5ab"/></linearGradient></defs><g stroke="#b09a7d" stroke-width=".9" stroke-linejoin="round"><path d="M100 194 C96 162 92 140 88 118" fill="none" stroke="url(#liliva)" stroke-width="5" stroke-linecap="round"/><path d="M95 176 C70 168 52 150 44 128 C66 132 86 148 96 164 Z" fill="url(#lilivb)"/><path d="M100 180 C124 174 146 158 156 136 C132 138 110 152 98 170 Z" fill="url(#lilivb)"/><path d="M88 122 C66 112 52 92 54 66 C72 76 88 96 92 118 Z" fill="url(#lilivb)"/><path d="M88 122 C110 116 130 100 138 78 C114 82 96 98 88 118 Z" fill="url(#lilivb)"/><path d="M88 120 C78 100 76 72 88 50 C100 72 100 100 92 120 Z" fill="url(#liliva)"/><path d="M88 120 C82 104 78 84 84 66 C92 82 94 104 91 119 Z" fill="#fff8ec" stroke="none" opacity=".8"/></g></svg>
     </div>
     <button class="seal" id="seal" type="button" aria-label="افتح الدعوة">
       <span class="seal-h a" aria-hidden="true"><img class="seal-img" src="assets/om/img/seal-olive-grove.webp" alt="" draggable="false"><img class="seal-sprig" src="assets/om/img/seal-sprig.webp" alt="" draggable="false"><span class="seal-mono"><i>أ</i><i>س</i></span></span>

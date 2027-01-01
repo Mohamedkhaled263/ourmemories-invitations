@@ -163,8 +163,8 @@ main li b,
 /* ---------- reference ornaments: gate bouquet + dove, side lace frame, body doves ---------- */
 .gate-bouquet{position:absolute;z-index:6;height:auto;pointer-events:none;
   filter:drop-shadow(0 10px 16px rgb(var(--env-shadow-rgb) / .45))}
-.gate-bouquet-l{left:-30px;top:-26px;width:150px;transform:rotate(-8deg)}
-.gate-bouquet-r{right:-28px;top:56%;width:132px;transform:scaleX(-1) rotate(-6deg)}
+.gate-bouquet-l{left:10px;top:10px;width:128px;transform:rotate(-8deg)}
+.gate-bouquet-r{right:10px;top:56%;width:112px;transform:scaleX(-1) rotate(-6deg)}
 .gate-dove{position:absolute;z-index:6;right:7%;top:11%;width:98px;pointer-events:none;opacity:.96;
   filter:drop-shadow(0 5px 9px rgb(var(--black-rgb) / .32))}
 
