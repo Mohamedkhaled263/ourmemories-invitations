@@ -115,6 +115,10 @@ h1 em{font-style:normal;color:var(--ink)}
 .screen{position:relative;width:100%;height:100%;border-radius:32px;overflow:hidden;
   background:#1B0409}
 .hero-shot{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+/* the hero runs the real invitation, not a screenshot: 390x844 scaled into the phone screen,
+   inert so it never takes a click, a wheel or a key from the page around it */
+.hero-frame{position:absolute;top:0;left:50%;width:390px;height:844px;border:0;display:block;
+  transform:translateX(-50%) scale(.7128);transform-origin:top center;pointer-events:none}
 .stage-note{margin:14px auto 0;text-align:center;max-width:340px}
 .stage-note a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;
   border-radius:999px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2A1004;
@@ -340,6 +344,7 @@ footer{border-top:1px solid var(--line2);padding:30px 0 40px;font-size:12.5px;co
   .hero .cta-row{justify-content:flex-start;margin:0}
   .hero .lead{margin-inline:0}
   .phone{width:326px;height:686px}
+  .hero-frame{transform:translateX(-50%) scale(.7897)}
   h1{font-size:42px}
 }
 @media(prefers-reduced-motion:reduce){
