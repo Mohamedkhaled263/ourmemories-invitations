@@ -4,7 +4,7 @@
 
 :root{
   --paper:#FBF6EC; --paper-2:#F3EAD9; --ink:#1C1410; --ink-2:#6B5D4F;
-  --burgundy:#4A101D; --gold:#C9A45C; --gold-deep:#8A6D2F; --line:#E2D3B8; --forest:#2E3B2F;
+  --burgundy:#4A101D; --gold:#C9A45C; --gold-deep:#8A6D2F; --line:#E2D3B8; --forest:#5F2E35;
   --display:'Amiri','Noto Naskh Arabic',serif;
   --ui:'IBM Plex Sans Arabic',system-ui,sans-serif;
   --latin:'Cormorant Garamond',Georgia,serif;
