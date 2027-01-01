@@ -107,13 +107,16 @@
     clip-path:polygon(0 0,100% 0,50% 100%);pointer-events:none;
     background:rgb(var(--c-120307-rgb) / .40);filter:blur(7px);transform:translateY(9px)}
 
+  /* No panel: the names sit on the envelope itself, held by spacing and one
+     hairline. A card behind the words was the last box on the page. */
   .letter-card{position:absolute;left:50%;top:50%;z-index:6;width:74%;max-width:320px;aspect-ratio:3/4;
-    background:var(--paper);background-size:cover;border:1px solid rgb(var(--gold-rgb) / .45);border-radius:1px;
-    box-shadow:0 0 34px 10px rgb(var(--c-080204-rgb) / .62), 0 26px 50px -30px rgb(var(--black-rgb) / .9);
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
-    opacity:0;transform:translate(-50%,118%) scale(1);pointer-events:none;overflow:hidden;gap:10px}
-  .lc-eyebrow{font-family:var(--om-latin);font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-type)}
-  .lc-names{font-family:var(--om-display);font-weight:700;font-size:27px;color:var(--om-wine-900);line-height:1.5}
+    background:none;border:0;box-shadow:none;
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+    padding-bottom:clamp(18px,4vh,34px);gap:10px;
+    opacity:0;transform:translate(-50%,118%) scale(1);pointer-events:none;overflow:visible}
+  .lc-eyebrow{font-family:var(--om-latin);font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--om-gold-500)}
+  .lc-names{font-family:var(--om-display);font-weight:700;font-size:27px;color:var(--om-cream-100);line-height:1.5;
+    text-shadow:0 1px 14px rgb(var(--c-080204-rgb) / .55)}
   .lc-rule{display:block;width:44px;height:1px;background:rgb(var(--gold-rgb) / .8)}
 
   .petals{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
@@ -846,7 +849,6 @@
     <p class="g-names-en">Ahmed &amp; Sara</p>
     <p class="g-when">الجمعة ٢١ مايو ٢٠٢٧</p>
     <button class="cta" id="open" type="button">Open The Invitation</button>
-    <p class="hint">OUR MEMORIES</p>
   </div>
   <div class="wash" aria-hidden="true"></div>
 </div>
@@ -896,8 +898,8 @@
   </section>
 
   <!-- a photo inside the page, placed by the client -->
-  <figure class="om-band" data-slot="body" data-photo="examples/g3.webp">
-    <img src="assets/om/img/examples/g3.webp" alt="" loading="lazy" decoding="async">
+  <figure class="om-band" data-slot="body" data-photo="examples/band-candle.webp">
+    <img src="assets/om/img/examples/band-candle.webp" alt="" loading="lazy" decoding="async">
   </figure>
 
   <!-- TIME & PLACE -->

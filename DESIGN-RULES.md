@@ -22,7 +22,10 @@ A design that breaks one of them is wrong, however good it looks.
 ## What this changed
 
 - `invitation/index.html`: the `?frame=baroque` variant drew a rectangle around
-  the Time & Place text; it is gone, and the chandelier ornament stays. The page
+  the Time & Place text; it is gone, and the chandelier ornament stays. The cream
+  panel behind the letter-card words on the intro is gone too: the names sit on
+  the envelope itself, held by spacing and one hairline. The OUR MEMORIES strip
+  under the gate's button is gone; the brand mark lives in the footer. The page
   is marked up as the three parts (`data-part="intro|body|close"`). Two photos
   now sit inside the page: one after the invitation line, one before the RSVP,
   both full bleed (`figure.om-band`, `data-slot`).
