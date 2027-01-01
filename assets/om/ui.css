@@ -173,9 +173,14 @@ input,select,textarea{font-family:inherit;font-size:16px}
   border-radius:20px 20px 0 0;padding:16px 16px calc(24px + var(--safe-b));
   transform:translateY(100%);transition:transform .26s ease;box-shadow:0 -20px 50px -20px #000}
 .om-sheet.on{transform:translateY(0)}
-.om-sheet-head{position:sticky;top:-16px;display:flex;align-items:center;justify-content:space-between;
-  gap:10px;padding:6px 0 12px;margin:-6px 0 6px;background:linear-gradient(180deg,#22060F 70%,rgba(34,6,15,0))}
-.om-sheet-head b{font-weight:500;color:var(--gold2);font-size:16px}
+.om-sheet-head{position:sticky;top:-16px;z-index:2;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;padding:6px 0 12px;margin:-6px 0 6px;background:#22060F}
+/* the body scrolls under this line; the fade sits outside the head so nothing
+   shows through the title */
+.om-sheet-head::after{content:"";position:absolute;inset-inline:0;bottom:-14px;height:14px;
+  background:linear-gradient(180deg,#22060F,rgba(34,6,15,0));pointer-events:none}
+.om-sheet-head b{font-weight:500;color:var(--gold2);font-size:16px;min-width:0;
+  overflow-wrap:anywhere;line-height:1.5}
 .om-x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line-2);background:none;
   color:var(--ink-dim);font-size:15px;display:grid;place-items:center}
 .om-sheet-in{max-width:520px;margin:0 auto}
