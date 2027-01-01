@@ -1,0 +1,66 @@
+/* /edit/ on the public shell: the site header and footer, and a real two-column
+   editor on desktop. Styling only - no copy, prices, logic or form behaviour. */
+
+/* the public header sits above the editor's own layers */
+.hdr{z-index:96}
+.drawer{z-index:95}
+body{background:#15040B}
+
+/* the start screen runs under the public header instead of over it */
+.ed-start{inset:var(--hdr) 0 0;z-index:88;padding:22px 16px 44px}
+
+/* ---------- the hero: the same phone mock the home page uses ---------- */
+.ed-hero{max-width:none;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;background:none;overflow:visible}
+.ed-hero::after{display:none}
+.ed-phone{width:296px;height:622px;margin:0 auto}
+.ed-phone .screen iframe{position:absolute;top:-19px;left:50%;width:390px;height:844px;border:0;
+  transform:translateX(-50%) scale(.713);transform-origin:top center;pointer-events:none}
+.ed-start-cta{max-width:296px}
+
+/* the public footer sits inside the start screen, where the page is a page */
+.ed-start footer{border-top:1px solid rgba(200,162,74,.18);margin-top:30px;padding:26px 0 6px;font-size:12.5px}
+.ed-start footer p{text-align:start;opacity:.72;margin:0 0 10px}
+.ed-start footer .fnote{text-align:start;opacity:.6}
+.ed-start footer a{color:#EBD8B4}
+.ed-start footer .fcol b,.ed-start footer .fbrand b{color:#F0DCA2}
+
+/* ---------- start screen: two columns on desktop ---------- */
+@media(min-width:900px){
+  .ed-start{padding:34px 24px 40px}
+  .ed-start-in{max-width:1020px;display:grid;grid-template-columns:340px 1fr;gap:8px 54px;align-items:start}
+  .ed-start-hero{grid-column:1;grid-row:1/span 2}
+  .ed-start-copy{grid-column:2;grid-row:1;padding-top:6px}
+  .ed-start-in>footer{grid-column:1/-1;grid-row:3;margin-top:34px}
+  .ed-hero-line{margin:18px 0 0;text-align:center}
+  .ed-start-cta{max-width:none}
+  .ed-hero-sub{text-align:start;margin:0 0 20px;font-size:13px}
+  .ed-occs{grid-template-columns:repeat(3,1fr);gap:14px}
+}
+
+/* ---------- the editor: controls on one side, the live preview on the other ---------- */
+@media(max-width:1023px){
+  body.ed #invite{height:calc(100dvh - var(--ed-h) - var(--hdr));margin-top:var(--hdr)}
+  body.ed .inv-music{top:calc(var(--hdr) + 10px);bottom:auto;right:auto}
+}
+@media(min-width:1024px){
+  .ed-bar{left:0;right:auto;top:var(--hdr);bottom:0;height:auto;width:340px;flex-direction:column;
+    align-items:stretch;justify-content:flex-start;gap:4px;padding:16px 12px;
+    border-top:0;border-inline-end:1px solid rgba(200,162,74,.35);box-shadow:none;
+    background:linear-gradient(180deg,#1E050E,#120206)}
+  .ed-chip{flex:0 0 auto;flex-direction:row;justify-content:flex-start;gap:12px;padding:12px 14px;
+    border-radius:10px;font-size:14px}
+  .ed-chip i{width:20px;text-align:center;font-size:16px}
+  .ed-chip span{font-size:14px}
+  .ed-chip--save{margin:12px 0 0;justify-content:center;border-radius:999px;padding:13px 14px}
+  body.ed #invite{height:calc(100dvh - var(--hdr));margin:0 0 0 340px;overflow-y:auto;
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+    background:radial-gradient(110% 60% at 50% 0%,#3A0814,#15040B 72%)}
+  body.ed #invite>*{width:430px;max-width:100%;flex:0 0 auto;
+    box-shadow:0 30px 80px -40px #000}
+  body.ed .inv-music{top:calc(var(--hdr) + 14px);bottom:auto;right:auto;left:calc(340px + 16px)}
+  .ed-sheet{top:var(--hdr);left:0;right:auto;bottom:0;width:340px;max-height:none;border-radius:0;
+    border-top:0;border-inline-end:1px solid rgba(200,162,74,.35);box-shadow:8px 0 50px -30px #000}
+  .ed-sheet-body{padding:16px 16px 26px}
+  .ed-veil{top:var(--hdr);left:0;right:0}
+  .ed-toast{left:calc(340px + (100vw - 340px)/2);bottom:30px}
+}

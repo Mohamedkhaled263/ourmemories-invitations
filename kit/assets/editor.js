@@ -248,7 +248,7 @@
   function sheetDesign(body) {
     var p = document.createElement('p');
     p.className = 'ed-hint';
-    p.textContent = 'عشرة تصاميم. اختار واحد، ودعوتك بتفتح بيه بنفس الأسماء والتاريخ والكلام. التصميم بيمشي مع الدعوة في اللينك وفي الطلب.';
+    p.textContent = 'عشرة تصاميم. اختاري واحد، ودعوتك بتفتح بيه بنفس الأسماء والتاريخ والكلام. التصميم بيمشي مع الدعوة في اللينك وفي الطلب.';
     body.appendChild(p);
     var grid = document.createElement('div');
     grid.className = 'ed-designs';
@@ -597,7 +597,7 @@
     function renderList() {
       var intro = document.createElement('p');
       intro.className = 'ed-hint';
-      intro.textContent = 'اختار اللي عايز تعدله. الأقسام دي هي اللي الضيف بيشوفها، وبالترتيب اللي تحت ده.';
+      intro.textContent = 'اختاري اللي عايزة تعدليه. الأقسام دي هي اللي الضيف بيشوفها، وبالترتيب اللي تحت ده.';
       body.appendChild(intro);
 
       body.appendChild(navRow('أسماء العروسين', [get('couple.groom.ar'), get('couple.bride.ar')].filter(Boolean).join(' و '),
