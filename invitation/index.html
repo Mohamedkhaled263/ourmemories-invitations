@@ -1088,7 +1088,9 @@
 
   /* ---------- countdown to the evening ---------- */
   (function () {
-    var target = new Date('2027-05-21T19:00:00+02:00').getTime();
+    /* 21 May 2027 is EEST (UTC+3): Egypt's DST runs from the last Friday in April
+       to the last Thursday in October. 19:00 Cairo = 16:00Z. */
+    var target = new Date('2027-05-21T19:00:00+03:00').getTime();
     var ar = function (n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); };
     function tick() {
       var t = Math.max(0, target - Date.now());
@@ -1441,7 +1443,7 @@
     var l = 'فندق سميراميس إنتركونتيننتال، كورنيش النيل، جاردن سيتي، القاهرة';
     a.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
       '&text=' + encodeURIComponent('فرح ' + COUPLE.ar[0] + ' و' + COUPLE.ar[1]) +
-      '&dates=20270521T170000Z/20270521T230000Z' +
+      '&dates=20270521T160000Z/20270521T220000Z' +
       '&location=' + encodeURIComponent(l) + '&ctz=Africa/Cairo';
   })();
 
