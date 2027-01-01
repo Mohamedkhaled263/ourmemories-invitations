@@ -543,15 +543,9 @@
   .gate--full .inner::after{content:"";position:absolute;inset:0;
     background:var(--grain) 0 0/150px 150px repeat;opacity:.16;mix-blend-mode:multiply}
   .lip{display:none}
-  .gate--full .lip{display:block;position:absolute;left:0;right:0;bottom:0;height:74px;z-index:7;
-    pointer-events:none;
-    background:linear-gradient(180deg,var(--room-lift-2) 0%,var(--room-lift-3) 34%,var(--room-deep-2) 100%);
-    box-shadow:0 -1px 0 rgb(var(--gold-rgb) / .20), 0 -16px 30px -20px rgb(var(--black-rgb) / .95)}
-  .gate--full .lip::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;
-    background:linear-gradient(180deg,rgb(var(--black-rgb) / .62) 0%,rgb(var(--black-rgb) / .28) 46%,transparent 100%);
-    filter:blur(1px)}
-  .gate--full .lip::after{content:"";position:absolute;inset:0;
-    background:var(--grain) 0 0/150px 150px repeat;opacity:.16;mix-blend-mode:soft-light}
+  /* the lip strip is gone: the label, its hairline and the chevron sit on the
+     envelope body itself, like every other line in the invitation. */
+  .gate--full .lip{display:none}
 
   /* ---------- every section heading: English caps display line, centred,
        with its Arabic line centred directly under it ---------- */
