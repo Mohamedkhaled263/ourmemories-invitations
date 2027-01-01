@@ -18,7 +18,11 @@
         return;
       }
       OM.db.staff.settings().then(function (rows) { S.settings = toObj(rows); render(); });
-    }).catch(function (code) { if (code === 'auth') location.replace('../dashboard/'); });
+    }).catch(function (code) {
+      if (code === 'auth') {
+        main('<div class="om-empty"><b>الصفحة دي للمطوّر بس</b>سجّلي دخول من <a href="../dashboard/">لوحة الطلبات</a> وبعدها ارجعي هنا.</div>');
+      }
+    });
   }
 
   function render() {
