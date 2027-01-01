@@ -46,16 +46,20 @@
      default room had before the pass, so that max(own alpha, 0) is the own alpha and nothing
      changes on the one room that is not in the list. A property that exists only inside the
      colourway blocks is invalid at computed-value time on the default room, which silently drops
-     the whole declaration and hands the text its inherited colour. */
+     the whole declaration and hands the text its inherited colour.
+     The default room IS the burgundy room, so the four alphas here are burgundy's own table values
+     (.62 / .70 / .54 / .62), not the pre-pass .55 / .70 / .55 / 0: the pre-pass value left its
+     weekday headers at 3.74, and being reached by a different declaration path is not a reason for
+     one surface to sit under the floor the other ten clear. */
   --gold-type-room:#C9A45C; --gold-type-room-rgb:201 164 92;
   --gold-rule-rgb:201 164 92;
   --rule-a-min:0;
   --tint-dow-rgb:217 195 180;
   --tint-hall-rgb:217 195 180;
-  --a-dow:.55;
+  --a-dow:.66;
   --a-hall:.7;
-  --a-mark:.55;
-  --a-text:0;
+  --a-mark:.54;
+  --a-text:.62;
 }
 html[data-colourway="black-tie"]{
   --room-rgb:28 23 18; --room-deep-rgb:24 20 15; --room-line-rgb:46 42 37; --room-lift-rgb:107 104 101;
