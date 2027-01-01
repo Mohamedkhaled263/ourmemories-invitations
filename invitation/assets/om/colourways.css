@@ -53,6 +53,7 @@
      one surface to sit under the floor the other ten clear. */
   --gold-type-room:#C9A45C; --gold-type-room-rgb:201 164 92;
   --gold-rule-rgb:201 164 92;
+  --cw-room-rgb:74 16 29; --cw-deep-rgb:58 11 21; --cw-on-rgb:243 227 207;
   --rule-a-min:0;
   --tint-dow-rgb:217 195 180;
   --tint-hall-rgb:217 195 180;
@@ -62,6 +63,7 @@
   --a-text:.62;
 }
 html[data-colourway="black-tie"]{
+  --cw-room-rgb:28 23 18; --cw-deep-rgb:24 20 15; --cw-on-rgb:243 227 207;
   --room-rgb:28 23 18; --room-deep-rgb:24 20 15; --room-line-rgb:46 42 37; --room-lift-rgb:107 104 101;
   --seal-rgb:85 45 51;
   --on-room-rgb:243 227 207;
@@ -73,6 +75,7 @@ html[data-colourway="black-tie"]{
   --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
 }
 html[data-colourway="burgundy-letter"]{
+  --cw-room-rgb:61 18 22; --cw-deep-rgb:52 15 19; --cw-on-rgb:243 227 207;
   --room-rgb:61 18 22; --room-deep-rgb:52 15 19; --room-line-rgb:77 37 41; --room-lift-rgb:129 101 104;
   --seal-rgb:87 43 50;
   --on-room-rgb:243 227 207;
@@ -84,6 +87,7 @@ html[data-colourway="burgundy-letter"]{
   --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
 }
 html[data-colourway="dusty-blue"]{
+  --cw-room-rgb:182 195 202; --cw-deep-rgb:155 166 172; --cw-on-rgb:47 51 53;
   --room-rgb:182 195 202; --room-deep-rgb:155 166 172; --room-line-rgb:188 200 206; --room-lift-rgb:208 216 221;
   --seal-rgb:91 49 56;
   --on-room-rgb:47 51 53;
@@ -97,6 +101,7 @@ html[data-colourway="dusty-blue"]{
   --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
 }
 html[data-colourway="emerald-palace"]{
+  --cw-room-rgb:14 42 31; --cw-deep-rgb:12 36 26; --cw-on-rgb:243 227 207;
   --room-rgb:14 42 31; --room-deep-rgb:12 36 26; --room-line-rgb:33 59 49; --room-lift-rgb:98 117 109;
   --seal-rgb:85 46 51;
   --on-room-rgb:243 227 207;
@@ -108,6 +113,7 @@ html[data-colourway="emerald-palace"]{
   --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
 }
 html[data-colourway="ivory-blush"]{
+  --cw-room-rgb:194 163 152; --cw-deep-rgb:165 139 129; --cw-on-rgb:35 30 28;
   --room-rgb:194 163 152; --room-deep-rgb:165 139 129; --room-line-rgb:199 170 160; --room-lift-rgb:215 195 188;
   --seal-rgb:91 49 56;
   --on-room-rgb:35 30 28;
@@ -121,6 +127,7 @@ html[data-colourway="ivory-blush"]{
   --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
 }
 html[data-colourway="kraft-wax"]{
+  --cw-room-rgb:114 88 62; --cw-deep-rgb:73 56 40; --cw-on-rgb:243 227 207;
   --room-rgb:114 88 62; --room-deep-rgb:73 56 40; --room-line-rgb:94 76 58; --room-lift-rgb:163 146 130;
   --seal-rgb:90 48 54;
   --on-room-rgb:243 227 207;
@@ -133,6 +140,7 @@ html[data-colourway="kraft-wax"]{
   --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
 }
 html[data-colourway="marble-gold"]{
+  --cw-room-rgb:206 202 191; --cw-deep-rgb:175 172 162; --cw-on-rgb:54 53 50;
   --room-rgb:206 202 191; --room-deep-rgb:175 172 162; --room-line-rgb:210 206 196; --room-lift-rgb:223 221 213;
   --seal-rgb:92 49 56;
   --on-room-rgb:54 53 50;
@@ -146,6 +154,7 @@ html[data-colourway="marble-gold"]{
   --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
 }
 html[data-colourway="midnight-nile"]{
+  --cw-room-rgb:25 33 55; --cw-deep-rgb:21 28 47; --cw-on-rgb:243 227 207;
   --room-rgb:25 33 55; --room-deep-rgb:21 28 47; --room-line-rgb:43 51 71; --room-lift-rgb:106 111 125;
   --seal-rgb:85 45 55;
   --on-room-rgb:243 227 207;
@@ -157,6 +166,7 @@ html[data-colourway="midnight-nile"]{
   --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
 }
 html[data-colourway="olive-grove"]{
+  --cw-room-rgb:49 55 36; --cw-deep-rgb:42 47 31; --cw-on-rgb:243 227 207;
   --room-rgb:49 55 36; --room-deep-rgb:42 47 31; --room-line-rgb:65 71 54; --room-lift-rgb:121 125 113;
   --seal-rgb:85 48 51;
   --on-room-rgb:243 227 207;
@@ -168,6 +178,7 @@ html[data-colourway="olive-grove"]{
   --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
 }
 html[data-colourway="terracotta-sand"]{
+  --cw-room-rgb:204 174 138; --cw-deep-rgb:173 148 117; --cw-on-rgb:53 45 36;
   --room-rgb:204 174 138; --room-deep-rgb:173 148 117; --room-line-rgb:208 180 147; --room-lift-rgb:222 202 179;
   --seal-rgb:91 49 56;
   --on-room-rgb:53 45 36;

@@ -725,20 +725,26 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
 .curt-fold{position:absolute;inset:0;display:block;mix-blend-mode:multiply;opacity:.45;
   background:repeating-linear-gradient(90deg,rgba(74,16,29,.30) 0 5px,rgba(255,255,255,.12) 5px 13px,rgba(74,16,29,.12) 13px 25px)}
 .curt-scrim{position:absolute;inset:0;z-index:7;pointer-events:none;transition:opacity .8s;
-  background:radial-gradient(95% 62% at 50% 80%,rgba(58,11,21,.78) 0%,rgba(58,11,21,.34) 56%,rgba(58,11,21,.12) 100%)}
+  background:radial-gradient(95% 62% at 50% 80%,rgb(var(--cw-deep-rgb) / .80) 0%,rgb(var(--cw-deep-rgb) / .36) 56%,rgb(var(--cw-deep-rgb) / .12) 100%)}
 .gate--curtain.is-opening .curt-p--l{transform:translateX(-102%)}
 .gate--curtain.is-opening .curt-p--r{transform:translateX(102%)}
 .gate--curtain.is-opening .curt-scrim{opacity:0}
-.gate--curtain .stack{z-index:9;color:#FBF4E7}
+.gate--curtain .stack{z-index:9;color:rgb(var(--cw-on-rgb))}
 .gate--curtain .g-kind,.gate--curtain .g-names,.gate--curtain .g-names-en,
-.gate--curtain .g-when,.gate--curtain .cta{color:#FBF4E7;text-shadow:0 2px 14px rgba(58,11,21,.6)}
-.gate--curtain .cta::after{border-color:#F3D9A8}
+.gate--curtain .g-when,.gate--curtain .cta{color:rgb(var(--cw-on-rgb));
+  text-shadow:0 2px 14px rgb(var(--cw-deep-rgb) / .62)}
+.gate--curtain .cta::after{border-color:rgb(var(--cw-on-rgb) / .8)}
 /* nothing of the old envelope shows behind the curtain */
 .gate--curtain > svg,.gate--curtain .env,.gate--curtain .fold,.gate--curtain .edges,
 .gate--curtain .flora,.gate--curtain .rim,.gate--curtain .orn,.gate--curtain .letter-card{display:none!important}
 /* one quiet burgundy veil over the roses so the type sits on them, not in them */
-.curt-p::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(74,16,29,.16),rgba(74,16,29,.06) 40%,rgba(74,16,29,.22))}
+/* the colourway tints the roses: the chosen room's own colour laid over the
+   photograph in "color" blend, so the petals keep their light and shade but
+   take the room's hue - charcoal for black-tie, emerald for emerald-palace */
+.curt-p::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:rgb(var(--cw-room-rgb));mix-blend-mode:color;opacity:.62}
+.curt-p::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:linear-gradient(180deg,rgb(var(--cw-deep-rgb) / .16),rgb(var(--cw-deep-rgb) / .06) 40%,rgb(var(--cw-deep-rgb) / .24))}
 @media (prefers-reduced-motion:reduce){.curt-p{transition:none}}
 </style>
 </head>
