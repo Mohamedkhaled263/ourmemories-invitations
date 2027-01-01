@@ -108,6 +108,7 @@
     d.theme.colors = clone(occ.palette || {});
     if (occ.backgrounds) d.backgrounds = clone(occ.backgrounds);
     if (occ.music) d.music = clone(occ.music);
+    if (!d.cover) d.cover = 'envelope';
     if (occ.eyebrowEn) {
       d.event = d.event || {};
       d.event.invitationTypeEn = occ.eyebrowEn;

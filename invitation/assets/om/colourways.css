@@ -266,55 +266,55 @@ html[data-colourway="golden-hour"] .dow span{color:#8C6C2C}
 html[data-colourway="golden-hour"]{
   --gh-paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='190' viewBox='0 0 150 190' fill='none' stroke='%23C9B489' stroke-opacity='.5' stroke-width='.8' stroke-linecap='round'%3E%3Cpath d='M22 150c8-22 22-40 44-52'/%3E%3Cpath d='M34 122c9 1 18-2 25-8M44 106c9 1 18-2 25-8M56 90c9 1 17-2 23-8'/%3E%3Cpath d='M110 170c-4-18-12-34-26-46'/%3E%3Cpath d='M100 142c-8 0-15-3-20-9M92 126c-8 0-15-3-20-9'/%3E%3Cpath d='M118 30c2 14-2 26-12 36'/%3E%3Cpath d='M112 46c6-4 10-10 11-17M106 58c6-4 10-10 11-17'/%3E%3Cpath d='M20 30c10 8 16 20 18 34'/%3E%3Cpath d='M28 46c-6-4-10-10-11-17M34 58c-6-4-10-10-11-17'/%3E%3Ccircle cx='76' cy='176' r='1.6' fill='%23C9B489' stroke='none'/%3E%3C/svg%3E");
 }
-html[data-colourway="golden-hour"] .gate--curtain{
+html[data-colourway="golden-hour"] .gate--envelope{
   background-image:var(--gh-paper),radial-gradient(120% 80% at 50% 0%,#FCF7EA 0%,#F3EAD6 58%,#E6D9BE 100%);
   background-size:150px 190px,cover;background-repeat:repeat,no-repeat;
 }
-html[data-colourway="golden-hour"] .gate--curtain .curt{display:none}
-html[data-colourway="golden-hour"] .gate--curtain .env{display:block!important}
-html[data-colourway="golden-hour"] .gate--curtain .fold{display:block!important;height:50%}
-html[data-colourway="golden-hour"] .gate--curtain .letter-card{display:none!important}
-html[data-colourway="golden-hour"] .gate--curtain .flora,
-html[data-colourway="golden-hour"] .gate--curtain .edges,
-html[data-colourway="golden-hour"] .gate--curtain .pl,
-html[data-colourway="golden-hour"] .gate--curtain .rim,
-html[data-colourway="golden-hour"] .gate--curtain .orn{display:none!important}
-html[data-colourway="golden-hour"] .gate--curtain .env-body{background:transparent}
-html[data-colourway="golden-hour"] .gate--curtain .face{
+html[data-colourway="golden-hour"] .gate--envelope .curt{display:none}
+html[data-colourway="golden-hour"] .gate--envelope .env{display:block!important}
+html[data-colourway="golden-hour"] .gate--envelope .fold{display:block!important;height:50%}
+html[data-colourway="golden-hour"] .gate--envelope .letter-card{display:none!important}
+html[data-colourway="golden-hour"] .gate--envelope .flora,
+html[data-colourway="golden-hour"] .gate--envelope .edges,
+html[data-colourway="golden-hour"] .gate--envelope .pl,
+html[data-colourway="golden-hour"] .gate--envelope .rim,
+html[data-colourway="golden-hour"] .gate--envelope .orn{display:none!important}
+html[data-colourway="golden-hour"] .gate--envelope .env-body{background:transparent}
+html[data-colourway="golden-hour"] .gate--envelope .face{
   clip-path:polygon(0 0,100% 0,50% 100%);
   background:linear-gradient(178deg,#FFFCF3 0%,#F6EEDA 55%,#E3D3B0 100%);
   filter:drop-shadow(0 0 .5px rgba(140,112,56,.75)) drop-shadow(0 10px 14px rgba(104,80,34,.42));
 }
-html[data-colourway="golden-hour"] .gate--curtain .face::after{
+html[data-colourway="golden-hour"] .gate--envelope .face::after{
   content:"";position:absolute;inset:0;background:var(--gh-paper);background-size:150px 190px;opacity:.6;
 }
-html[data-colourway="golden-hour"] .gate--curtain .seal{width:124px;height:124px;top:50%;filter:none}
-html[data-colourway="golden-hour"] .gate--curtain .seal::before{display:none}
-html[data-colourway="golden-hour"] .gate--curtain .seal-h{background:none}
-html[data-colourway="golden-hour"] .gate--curtain .seal-h svg{display:block}
-html[data-colourway="golden-hour"] .gate--curtain .seal-mono{
+html[data-colourway="golden-hour"] .gate--envelope .seal{width:124px;height:124px;top:50%;filter:none}
+html[data-colourway="golden-hour"] .gate--envelope .seal::before{display:none}
+html[data-colourway="golden-hour"] .gate--envelope .seal-h{background:none}
+html[data-colourway="golden-hour"] .gate--envelope .seal-h svg{display:block}
+html[data-colourway="golden-hour"] .gate--envelope .seal-mono{
   color:#5A4318;text-shadow:0 1px 0 rgba(255,247,214,.5);font:700 30px/1 var(--om-calligraphy);font-style:normal}
-html[data-colourway="golden-hour"] .gate--curtain .g-kind{display:block;font:400 12px/1.9 var(--om-body);letter-spacing:.18em;color:#6D5A3A}
-html[data-colourway="golden-hour"] .gate--curtain .g-names-en{display:none}
-html[data-colourway="golden-hour"] .gate--curtain .g-names{font:400 27px/1.45 var(--om-calligraphy);color:#3B2C16}
-html[data-colourway="golden-hour"] .gate--curtain .g-when{font:400 12px/1.9 var(--om-latin);letter-spacing:.18em;color:#6D5A3A}
-html[data-colourway="golden-hour"] .gate--curtain .cta{color:#8C6C2C;font:400 12.5px/1.6 var(--om-latin);letter-spacing:.24em;text-transform:uppercase;
+html[data-colourway="golden-hour"] .gate--envelope .g-kind{display:block;font:400 12px/1.9 var(--om-body);letter-spacing:.18em;color:#6D5A3A}
+html[data-colourway="golden-hour"] .gate--envelope .g-names-en{display:none}
+html[data-colourway="golden-hour"] .gate--envelope .g-names{font:400 27px/1.45 var(--om-calligraphy);color:#3B2C16}
+html[data-colourway="golden-hour"] .gate--envelope .g-when{font:400 12px/1.9 var(--om-latin);letter-spacing:.18em;color:#6D5A3A}
+html[data-colourway="golden-hour"] .gate--envelope .cta{color:#8C6C2C;font:400 12.5px/1.6 var(--om-latin);letter-spacing:.24em;text-transform:uppercase;
   border:1px solid #B8934A;border-radius:0;padding:12px 26px;min-height:0}
-html[data-colourway="golden-hour"] .gate--curtain .cta::after{display:none}
-html[data-colourway="golden-hour"] .gate--curtain .w-hi{stop-color:#F7E9B6}
-html[data-colourway="golden-hour"] .gate--curtain .w-mid{stop-color:#DFC072}
-html[data-colourway="golden-hour"] .gate--curtain .w-lo{stop-color:#BE9A4E}
-html[data-colourway="golden-hour"] .gate--curtain .w-ring{stroke:#8C6C2C}
-html[data-colourway="golden-hour"] .gate--curtain .w-metal{stroke:#F7E9B6}
-html[data-colourway="golden-hour"] .gate--curtain .w-gloss{stroke:rgba(255,247,214,.6)}
+html[data-colourway="golden-hour"] .gate--envelope .cta::after{display:none}
+html[data-colourway="golden-hour"] .gate--envelope .w-hi{stop-color:#F7E9B6}
+html[data-colourway="golden-hour"] .gate--envelope .w-mid{stop-color:#DFC072}
+html[data-colourway="golden-hour"] .gate--envelope .w-lo{stop-color:#BE9A4E}
+html[data-colourway="golden-hour"] .gate--envelope .w-ring{stroke:#8C6C2C}
+html[data-colourway="golden-hour"] .gate--envelope .w-metal{stroke:#F7E9B6}
+html[data-colourway="golden-hour"] .gate--envelope .w-gloss{stroke:rgba(255,247,214,.6)}
 /* the SVG gradients resolve against the wax symbol; for Golden Hour the seal is a
    solid struck-gold disc, so the fills are given directly rather than via url() */
 html[data-colourway="golden-hour"] #g2wax > path{fill:#D2B266}
 html[data-colourway="golden-hour"] #g2wax > circle[fill]{fill:#E9D28E}
 /* the gold seal disc itself: the same struck-gold gradient the kit gate uses */
-html[data-colourway="golden-hour"] .gate--curtain .seal-h{
+html[data-colourway="golden-hour"] .gate--envelope .seal-h{
   background:radial-gradient(circle at 36% 28%,#F7E9B6 0%,#DFC072 30%,#BE9A4E 62%,#8C6C2C 100%);
   border-radius:50%;
   box-shadow:0 12px 22px -8px rgba(96,74,26,.5),inset 0 0 0 2px rgba(255,247,214,.6),
     inset 0 0 0 9px rgba(140,108,44,.35),inset 0 0 0 11px rgba(255,247,214,.35)}
-html[data-colourway="golden-hour"] .gate--curtain .seal-h svg{display:none}
+html[data-colourway="golden-hour"] .gate--envelope .seal-h svg{display:none}

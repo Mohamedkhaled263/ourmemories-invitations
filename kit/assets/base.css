@@ -248,3 +248,12 @@ body{background:var(--inv-bg);color:var(--inv-surface);font-family:var(--inv-ser
   background:linear-gradient(to bottom,rgba(0,0,0,.30),rgba(0,0,0,0) 18%,rgba(0,0,0,0) 82%,rgba(0,0,0,.30))}
 .inv-band figcaption{position:absolute;left:0;right:0;bottom:18px;text-align:center;
   font:400 13.5px/1.7 var(--inv-body,serif);color:rgba(255,255,255,.94);letter-spacing:.01em}
+
+/* a photo as a section background in the editor preview */
+.inv-sec.has-sec-bg{position:relative;isolation:isolate}
+.inv-sec-bg{position:absolute!important;inset:0;z-index:0!important;overflow:hidden;pointer-events:none}
+.inv-sec-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;object-position:50% 45%}
+.inv-sec-bg::after{content:"";position:absolute;inset:0;background:rgba(16,8,10,.68)}
+.inv-sec.has-sec-bg > *:not(.inv-sec-bg){position:relative;z-index:1}
+.inv-sec.has-sec-bg.inv-names > .inv-sec-bg::after,
+.inv-sec.has-sec-bg#rsvp > .inv-sec-bg::after{background:rgba(251,246,236,.84)}

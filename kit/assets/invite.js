@@ -664,6 +664,26 @@
     });
   }
 
+  /* a photo as the background of a section, from the editor's sectionBg */
+  var BG_IDS = { names: 'names', invite: null, det: 'details', day: 'schedule', info: 'guestinfo',
+    story: 'story', gal: 'photos', cal: 'countdown', rsvp: 'rsvp' };
+  function applySectionBg(d, root) {
+    var sbs = (d && d.sectionBg) || {};
+    Object.keys(BG_IDS).forEach(function (k) {
+      var id = BG_IDS[k]; if (!id) return;
+      var sec = root.querySelector('#' + id); if (!sec) return;
+      var b = sbs[k]; if (!b || !b.src) return;
+      var box = el('div', 'inv-sec-bg');
+      var im = new Image(); im.src = photoSrc(b.src); im.alt = ''; im.loading = 'lazy';
+      box.appendChild(im);
+      var under = sec.querySelector(':scope > .inv-bg');
+      if (under && under.nextSibling) sec.insertBefore(box, under.nextSibling);
+      else if (under) sec.appendChild(box);
+      else sec.insertBefore(box, sec.firstChild);
+      sec.classList.add('has-sec-bg');
+    });
+  }
+
   /* ---------- boot ---------- */
   function boot(d) {
     var root = document.getElementById('invite') || document.body;
@@ -681,6 +701,7 @@
     }
     inlinePhotoBands(d, root);
     addBackgrounds(d, root);
+    applySectionBg(d, root);
     mountMusic(d, root);
     if (fullMode()) scrollReveal(root);
     document.documentElement.classList.add('inv-js');

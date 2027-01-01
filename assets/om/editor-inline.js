@@ -99,7 +99,21 @@
         row.querySelectorAll('.cw-mini').forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on'); };
       row.appendChild(b);
     });
-    s.appendChild(row); box.appendChild(s);
+    s.appendChild(row);
+
+    /* the cover: envelope or rose curtain, independent of the colourway */
+    var cvs = document.createElement('p'); cvs.className = 'ed-label'; cvs.style.marginTop = '16px'; cvs.textContent = 'الغلاف';
+    s.appendChild(cvs);
+    var cvRow = document.createElement('div'); cvRow.className = 'ed-pills';
+    var curCover = ED.state.doc.cover === 'curtain' ? 'curtain' : 'envelope';
+    [['envelope', 'ظرف بشمع'], ['curtain', 'ستارة ورد']].forEach(function (c) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'ed-pill' + (curCover === c[0] ? ' on' : '');
+      b.textContent = c[1];
+      b.onclick = function () { set('cover', c[0]); build(); };
+      cvRow.appendChild(b);
+    });
+    s.appendChild(cvRow);
+    box.appendChild(s);
 
     /* 3. الأسماء والتاريخ */
     s = sec('الأسماء والتاريخ');
@@ -164,7 +178,54 @@
       b.onclick = function () { ED.openSheet('photos'); };
       slots.appendChild(b);
     });
-    s.appendChild(slots); box.appendChild(s);
+    s.appendChild(slots);
+
+    /* a photo as the background of a section, with a veil that cannot be turned off */
+    var bgLabel = document.createElement('p'); bgLabel.className = 'ed-label'; bgLabel.style.marginTop = '16px';
+    bgLabel.textContent = 'خلفية قسم'; s.appendChild(bgLabel);
+    var SECS = [['names', 'الأسماء'], ['invite', 'الدعوة'], ['det', 'الزمان والمكان'], ['day', 'اليوم'],
+      ['info', 'معلومات الضيوف'], ['story', 'الحكاية'], ['gal', 'الصور'], ['cal', 'الموعد'], ['rsvp', 'تأكيد الحضور']];
+    var bgs = ED.state.doc.sectionBg || {};
+    var secSel = document.createElement('select'); secSel.className = 'ed-input'; secSel.style.width = '100%';
+    secSel.style.height = '48px'; secSel.style.borderRadius = '14px'; secSel.style.border = '1px solid var(--line)';
+    var none = document.createElement('option'); none.value = ''; none.textContent = 'بدون خلفية'; secSel.appendChild(none);
+    SECS.forEach(function (it) {
+      var o = document.createElement('option'); o.value = it[0]; o.textContent = it[1];
+      if (bgs[it[0]]) o.selected = true;
+      secSel.appendChild(o);
+    });
+    secSel.onchange = function () {
+      var k = secSel.value;
+      ED.state.doc.sectionBg = ED.state.doc.sectionBg || {};
+      if (!k) delete ED.state.doc.sectionBg[k];
+      else {
+        var cur = ED.state.doc.sectionBg[k];
+        var src = cur && cur.src ? cur.src : (photos[0] && photos[0].src) || '';
+        if (src) ED.state.doc.sectionBg[k] = { src: src, veil: 0.65 };
+      }
+      ED.touch(); markEditing(); build();
+    };
+    s.appendChild(secSel);
+    var chosen = secSel.value;
+    if (chosen && photos.length) {
+      var phSel = document.createElement('select'); phSel.className = 'ed-input'; phSel.style.width = '100%';
+      phSel.style.marginTop = '10px'; phSel.style.height = '48px'; phSel.style.borderRadius = '14px'; phSel.style.border = '1px solid var(--line)';
+      photos.forEach(function (ph, i) {
+        var o = document.createElement('option'); o.value = ph.src || ''; o.textContent = 'الصورة ' + (i + 1);
+        if (bgs[chosen] && bgs[chosen].src === ph.src) o.selected = true;
+        phSel.appendChild(o);
+      });
+      phSel.onchange = function () {
+        ED.state.doc.sectionBg = ED.state.doc.sectionBg || {};
+        ED.state.doc.sectionBg[chosen] = { src: phSel.value, veil: 0.65 };
+        ED.touch(); markEditing(); build();
+      };
+      s.appendChild(phSel);
+    }
+    var bgNote = document.createElement('p'); bgNote.className = 'ed-note';
+    bgNote.textContent = photos.length ? 'الغلاف الشفاف ثابت عند ٦٥٪ عشان الكلام يفضل مقروء.' : 'حطي صورة الأول عشان تختارها خلفية.';
+    s.appendChild(bgNote);
+    box.appendChild(s);
 
     /* 7. الردود */
     s = sec('الردود');

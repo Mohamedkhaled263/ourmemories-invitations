@@ -714,18 +714,19 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
    overflow hidden clips them so the page never scrolls sideways. */
 .gate--curtain{background:transparent}
 .gate--curtain .env{display:none}
+.gate--envelope .curt{display:none}
 .curt{position:absolute;inset:0;z-index:6;overflow:hidden;pointer-events:none}
 .curt-p{position:absolute;top:-2%;bottom:-2%;width:50.4%;overflow:hidden;
+  background:transparent;
+  transition:transform 1.35s cubic-bezier(.76,0,.24,1);will-change:transform}
+.curt-p--l{left:0}
+.curt-p--r{right:0}
+/* one photograph, cut at the centre: each panel shows its own half of the same
+   full-stage cover image, so the join is continuous and nothing is mirrored */
+.curt-roses{position:absolute;top:0;bottom:0;left:0;width:198.413%;display:block;
   background:url("assets/om/img/examples/g4.webp") center/cover no-repeat;
-  transition:transform 1.35s cubic-bezier(.76,0,.24,1);will-change:transform;
-  box-shadow:0 0 42px rgba(60,16,26,.28)}
-.curt-p--l{left:0;border-radius:0 8px 8px 0}
-.curt-p--r{right:0;border-radius:8px 0 0 8px}
-.curt-roses{position:absolute;inset:-6%;display:block;
-  background:url("assets/om/img/examples/g4.webp") 46% 40%/cover no-repeat;
   filter:saturate(.96) contrast(1.04) brightness(.98)}
-.curt-p--r .curt-roses{background-position:54% 60%}
-.curt-p--r .curt-roses{transform:scaleX(-1)}
+.curt-p--r .curt-roses{left:auto;right:0}
 .curt-fold{position:absolute;inset:0;display:block;mix-blend-mode:multiply;opacity:.45;
   background:repeating-linear-gradient(90deg,rgba(74,16,29,.30) 0 5px,rgba(255,255,255,.12) 5px 13px,rgba(74,16,29,.12) 13px 25px)}
 .curt-scrim{position:absolute;inset:0;z-index:7;pointer-events:none;transition:opacity .8s;
@@ -750,12 +751,21 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
 .curt-p::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
   background:linear-gradient(180deg,rgb(var(--cw-deep-rgb) / .16),rgb(var(--cw-deep-rgb) / .06) 40%,rgb(var(--cw-deep-rgb) / .24))}
 @media (prefers-reduced-motion:reduce){.curt-p{transition:none}}
+  /* a photo as a section background: one cover image behind the section and a
+     veil that cannot be turned off, so the words stay readable */
+  section.has-sec-bg{position:relative;isolation:isolate}
+  .sec-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+  .sec-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .sec-bg::after{content:"";position:absolute;inset:0;background:rgb(var(--room-deep-rgb) / var(--sec-veil,.68))}
+  section.has-sec-bg > *:not(.sec-bg){position:relative;z-index:1}
+  section.has-sec-bg.names > .sec-bg::after,
+  section.has-sec-bg.rsvp > .sec-bg::after{background:rgb(var(--paper-rgb) / .84)}
 </style>
 </head>
 <body>
 
 <!-- the sealed envelope: large and full-bleed by default, the small card with ?env=small -->
-<div class="gate gate--full gate--curtain" id="gate" data-part="intro">
+<div class="gate gate--full gate--envelope" id="gate" data-part="intro">
   <!-- the curtain: two panels of roses that open from the middle -->
   <div class="curt" aria-hidden="true">
     <div class="curt-p curt-p--l"><span class="curt-roses"></span><span class="curt-fold"></span></div>
@@ -1240,6 +1250,7 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
     inv.classList.add('is-on');
     if (music) music.classList.add('is-on');
     document.body.style.overflow = 'auto';
+    autoStart();
   }
   function petals() {
     var box = document.createElement('div');
@@ -1280,8 +1291,68 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
     document.body.style.overflow = 'hidden';
     busy = false;
     if (music) music.classList.remove('is-on');
+    autoStop();
     void gate.offsetWidth;
   });
+  /* ---------- the page walks down by itself, slowly ---------- */
+  /* It keeps moving whether or not the guest scrolls, so each section's own
+     animation actually plays instead of being jumped past. A wheel, a touch or
+     an arrow key pauses it, and it picks up again after a few seconds of quiet.
+     It stops for good at the end of the page, while the envelope is up, and
+     while the tab is in the background. */
+  var AUTO_SPEED = 11;            /* px a second: a drift, not a slideshow */
+  var AUTO_RESUME = 4500;         /* quiet time after a touch before it moves again */
+  /* pos is kept in fractions of a pixel: the browser rounds the scroll offset
+     itself, so adding to what scrollY reports would never move at this speed */
+  var auto = { on: false, raf: 0, last: 0, holdUntil: 0, pos: 0 };
+  function autoStop() {
+    auto.on = false;
+    if (auto.raf) cancelAnimationFrame(auto.raf);
+    auto.raf = 0;
+  }
+  function autoTick(ts) {
+    if (!auto.on) return;
+    if (!auto.last) auto.last = ts;
+    var dt = Math.min(0.1, (ts - auto.last) / 1000);
+    auto.last = ts;
+    var y = window.scrollY || window.pageYOffset || 0;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var ae = document.activeElement;
+    var typing = ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);
+    if (typing || document.hidden || document.body.style.overflow === 'hidden' || ts < auto.holdUntil) {
+      auto.pos = y;                       /* paused: stay with the guest's own place */
+    } else {
+      if (y >= max - 2) { autoStop(); return; }
+      auto.pos = Math.min(max, Math.max(auto.pos, y) + AUTO_SPEED * dt);
+      window.scrollTo(0, auto.pos);
+    }
+    auto.raf = requestAnimationFrame(autoTick);
+  }
+  function autoStart() {
+    if (auto.on || REDUCED || window.self !== window.top) return;
+    auto.on = true; auto.last = 0; auto.pos = window.scrollY || 0;
+    auto.raf = requestAnimationFrame(autoTick);
+  }
+  function autoHold(ms) {
+    auto.holdUntil = performance.now() + ms;
+    auto.last = 0;
+  }
+  window.addEventListener('wheel', function () { autoHold(AUTO_RESUME); }, { passive: true });
+  window.addEventListener('touchstart', function () { autoHold(AUTO_RESUME); }, { passive: true });
+  window.addEventListener('touchmove', function () { autoHold(AUTO_RESUME); }, { passive: true });
+  window.addEventListener('pointerdown', function () { autoHold(AUTO_RESUME); }, { passive: true });
+  window.addEventListener('keydown', function (e) {
+    if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].indexOf(e.key) < 0) return;
+    /* someone scrolling back up is re-reading: leave them alone for longer */
+    autoHold(e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'Home' ? AUTO_RESUME * 2 : AUTO_RESUME);
+  });
+  document.addEventListener('visibilitychange', function () { auto.last = 0; });
+  /* while the guest is filling the RSVP the page must not walk away from them */
+  document.addEventListener('focusin', function (e) {
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) autoHold(60000);
+  });
+  document.addEventListener('input', function () { autoHold(60000); });
+
   document.getElementById('seal').addEventListener('click', openIt);
   document.querySelector('.env').addEventListener('click', openIt);
   document.body.style.overflow = 'hidden';
@@ -1959,6 +2030,16 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
     var cw = (d.theme && d.theme.colourway) || COLOURWAY_BY_TPL[d.template] || '';
     if (ALLOWED_CW.indexOf(cw) > -1) document.documentElement.setAttribute('data-colourway', cw);
 
+    /* the cover: the couple's own choice when the document carries one; older
+       documents keep the look they had (Golden Hour's envelope, the rest curtain) */
+    var cover = (d.cover === 'envelope' || d.cover === 'curtain')
+      ? d.cover : (cw === 'golden-hour' ? 'envelope' : 'curtain');
+    var gateEl = document.getElementById('gate');
+    if (gateEl) {
+      gateEl.classList.toggle('gate--curtain', cover === 'curtain');
+      gateEl.classList.toggle('gate--envelope', cover === 'envelope');
+    }
+
     /* the gate's top line: Golden Hour reads it as the couple's greeting, the way the
        kit gate does; the other rooms keep the invitation's kind */
     var kind = document.querySelector('.g-kind');
@@ -2033,6 +2114,29 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
         });
       }
     } else hide(storySec);
+
+    /* a photo as the background of a section (from the editor's sectionBg) */
+    var BG_SEL = { names: 'section.names', invite: 'section.invite', det: 'section.det', day: 'section.day',
+      info: 'section.info', story: 'section.story', gal: 'section.gal', cal: 'section.cal', rsvp: 'section.rsvp' };
+    var sbs = d.sectionBg || {};
+    Object.keys(BG_SEL).forEach(function (k) {
+      var sec = document.querySelector(BG_SEL[k]);
+      if (!sec) return;
+      var old = sec.querySelector(':scope > .sec-bg'); if (old) old.remove();
+      sec.classList.remove('has-sec-bg');
+      var b = sbs[k];
+      if (!b || !b.src) return;
+      var box = el('div', 'sec-bg');
+      var im = document.createElement('img'); im.src = photoSrc(b.src); im.alt = ''; im.loading = 'lazy';
+      im.style.objectPosition = '50% 45%';
+      box.appendChild(im);
+      var under = sec.querySelector(':scope > .inv-bg');
+      if (under && under.nextSibling) sec.insertBefore(box, under.nextSibling);
+      else if (under) sec.appendChild(box);
+      else sec.insertBefore(box, sec.firstChild);
+      sec.classList.add('has-sec-bg');
+      sec.style.setProperty('--sec-veil', '0.68');
+    });
 
     /* photos: gallery and the two bands only when the couple has her own */
     var photos = (d.photos || []).filter(function (p) { return p && p.src; });
