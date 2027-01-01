@@ -188,6 +188,7 @@ h1 em{font-style:normal;color:var(--ink)}
 .gal img{width:100%;height:auto;aspect-ratio:390/844;object-fit:cover;background:#1B0409}
 .gal b{display:block;font-size:13px;color:var(--gold2);padding:9px 10px 0}
 .gal em{display:block;font-style:normal;font-size:11px;color:var(--dim2);padding:1px 10px 10px}
+#designs .gal em{color:#9C8B7F}
 .gal-more{text-align:center;margin:20px 0 0}
 .gal-more a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;
   border:1px solid var(--line);color:var(--gold2);font-size:14px}
@@ -306,7 +307,7 @@ footer{border-top:1px solid var(--line2);padding:30px 0 40px;font-size:12.5px;co
   .lead{font-size:16.5px}
   .cta-row{flex-direction:row;justify-content:center;max-width:none}
   .steps{grid-template-columns:repeat(3,1fr)}
-  .gal{grid-template-columns:repeat(5,1fr)}
+  .gal{grid-template-columns:repeat(3,1fr)}
   .occs{grid-template-columns:repeat(4,1fr)}
   .feat{flex-direction:row;align-items:center;gap:34px;padding:40px 0}
   .feat .art{width:300px;height:186px;flex:0 0 auto}
@@ -316,6 +317,11 @@ footer{border-top:1px solid var(--line2);padding:30px 0 40px;font-size:12.5px;co
   .ptable li{font-size:15px}
   .ftr{grid-template-columns:1.6fr 1fr 1fr 1fr}
   .ftr .fbrand{grid-column:auto}
+}
+
+/* ست ألوان في صف واحد على الشاشة الكبيرة */
+@media(min-width:1000px){
+  .gal{grid-template-columns:repeat(6,1fr)}
 }
 @media(min-width:900px){
   .hero{display:grid;grid-template-columns:minmax(0,1fr) 340px;

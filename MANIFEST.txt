@@ -1,0 +1,35 @@
+Our Memories - package v24 (designs routing, duplicate copy, guest info)
+Base: live head (invitation/index.html 105,876 bytes, cover-when gone)
+
+Apply these paths exactly, replacing the file where it exists, adding where it is new:
+
+REPLACED
+  index.html                       hero CTA -> /invitation/; steps card 1 -> «اختاري اللون»;
+                                   #designs rebuilt (one design, six colours, all tiles -> /invitation/);
+                                   FAQ first answer rewritten (no longer repeats the pricing paragraph)
+  faq/index.html                   same new answer to the price question
+  pricing/index.html               unchanged nav; included so the package matches the tree byte for byte
+  terms/index.html                 unchanged nav; included so the package matches the tree byte for byte
+  refund/index.html                unchanged nav; included so the package matches the tree byte for byte
+  privacy/index.html               unchanged nav; included so the package matches the tree byte for byte
+  designs/index.html               library entry (one design, six chips, price line from
+                                   /assets/om/pricing.js, every link -> /invitation/)
+  assets/om/site.css               #designs caption colour; .gal 3 cols >=720, 6 cols >=1000
+  invitation/index.html            GUEST INFO: Gifts row removed (sentiment stays in the GIFT block)
+  sitemap.xml                      /designs/ and /invitation/ added
+
+ADDED
+  assets/om/img/colourways/burgundy-letter.webp
+  assets/om/img/colourways/emerald-palace.webp
+  assets/om/img/colourways/ivory-blush.webp
+  assets/om/img/colourways/midnight-nile.webp
+  assets/om/img/colourways/black-tie.webp
+  assets/om/img/colourways/olive-grove.webp
+
+UNTOUCHED
+  kit/templates/**                 the ten old kit pages stay on disk, now unlinked from the site
+  preview/**                       orphaned draft area, not reachable from any live page
+  nav word                         «التصميمات» kept everywhere, as instructed
+
+Still opening the old kit after this package: /edit/ (frames kit/templates/01-burgundy-gold as the
+editor preview) and /admin/ (internal preview panel). Next package, not this one.
