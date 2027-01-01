@@ -26,7 +26,14 @@
    at .18 of the palette gold on a light room composites at 1.02 - absent, not
    faint. The four light rooms carry a deeper rule gold and the floor that puts
    every rule at 1.4:1 against the darkest surface it sits on; the dark rooms
-   carry the palette gold and a floor of zero, so their rules do not move. */
+   carry the palette gold and a floor of zero, so their rules do not move.
+   --tint-dow-rgb/--a-dow, --a-hall and --a-mark are the secondary text lines -
+   the weekday headers over the calendar, the hall line under the venue, the
+   footer mark. They were tints chosen for a dark room: on a light room the
+   weekday headers measured 1.08 and were not there at all. The five rooms that
+   need it carry their own tint colour and the alpha that clears 4.5 on the
+   surface the line sits on; the five dark rooms define none of them and keep
+   the values they had. */
 html[data-colourway="black-tie"]{
   --room-rgb:28 23 18; --room-deep-rgb:24 20 15; --room-line-rgb:46 42 37; --room-lift-rgb:107 104 101;
   --seal-rgb:85 45 51;
@@ -51,6 +58,7 @@ html[data-colourway="dusty-blue"]{
   --on-room-rgb:47 51 53;
   --orn-rgb:110 84 44; --orn-a:.42;
   --flora-filter:brightness(.72) saturate(1.7) drop-shadow(0 1px 1px rgb(var(--ink-rgb) / .30));
+  --tint-dow-rgb:47 51 53; --a-dow:.88; --a-hall:.89; --a-mark:.82;
   --gold-rule-rgb:138 106 46; --rule-a-min:.47;
   --gold-type-room:#473400; --gold-type-room-rgb:71 52 0;
   --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
@@ -70,6 +78,7 @@ html[data-colourway="ivory-blush"]{
   --on-room-rgb:35 30 28;
   --orn-rgb:110 84 44; --orn-a:.42;
   --flora-filter:brightness(.72) saturate(1.7) drop-shadow(0 1px 1px rgb(var(--ink-rgb) / .30));
+  --tint-dow-rgb:35 30 28; --a-dow:.85; --a-hall:.86; --a-mark:.79;
   --gold-rule-rgb:138 106 46; --rule-a-min:.69;
   --gold-type-room:#332500; --gold-type-room-rgb:51 37 0;
   --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
@@ -79,6 +88,7 @@ html[data-colourway="kraft-wax"]{
   --seal-rgb:90 48 54;
   --on-room-rgb:243 227 207;
   --orn-rgb:240 216 168; --orn-a:.30;
+  --tint-dow-rgb:243 227 207; --a-dow:.75; --a-hall:.74; --a-mark:.91;
   --gold-rule-rgb:201 164 92; --rule-a-min:0;
   --gold-type-room:#F0D8A8; --gold-type-room-rgb:240 216 168;
   --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
@@ -89,6 +99,7 @@ html[data-colourway="marble-gold"]{
   --on-room-rgb:54 53 50;
   --orn-rgb:110 84 44; --orn-a:.42;
   --flora-filter:brightness(.72) saturate(1.7) drop-shadow(0 1px 1px rgb(var(--ink-rgb) / .30));
+  --tint-dow-rgb:54 53 50; --a-dow:.86; --a-hall:.87; --a-mark:.81;
   --gold-rule-rgb:138 106 46; --rule-a-min:.42;
   --gold-type-room:#523C00; --gold-type-room-rgb:82 60 0;
   --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
@@ -117,6 +128,7 @@ html[data-colourway="terracotta-sand"]{
   --on-room-rgb:53 45 36;
   --orn-rgb:110 84 44; --orn-a:.42;
   --flora-filter:brightness(.72) saturate(1.7) drop-shadow(0 1px 1px rgb(var(--ink-rgb) / .30));
+  --tint-dow-rgb:53 45 36; --a-dow:.91; --a-hall:.93; --a-mark:.85;
   --gold-rule-rgb:138 106 46; --rule-a-min:.58;
   --gold-type-room:#3D2D00; --gold-type-room-rgb:61 45 0;
   --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
