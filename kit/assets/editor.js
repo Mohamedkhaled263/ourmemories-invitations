@@ -25,7 +25,8 @@
     { id: '07-sage-ivory', cover: 'curtain', n: 'سيج وعاجي', c: { bg: '#2C3628', bg2: '#4A5A42', surface: '#F3F1E7', surface2: '#FBF9F1', ink: '#26301F', inkSoft: '#626B58', accent: '#8A9A78', accent2: '#DCE5D2' } },
     { id: '08-dusty-blue', cover: 'arch', n: 'أزرق باهت', c: { bg: '#1B2E38', bg2: '#3A5A6B', surface: '#F2F0EA', surface2: '#FBFAF6', ink: '#1F2E36', inkSoft: '#5C6B72', accent: '#9DB4C0', accent2: '#DCE7EC' } },
     { id: '09-marble-gold', cover: 'envelope', n: 'رخام وذهبي', c: { bg: '#1C1A16', bg2: '#3A362E', surface: '#FAF7F0', surface2: '#FFFFFF', ink: '#24211B', inkSoft: '#6B6558', accent: '#B99647', accent2: '#EBDCAE' } },
-    { id: '10-kraft-wax', cover: 'seal', n: 'كرافت وشمع', c: { bg: '#2A2018', bg2: '#4A3A28', surface: '#F1E8D8', surface2: '#F8F1E3', ink: '#33261A', inkSoft: '#6E5A46', accent: '#8E2F2A', accent2: '#C97A66' } }
+    { id: '10-kraft-wax', cover: 'seal', n: 'كرافت وشمع', c: { bg: '#2A2018', bg2: '#4A3A28', surface: '#F1E8D8', surface2: '#F8F1E3', ink: '#33261A', inkSoft: '#6E5A46', accent: '#8E2F2A', accent2: '#C97A66' } },
+    { id: '11-golden-hour', cover: 'envelope', n: 'الساعة الذهبية', c: { bg: '#F3EAD8', bg2: '#E9DDC3', surface: '#FBF6EA', surface2: '#FFFCF4', ink: '#3B2C16', inkSoft: '#6D5A3A', accent: '#B8934A', accent2: '#D9BE7C' } }
   ];
   function tplId() {
     var q = new URLSearchParams(location.search).get('t');

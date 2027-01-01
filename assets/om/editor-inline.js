@@ -18,7 +18,8 @@
     { id: '05-terracotta-sand', slug: 'terracotta-sand', n: 'الطيني' },
     { id: '08-dusty-blue', slug: 'dusty-blue', n: 'المغبّر' },
     { id: '09-marble-gold', slug: 'marble-gold', n: 'الرخام' },
-    { id: '10-kraft-wax', slug: 'kraft-wax', n: 'الكرافت' }
+    { id: '10-kraft-wax', slug: 'kraft-wax', n: 'الكرافت' },
+    { id: '11-golden-hour', slug: 'golden-hour', n: 'الساعة الذهبية' }
   ];
 
   function setSaved(t) {
