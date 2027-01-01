@@ -175,8 +175,8 @@ main li b,
 
 .body-dove{position:absolute;z-index:4;width:106px;pointer-events:none;opacity:.95;
   filter:drop-shadow(0 6px 10px rgb(var(--black-rgb) / .16))}
-.body-dove-a{right:-8px;top:16px;transform:rotate(-6deg)}
-.body-dove-b{left:-10px;top:26px;transform:scaleX(-1) rotate(4deg);width:90px}
+.body-dove-a{right:8px;top:16px;transform:rotate(-6deg)}
+.body-dove-b{left:8px;top:26px;transform:scaleX(-1) rotate(4deg);width:90px}
 .gal{position:relative}
 
 /* content sits inside the lace frame, as the reference does */
