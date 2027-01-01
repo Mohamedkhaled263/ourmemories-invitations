@@ -1331,6 +1331,13 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
       else { tn.hidden = true; }
     }
     rsvpBox.classList.add('is-done');
+    if (ORDER) {
+      try {
+        localStorage.setItem('om-rsvp:' + ORDER, JSON.stringify({
+          name: row.guest_name, guests: n, attending: !!row.attending, message: row.message || null
+        }));
+      } catch (e) { }
+    }
   }
 
   /* ---------- gifts: a gift the guest taps, then the couple's InstaPay ---------- */
@@ -1384,11 +1391,20 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
           ? 'استنفدنا الحد المسموح من الردود (' + ar(cap) + ' ردود).'
           : 'الردود مقفولة دلوقتي.';
         showPaused(why + ' لو محتاج تسجل ردك أو تعدّله كلّمنا على ' + SUPPORT_AR + '.');
+        return;
+      }
+      /* ردّ الضيف محفوظ على الجهاز ده: منسألوش تاني ومنكتبش رد تاني بالغلط */
+      var mine = null;
+      try { mine = JSON.parse(localStorage.getItem('om-rsvp:' + ORDER) || 'null'); } catch (e) { mine = null; }
+      if (mine && mine.name) {
+        showThanks({ guest_name: mine.name, guests: mine.guests || 0,
+                     attending: !!mine.attending, message: mine.message || null });
       }
     }).catch(function () { /* leave the form usable if the check itself fails */ });
   }
 
   document.getElementById('send').addEventListener('click', function () {
+    if (rsvpBox && rsvpBox.classList.contains('is-done')) return;   /* ردّه اتسجل خلاص */
     var btn = this;
     var msg = document.getElementById('rsvp-msg');
     var name = (document.getElementById('gn').value || '').trim();
