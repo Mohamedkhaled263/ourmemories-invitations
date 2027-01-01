@@ -40,6 +40,23 @@
    not read on a light one - .72 of the room's ink on terracotta is 3.2 - so the
    four light rooms carry the floor that lifts every one of them to 4.5, and
    kraft carries .78. The five dark rooms carry 0, so nothing changes there. */
+:root{
+  /* The default room - burgundy - has no data-colourway, so none of the tables below apply to it.
+     Every property this pass introduced is therefore declared here as well, at the value the
+     default room had before the pass, so that max(own alpha, 0) is the own alpha and nothing
+     changes on the one room that is not in the list. A property that exists only inside the
+     colourway blocks is invalid at computed-value time on the default room, which silently drops
+     the whole declaration and hands the text its inherited colour. */
+  --gold-type-room:#C9A45C; --gold-type-room-rgb:201 164 92;
+  --gold-rule-rgb:201 164 92;
+  --rule-a-min:0;
+  --tint-dow-rgb:217 195 180;
+  --tint-hall-rgb:217 195 180;
+  --a-dow:.55;
+  --a-hall:.7;
+  --a-mark:.55;
+  --a-text:0;
+}
 html[data-colourway="black-tie"]{
   --room-rgb:28 23 18; --room-deep-rgb:24 20 15; --room-line-rgb:46 42 37; --room-lift-rgb:107 104 101;
   --seal-rgb:85 45 51;
@@ -69,6 +86,7 @@ html[data-colourway="dusty-blue"]{
   --orn-rgb:110 84 44; --orn-a:.42;
   --flora-filter:brightness(.72) saturate(1.7) drop-shadow(0 1px 1px rgb(var(--ink-rgb) / .30));
   --a-text:.93;
+  --tint-hall-rgb:47 51 53;
   --tint-dow-rgb:47 51 53; --a-dow:.93; --a-hall:.93; --a-mark:.93;
   --gold-rule-rgb:138 106 46; --rule-a-min:.47;
   --gold-type-room:#473400; --gold-type-room-rgb:71 52 0;
@@ -92,6 +110,7 @@ html[data-colourway="ivory-blush"]{
   --orn-rgb:110 84 44; --orn-a:.42;
   --flora-filter:brightness(.72) saturate(1.7) drop-shadow(0 1px 1px rgb(var(--ink-rgb) / .30));
   --a-text:.91;
+  --tint-hall-rgb:35 30 28;
   --tint-dow-rgb:35 30 28; --a-dow:.91; --a-hall:.91; --a-mark:.91;
   --gold-rule-rgb:138 106 46; --rule-a-min:.69;
   --gold-type-room:#332500; --gold-type-room-rgb:51 37 0;
@@ -103,6 +122,7 @@ html[data-colourway="kraft-wax"]{
   --on-room-rgb:243 227 207;
   --orn-rgb:240 216 168; --orn-a:.30;
   --a-text:.93;
+  --tint-hall-rgb:243 227 207;
   --tint-dow-rgb:243 227 207; --a-dow:.78; --a-hall:.78; --a-mark:.91;
   --gold-rule-rgb:201 164 92; --rule-a-min:0;
   --gold-type-room:#F0D8A8; --gold-type-room-rgb:240 216 168;
@@ -115,6 +135,7 @@ html[data-colourway="marble-gold"]{
   --orn-rgb:110 84 44; --orn-a:.42;
   --flora-filter:brightness(.72) saturate(1.7) drop-shadow(0 1px 1px rgb(var(--ink-rgb) / .30));
   --a-text:.91;
+  --tint-hall-rgb:54 53 50;
   --tint-dow-rgb:54 53 50; --a-dow:.91; --a-hall:.91; --a-mark:.91;
   --gold-rule-rgb:138 106 46; --rule-a-min:.42;
   --gold-type-room:#523C00; --gold-type-room-rgb:82 60 0;
@@ -149,6 +170,7 @@ html[data-colourway="terracotta-sand"]{
   --orn-rgb:110 84 44; --orn-a:.42;
   --flora-filter:brightness(.72) saturate(1.7) drop-shadow(0 1px 1px rgb(var(--ink-rgb) / .30));
   --a-text:.99;
+  --tint-hall-rgb:53 45 36;
   --tint-dow-rgb:53 45 36; --a-dow:.99; --a-hall:.99; --a-mark:.99;
   --gold-rule-rgb:138 106 46; --rule-a-min:.58;
   --gold-type-room:#3D2D00; --gold-type-room-rgb:61 45 0;
