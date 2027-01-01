@@ -21,7 +21,7 @@
   function siteBase() {
     return location.origin + location.pathname.replace(/edit\/[^/]*$/, '');
   }
-  function shortLink(slug) { return siteBase() + 'i/?s=' + slug; }
+  function shortLink(q) { return siteBase() + 'i/' + q; }
 
   /* ---------- الحساب: نفس مكتبة الموقع ونفس التخزين، فالحساب واحد ---------- */
   function loadScript(src) {
@@ -107,7 +107,11 @@
         }
         return again.then(function () {
           return SB.rpc('om_inv_publish', { p_slug: out.slug, p_on: true })
-            .then(function (p) { return { slug: out.slug, published: !p.error }; });
+            .then(function (p) {
+              var d = p.error ? {} : (p.data || {});
+              return { slug: out.slug, published: !p.error,
+                       order_id: d.order_id || null, reason: d.reason || null };
+            });
         });
       });
   }
@@ -191,7 +195,7 @@
     }
 
     function showLink(r) {
-      var url = shortLink(r.slug);
+      var url = r.order_id ? shortLink('?o=' + r.order_id) : shortLink('?s=' + r.slug);
       ta.value = url;                      /* زرار واتساب بياخد اللينك من هنا */
       var ta2 = document.querySelector('#ed-body textarea.ed-link[readonly] + textarea, #ed-body textarea.ed-link');
       var boxes = document.querySelectorAll('#ed-body textarea.ed-link');
@@ -213,7 +217,12 @@
       mine.href = BASE + 'my/';
       row.appendChild(cp); row.appendChild(mine);
       wrap.appendChild(row);
-      wrap.appendChild(note('اللينك شغال لأي حد معاه. تقدري توقفيه في أي وقت من «دعواتي».'));
+      if (r.order_id) {
+        wrap.appendChild(note('اللينك شغال لأي حد معاه، وردود ضيوفك بتتجمع عليه. تقدري توقفيه في أي وقت من «دعواتي».'));
+      } else {
+        wrap.appendChild(note('الدعوة اتحفظت واتنشرت، بس الردود لسه مش شغالة: محتاجين رقم موبايل على حسابك. ' +
+          'ضيفيه من <a href="' + BASE + 'my/">حسابك</a> وبعدين احفظي تاني.'));
+      }
     }
 
     render();

@@ -126,7 +126,7 @@
         });
       };
       act('link').onclick = function () {
-        var url = base() + 'i/?s=' + slug;
+        var url = base() + 'i/' + (rec.order_id ? '?o=' + rec.order_id : '?s=' + slug);
         if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast('اللينك اتنسخ'); }, function () { toast(url); });
         else toast(url);
       };
