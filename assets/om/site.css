@@ -307,7 +307,7 @@ footer{border-top:1px solid var(--line2);padding:30px 0 40px;font-size:12.5px;co
   .lead{font-size:16.5px}
   .cta-row{flex-direction:row;justify-content:center;max-width:none}
   .steps{grid-template-columns:repeat(3,1fr)}
-  .gal{grid-template-columns:repeat(3,1fr)}
+  .gal{grid-template-columns:repeat(5,1fr)}
   .occs{grid-template-columns:repeat(4,1fr)}
   .feat{flex-direction:row;align-items:center;gap:34px;padding:40px 0}
   .feat .art{width:300px;height:186px;flex:0 0 auto}
@@ -321,7 +321,7 @@ footer{border-top:1px solid var(--line2);padding:30px 0 40px;font-size:12.5px;co
 
 /* ست ألوان في صف واحد على الشاشة الكبيرة */
 @media(min-width:1000px){
-  .gal{grid-template-columns:repeat(6,1fr)}
+  .gal{grid-template-columns:repeat(5,1fr)}
 }
 @media(min-width:900px){
   .hero{display:grid;grid-template-columns:minmax(0,1fr) 340px;
