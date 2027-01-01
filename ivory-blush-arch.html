@@ -387,6 +387,8 @@
     color:rgb(var(--on-room-rgb) / .9)}
   footer .k{margin-bottom:var(--om-3)}
   .wl-names{font-family:var(--om-latin);font-size:19px;color:var(--om-cream-100);margin:0 0 var(--om-5)}
+  .wl-contact{font-family:var(--om-latin);font-size:12px;letter-spacing:.08em;margin:-8px 0 var(--om-5);color:rgb(var(--on-room-rgb) / .78)}
+  .wl-contact a{color:inherit;text-decoration:none;border-bottom:1px solid rgb(var(--gold-rgb) / .55);padding-bottom:2px;direction:ltr;display:inline-block}
 
   /* rsvp */
   .rsvp{background:var(--paper);background-size:cover;color:var(--om-ink-900);
@@ -1192,9 +1194,10 @@
     </div>
   </section>
 
-  <footer>
+  <footer data-contact="rsvp@example.invalid">
     <p class="k">With Love</p>
     <p class="wl-names">Ahmed &amp; Sara</p>
+    <p class="wl-contact" hidden></p>
     <button class="replay" id="replay" type="button">Re-open Envelope</button>
     <span class="mark">OUR MEMORIES</span>
   </footer>
@@ -1298,6 +1301,15 @@
       ini.forEach(function (ch) { var i = document.createElement('i'); i.textContent = ch; n.appendChild(i); });
     });
     set('.lc-names', arFull);
+    /* the couple's contact email: the closing line shows only when they gave one */
+    (function () {
+      var f = document.querySelector('footer'), el = document.querySelector('.wl-contact');
+      if (!f || !el) return;
+      var addr = (f.getAttribute('data-contact') || '').trim();
+      if (!addr) return;
+      var a = document.createElement('a'); a.href = 'mailto:' + addr; a.textContent = addr; a.dir = 'ltr';
+      el.appendChild(a); el.hidden = false;
+    })();
     document.title = arFull + ' — دعوة الفرح';
     var envEl = document.querySelector('.env');
     if (envEl) envEl.setAttribute('aria-label', 'ظرف كبير عليه شمع بختم ' + arFull);

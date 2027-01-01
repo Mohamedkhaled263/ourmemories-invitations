@@ -382,6 +382,12 @@
     thanks.innerHTML = '<div class="inv-tt">' + esc(c.thanksTitleAr) + '</div>' +
       '<div class="inv-ts" id="inv-thanks-text"></div>';
     sec.appendChild(thanks);
+    var ce = d.couple && String(d.couple.contactEmail || '').trim();
+    if (ce) {
+      var ceEl = el('div', 'inv-foot-contact');
+      var ceA = document.createElement('a'); ceA.href = 'mailto:' + ce; ceA.textContent = ce; ceA.dir = 'ltr';
+      ceEl.appendChild(ceA); sec.appendChild(ceEl);
+    }
     sec.appendChild(el('div', 'inv-foot', esc(c.brandAr)));
     root.appendChild(sec);
 

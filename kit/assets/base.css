@@ -146,6 +146,9 @@ body{background:var(--inv-bg);color:var(--inv-surface);font-family:var(--inv-ser
 .inv-thanks .inv-ts{font-size:14px;line-height:1.95;opacity:.85}
 .inv-foot{position:absolute;bottom:26px;left:0;right:0;text-align:center;font-family:var(--inv-latin);
   font-size:10.5px;letter-spacing:.26em;opacity:.45}
+.inv-foot-contact{position:absolute;bottom:52px;left:0;right:0;text-align:center;font-family:var(--inv-latin);
+  font-size:12px;letter-spacing:.06em;opacity:.8}
+.inv-foot-contact a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor}
 
 /* music */
 .inv-music{position:fixed;top:24px;left:24px;z-index:40;display:inline-flex;align-items:center;gap:7px;

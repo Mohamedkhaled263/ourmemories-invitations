@@ -9,7 +9,8 @@
       "ar": "سارة",
       "en": "Sara"
     },
-    "monogram": "A&S"
+    "monogram": "A&S",
+    "contactEmail": "rsvp@example.invalid"
   },
   "event": {
     "type": "wedding",

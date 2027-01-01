@@ -998,6 +998,11 @@
         g.appendChild(field('رسالة الشكر', 'copy.thanksYesAr', { area: true }));
         g.appendChild(field('رسالة الاعتذار', 'copy.thanksNoAr', { area: true }));
         g.appendChild(field('رقم واتساب للتأكيد (اختياري)', 'rsvp.whatsapp', { ltr: true, ph: '201012345678' }));
+        g.appendChild(field('إيميل التواصل للضيوف (اختياري)', 'couple.contactEmail', { ltr: true, ph: 'name@example.com' }));
+        var ce = document.createElement('p');
+        ce.className = 'ed-note';
+        ce.textContent = 'لو كتبتيه، بيظهر سطر تواصل صغير في آخر الدعوة تحت الأسماء. لو سبتيه فاضي، السطر مش بيظهر خالص.';
+        g.appendChild(ce);
         g.appendChild(field('أقصى عدد أفراد', 'rsvp.maxGuests', { type: 'number' }));
       }
     }

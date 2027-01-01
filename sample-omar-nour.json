@@ -9,7 +9,8 @@
       "ar": "نور",
       "en": "Nour"
     },
-    "monogram": "O&N"
+    "monogram": "O&N",
+    "contactEmail": "rsvp@example.invalid"
   },
   "event": {
     "type": "engagement",
