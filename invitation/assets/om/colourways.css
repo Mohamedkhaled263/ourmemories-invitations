@@ -14,12 +14,19 @@
    Each block sets the colour form (--room, --room-deep, --room-line) alongside
    the -rgb triples: theme.css declares both forms at :root, and only the triple
    is overridden here, so a block that set just the triple left the body
-   background gradient and the gallery figure painting burgundy on all ten. */
+   background gradient and the gallery figure painting burgundy on all ten.
+   --gold-type-room is the gold for type that sits on the room itself. The pale
+   gold (201 164 92) is right on a dark room and invisible on a light one: on
+   marble it measured 1.39 against the room. Each block therefore carries the
+   palest gold, at the palette's own hue, that still clears 4.5 on that room. On
+   a dark room that is the palette gold itself, so nothing changes there.
+   --gold-type (theme.css) stays the gold for type on the cream paper. */
 html[data-colourway="black-tie"]{
   --room-rgb:28 23 18; --room-deep-rgb:24 20 15; --room-line-rgb:46 42 37; --room-lift-rgb:107 104 101;
   --seal-rgb:85 45 51;
   --on-room-rgb:243 227 207;
   --orn-rgb:240 216 168; --orn-a:.17;
+  --gold-type-room:#C9A45C; --gold-type-room-rgb:201 164 92;
   --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
 }
 html[data-colourway="burgundy-letter"]{
@@ -27,6 +34,7 @@ html[data-colourway="burgundy-letter"]{
   --seal-rgb:87 43 50;
   --on-room-rgb:243 227 207;
   --orn-rgb:240 216 168; --orn-a:.17;
+  --gold-type-room:#C9A45C; --gold-type-room-rgb:201 164 92;
   --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
 }
 html[data-colourway="dusty-blue"]{
@@ -35,6 +43,7 @@ html[data-colourway="dusty-blue"]{
   --on-room-rgb:47 51 53;
   --orn-rgb:110 84 44; --orn-a:.42;
   --flora-filter:brightness(.72) saturate(1.7) drop-shadow(0 1px 1px rgb(var(--ink-rgb) / .30));
+  --gold-type-room:#473400; --gold-type-room-rgb:71 52 0;
   --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
 }
 html[data-colourway="emerald-palace"]{
@@ -42,6 +51,7 @@ html[data-colourway="emerald-palace"]{
   --seal-rgb:85 46 51;
   --on-room-rgb:243 227 207;
   --orn-rgb:240 216 168; --orn-a:.17;
+  --gold-type-room:#C9A45C; --gold-type-room-rgb:201 164 92;
   --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
 }
 html[data-colourway="ivory-blush"]{
@@ -50,6 +60,7 @@ html[data-colourway="ivory-blush"]{
   --on-room-rgb:35 30 28;
   --orn-rgb:110 84 44; --orn-a:.42;
   --flora-filter:brightness(.72) saturate(1.7) drop-shadow(0 1px 1px rgb(var(--ink-rgb) / .30));
+  --gold-type-room:#332500; --gold-type-room-rgb:51 37 0;
   --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
 }
 html[data-colourway="kraft-wax"]{
@@ -57,6 +68,7 @@ html[data-colourway="kraft-wax"]{
   --seal-rgb:90 48 54;
   --on-room-rgb:243 227 207;
   --orn-rgb:240 216 168; --orn-a:.30;
+  --gold-type-room:#F0D8A8; --gold-type-room-rgb:240 216 168;
   --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
 }
 html[data-colourway="marble-gold"]{
@@ -65,6 +77,7 @@ html[data-colourway="marble-gold"]{
   --on-room-rgb:54 53 50;
   --orn-rgb:110 84 44; --orn-a:.42;
   --flora-filter:brightness(.72) saturate(1.7) drop-shadow(0 1px 1px rgb(var(--ink-rgb) / .30));
+  --gold-type-room:#523C00; --gold-type-room-rgb:82 60 0;
   --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
 }
 html[data-colourway="midnight-nile"]{
@@ -72,6 +85,7 @@ html[data-colourway="midnight-nile"]{
   --seal-rgb:85 45 55;
   --on-room-rgb:243 227 207;
   --orn-rgb:240 216 168; --orn-a:.17;
+  --gold-type-room:#C9A45C; --gold-type-room-rgb:201 164 92;
   --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
 }
 html[data-colourway="olive-grove"]{
@@ -79,6 +93,7 @@ html[data-colourway="olive-grove"]{
   --seal-rgb:85 48 51;
   --on-room-rgb:243 227 207;
   --orn-rgb:240 216 168; --orn-a:.17;
+  --gold-type-room:#C9A45C; --gold-type-room-rgb:201 164 92;
   --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
 }
 html[data-colourway="terracotta-sand"]{
@@ -87,5 +102,6 @@ html[data-colourway="terracotta-sand"]{
   --on-room-rgb:53 45 36;
   --orn-rgb:110 84 44; --orn-a:.42;
   --flora-filter:brightness(.72) saturate(1.7) drop-shadow(0 1px 1px rgb(var(--ink-rgb) / .30));
+  --gold-type-room:#3D2D00; --gold-type-room-rgb:61 45 0;
   --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
 }
