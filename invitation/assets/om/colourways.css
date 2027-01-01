@@ -293,8 +293,8 @@ html[data-colourway="golden-hour"] .gate--curtain .seal::before{display:none}
 html[data-colourway="golden-hour"] .gate--curtain .seal-h{background:none}
 html[data-colourway="golden-hour"] .gate--curtain .seal-h svg{display:block}
 html[data-colourway="golden-hour"] .gate--curtain .seal-mono{
-  color:#5A4318;text-shadow:0 1px 0 rgba(255,247,214,.5);font:600 34px/1 var(--om-latin);font-style:italic}
-html[data-colourway="golden-hour"] .gate--curtain .g-kind,
+  color:#5A4318;text-shadow:0 1px 0 rgba(255,247,214,.5);font:700 30px/1 var(--om-calligraphy);font-style:normal}
+html[data-colourway="golden-hour"] .gate--curtain .g-kind{display:block;font:400 12px/1.9 var(--om-body);letter-spacing:.18em;color:#6D5A3A}
 html[data-colourway="golden-hour"] .gate--curtain .g-names-en{display:none}
 html[data-colourway="golden-hour"] .gate--curtain .g-names{font:400 27px/1.45 var(--om-calligraphy);color:#3B2C16}
 html[data-colourway="golden-hour"] .gate--curtain .g-when{font:400 12px/1.9 var(--om-latin);letter-spacing:.18em;color:#6D5A3A}
