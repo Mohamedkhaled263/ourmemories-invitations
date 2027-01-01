@@ -1190,7 +1190,7 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
       ini.forEach(function (ch) { var i = document.createElement('i'); i.textContent = ch; n.appendChild(i); });
     });
     set('.lc-names', arFull);
-    document.title = arFull + ' — دعوة الفرح';
+    if (!/[?&](s|o)=/.test(location.search)) document.title = arFull + ' — دعوة الفرح';
     var envEl = document.querySelector('.env');
     if (envEl) envEl.setAttribute('aria-label', 'ظرف كبير عليه شمع بختم ' + arFull);
     set('.invite .big', 'بكل حب، أهل ' + arFull + ' بيعزموكم على فرحهم. وجودكم هيفرق معانا، واليوم مش هيكمل من غيركم.');
@@ -1339,14 +1339,24 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
     n.textContent = DEMO_NOTE;
     n.hidden = false;
   }
+  var THANKS_ROW = null;
+  function thanksText(row) {
+    var n = row.guests || 0;
+    var whenAr = (window.OM_PUB && OM_PUB.doc && OM_PUB.doc.event && OM_PUB.doc.event.dateAr) || '';
+    return row.attending
+      ? 'فرحنا إنكم معانا يا ' + row.guest_name + '. سجلنا ' + ar(n) + (n === 1 ? ' مكان' : ' أماكن') + ' باسمكم' + (whenAr ? '، ومستنيينكم ' + whenAr : '') + '.'
+      : 'زعلنا إنكم مش هتقدروا يا ' + row.guest_name + '. هنبعتلكم صور اليوم.';
+  }
+  function refreshThanks() {
+    var m = document.getElementById('thanks-msg');
+    if (m && THANKS_ROW) m.textContent = thanksText(THANKS_ROW);
+  }
   function showThanks(row) {
     /* an invitation that says it is paused must never also thank anyone */
     if (rsvpBox && rsvpBox.classList.contains('is-paused')) return;
     var n = row.guests || 0;
-    var whenAr = (window.OM_PUB && OM_PUB.doc && OM_PUB.doc.event && OM_PUB.doc.event.dateAr) || 'يوم ٢١';
-    document.getElementById('thanks-msg').textContent = row.attending
-      ? 'فرحنا إنكم معانا يا ' + row.guest_name + '. سجلنا ' + ar(n) + (n === 1 ? ' مكان' : ' أماكن') + ' باسمكم، ومستنيينكم ' + whenAr + '.'
-      : 'زعلنا إنكم مش هتقدروا يا ' + row.guest_name + '. هنبعتلكم صور اليوم.';
+    THANKS_ROW = row;
+    document.getElementById('thanks-msg').textContent = thanksText(row);
     var tn = document.getElementById('thanks-note');
     if (tn) {
       if (row.message) { tn.textContent = 'رسالتك وصلت للعروسين.'; tn.hidden = false; }
@@ -1939,6 +1949,11 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
       n.innerHTML = '';
       initials.forEach(function (ch) { var i = document.createElement('i'); i.textContent = ch; n.appendChild(i); });
     });
+
+    /* the tab title names the couple, and a document with no names gets a title
+       that names nobody rather than the page's own sample */
+    document.title = arFull ? (arFull + ' — دعوة الفرح') : 'دعوة فرح';
+    refreshThanks();
 
     /* colourway: the document's own, else the template she chose mapped to its room */
     var cw = (d.theme && d.theme.colourway) || COLOURWAY_BY_TPL[d.template] || '';
