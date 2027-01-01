@@ -369,11 +369,13 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
   .gift-handle{font-family:var(--om-ui);font-size:17px;color:rgb(var(--on-room-rgb));margin:0 0 12px;word-break:break-all}
   .gift-copy{font-family:var(--om-body);font-size:13px;color:rgb(var(--on-room-rgb));background:rgb(var(--gold-rgb) / .16);
     border:1px solid rgb(var(--gold-rule-rgb) / max(.55, var(--rule-a-min)));border-radius:2px;padding:9px 16px;cursor:pointer}
-  .paused{display:none;text-align:center;padding:var(--om-5) 0 0;border-top:1px solid rgb(var(--gold-rule-rgb) / max(.5, var(--rule-a-min)))}
-  .paused b{display:block;font-family:var(--om-display);font-size:24px;margin-bottom:8px;color:var(--om-wine-900)}
-  .paused span{font-family:var(--om-body);font-size:14px;color:var(--om-ink-600);line-height:1.9}
+  .paused,.nopay{display:none;text-align:center;padding:var(--om-5) 0 0;border-top:1px solid rgb(var(--gold-rule-rgb) / max(.5, var(--rule-a-min)))}
+  .paused b,.nopay b{display:block;font-family:var(--om-display);font-size:24px;margin-bottom:8px;color:var(--om-wine-900)}
+  .paused span,.nopay span{font-family:var(--om-body);font-size:14px;color:var(--om-ink-600);line-height:1.9}
   .rsvp.is-paused .pick,.rsvp.is-paused .field,.rsvp.is-paused .send,.rsvp.is-paused p.ask,.rsvp.is-paused .om-cap{display:none}
   .rsvp.is-paused .paused{display:block}
+  .rsvp.is-nopay .pick,.rsvp.is-nopay .field,.rsvp.is-nopay .send,.rsvp.is-nopay p.ask,.rsvp.is-nopay .om-cap{display:none}
+  .rsvp.is-nopay .nopay{display:block}
   .send[disabled]{opacity:.65}
   /* SEND RSVP: caps on a hairline, the way the gate button reads, not a solid block */
   .send{width:100%;min-height:52px;margin-top:var(--om-4);border:0;border-radius:0;position:relative;
@@ -1010,6 +1012,10 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
         <b>الدعوة متوقفة دلوقتي</b>
         <span id="paused-msg"></span>
       </div>
+      <div class="nopay" id="nopay" hidden>
+        <b>الرد مش متاح من اللينك ده</b>
+        <span id="nopay-msg">الدعوة دي اتفتحت من لينك نشر من غير طلب، فمفيش مكان يتسجل فيه رد. لو عايز تسجل حضورك، اطلب من العروسين يبعتولك لينك الدعوة من حسابهم.</span>
+      </div>
       <div class="thanks" id="thanks">
         <b>وصلنا ردّك</b>
         <span id="thanks-msg"></span>
@@ -1019,7 +1025,7 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
   </section>
 
   <!-- GIFTS: drawn only when the couple left an InstaPay handle -->
-  <section class="gifts" id="gifts" data-instapay="ahmed.sara@instapay" hidden>
+  <section class="gifts" id="gifts" data-instapay="" hidden>
     <div class="wrap">
       <p class="k">Gift</p>
       <p class="ask">وجودكم هو الهدية.</p>
@@ -1042,7 +1048,7 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
     </div>
   </section>
 
-  <footer data-contact="rsvp@example.invalid">
+  <footer data-contact="">
     <p class="k">With Love</p>
     <p class="wl-names">Ahmed &amp; Sara</p>
     <p class="wl-contact" hidden></p>
@@ -1052,24 +1058,35 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
   </div><!-- /PART 3 -->
 </main>
 
+<script src="assets/published.js"></script>
 <script>
-  /* ---------- the calendar: May 2027, the 21st marked ---------- */
+  /* ---------- the calendar: the couple's month, their day marked ---------- */
   (function () {
-    var year = 2027, month = 4;              // May (0-based)
-    var first = new Date(year, month, 1).getDay();   // 0 = Sunday
-    var days = new Date(year, month + 1, 0).getDate();
-    var out = '';
-    for (var i = 0; i < first; i++) out += '<span class="out"></span>';
-    var ar = function (n) { return String(n).replace(/[0-9]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'[+c]; }); };
-    for (var d = 1; d <= days; d++) out += '<span class="' + (d === 21 ? 'day' : '') + '">' + ar(d) + '</span>';
-    document.getElementById('days').innerHTML = out;
+    function when() {
+      var iso = (window.OM_PUB && OM_PUB.doc && OM_PUB.doc.event && OM_PUB.doc.event.dateISO) || '';
+      var t = iso ? new Date(iso) : null;
+      return (t && !isNaN(t)) ? t : new Date(2027, 4, 21);   // fallback: the sample date
+    }
+    function draw() {
+      var t = when(), year = t.getFullYear(), month = t.getMonth(), mark = t.getDate();
+      var first = new Date(year, month, 1).getDay();   // 0 = Sunday
+      var days = new Date(year, month + 1, 0).getDate();
+      var out = '';
+      for (var i = 0; i < first; i++) out += '<span class="out"></span>';
+      var ar = function (n) { return String(n).replace(/[0-9]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'[+c]; }); };
+      for (var d = 1; d <= days; d++) out += '<span class="' + (d === mark ? 'day' : '') + '">' + ar(d) + '</span>';
+      document.getElementById('days').innerHTML = out;
+    }
+    draw();
+    if (window.OM_PUB && OM_PUB.ready) OM_PUB.ready.then(draw);
   })();
 
   /* ---------- countdown to the evening ---------- */
   (function () {
     /* 21 May 2027 is EEST (UTC+3): Egypt's DST runs from the last Friday in April
        to the last Thursday in October. 19:00 Cairo = 16:00Z. */
-    var target = new Date('2027-05-21T19:00:00+03:00').getTime();
+    var target = (window.OM_PUB && OM_PUB.targetMs && OM_PUB.targetMs()) ||
+                 new Date('2027-05-21T19:00:00+03:00').getTime();
     var ar = function (n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); };
     function tick() {
       var t = Math.max(0, target - Date.now());
@@ -1080,6 +1097,10 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
       document.getElementById('cd-m').textContent = ar(m);
     }
     tick(); setInterval(tick, 15000);
+    if (window.OM_PUB && OM_PUB.ready) OM_PUB.ready.then(function () {
+      var t2 = OM_PUB.targetMs && OM_PUB.targetMs();
+      if (t2) { target = t2; tick(); }
+    });
   })();
 
   /* ---------- opening: the envelope goes, the invitation arrives, music starts ---------- */
@@ -1139,7 +1160,7 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
      the palette it has always used - a real guest's order link is unchanged. */
   (function () {
     var COLOURWAYS = ['burgundy-letter','black-tie','emerald-palace','midnight-nile','olive-grove',
-                      'kraft-wax','ivory-blush','terracotta-sand','dusty-blue','marble-gold'];
+                      'kraft-wax','ivory-blush','terracotta-sand','dusty-blue','marble-gold','golden-hour'];
     var c = (location.search.match(/[?&]c=([a-z-]+)/) || [])[1];
     if (c && COLOURWAYS.indexOf(c) > -1) document.documentElement.setAttribute('data-colourway', c);
   })();
@@ -1322,8 +1343,9 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
     /* an invitation that says it is paused must never also thank anyone */
     if (rsvpBox && rsvpBox.classList.contains('is-paused')) return;
     var n = row.guests || 0;
+    var whenAr = (window.OM_PUB && OM_PUB.doc && OM_PUB.doc.event && OM_PUB.doc.event.dateAr) || 'يوم ٢١';
     document.getElementById('thanks-msg').textContent = row.attending
-      ? 'فرحنا إنكم معانا يا ' + row.guest_name + '. سجلنا ' + ar(n) + (n === 1 ? ' مكان' : ' أماكن') + ' باسمكم، ومستنيينكم يوم ٢١.'
+      ? 'فرحنا إنكم معانا يا ' + row.guest_name + '. سجلنا ' + ar(n) + (n === 1 ? ' مكان' : ' أماكن') + ' باسمكم، ومستنيينكم ' + whenAr + '.'
       : 'زعلنا إنكم مش هتقدروا يا ' + row.guest_name + '. هنبعتلكم صور اليوم.';
     var tn = document.getElementById('thanks-note');
     if (tn) {
@@ -1849,6 +1871,224 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
     if (g.classList.contains('is-opening')) return;
     var o = document.getElementById('open');
     if (o) o.click();
+  });
+})();
+</script>
+
+<script>
+/* ---------- a published invitation: every value comes from the couple's own document ----------
+   The hard rule on this page: nothing that belongs to the sample stands in for a value the
+   document does not carry. If there is no schedule, no story, no gift handle, no deadline,
+   no photos, that block is not rendered at all. */
+(function () {
+  'use strict';
+  var PUB = window.OM_PUB;
+  if (!PUB || !PUB.ready) return;
+
+  var qs = new URLSearchParams(location.search);
+  var HAS_S = !!qs.get('s');
+  var ORDER = (function () {
+    var o = qs.get('o');
+    return o && /^[0-9a-fA-F-]{36}$/.test(o) ? o : null;
+  })();
+
+  var AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  function arNum(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function hide(el) { if (!el) return; el.hidden = true; el.style.display = 'none'; }
+  function clear(el) { while (el && el.firstChild) el.removeChild(el.firstChild); }
+  function el(tag, cls) { var n = document.createElement(tag); if (cls) n.className = cls; return n; }
+  function photoSrc(src) {
+    if (!src) return '';
+    if (/^(https?:|data:|\/\/)/.test(src)) return src;
+    if (src.indexOf('photos/') === 0) return '../kit/' + src;
+    return src;
+  }
+  var COLOURWAY_BY_TPL = {
+    '01-burgundy-gold': 'burgundy-letter', '02-ivory-rose': 'ivory-blush', '03-emerald-gold': 'emerald-palace',
+    '04-midnight-silver': 'midnight-nile', '05-terracotta-sand': 'terracotta-sand', '06-noir-gold': 'black-tie',
+    '07-sage-ivory': 'olive-grove', '08-dusty-blue': 'dusty-blue', '09-marble-gold': 'marble-gold',
+    '10-kraft-wax': 'kraft-wax', '11-golden-hour': 'golden-hour'
+  };
+  var ALLOWED_CW = ['burgundy-letter', 'black-tie', 'emerald-palace', 'midnight-nile', 'olive-grove',
+    'kraft-wax', 'ivory-blush', 'terracotta-sand', 'dusty-blue', 'marble-gold', 'golden-hour'];
+
+  function bind(d) {
+    if (!d) return;
+    var ev = d.event || {}, ven = d.venue || {}, cp = d.copy || {};
+    var c = d.couple || {};
+    var gAr = (c.groom && c.groom.ar) || '', bAr = (c.bride && c.bride.ar) || '';
+
+    /* names: the document's own; a name it does not carry is not left showing the sample's */
+    var enA = (c.groom && c.groom.en) || '', enB = (c.bride && c.bride.en) || '';
+    if (!(enA && enB)) {
+      Array.prototype.forEach.call(document.querySelectorAll('.g-names-en,.latin,.wl-names'), hide);
+    }
+    if (!(gAr && bAr)) {
+      Array.prototype.forEach.call(document.querySelectorAll('.names h1,.g-names,.lc-names'), hide);
+    }
+
+    /* colourway: the document's own, else the template she chose mapped to its room */
+    var cw = (d.theme && d.theme.colourway) || COLOURWAY_BY_TPL[d.template] || '';
+    if (ALLOWED_CW.indexOf(cw) > -1) document.documentElement.setAttribute('data-colourway', cw);
+
+    /* the gate's kind line, only if the document names one */
+    var kind = document.querySelector('.g-kind');
+    if (kind) { if (ev.invitationTypeAr) kind.textContent = ev.invitationTypeAr; else hide(kind); }
+
+    /* the words: the couple's own, never the sample's */
+    var big = document.querySelector('.invite .big');
+    var words = cp.inviteLineAr || cp.inviteAr || cp.introAr || '';
+    if (words) { if (big) big.textContent = words; }
+    else { hide(document.querySelector('section.invite')); }
+
+    /* the calendar month heading, from the same date the countdown uses */
+    var calH = document.querySelector('.cal h2');
+    var dt = ev.dateISO ? new Date(ev.dateISO) : null;
+    if (dt && !isNaN(dt)) {
+      if (calH) calH.textContent = AR_MONTHS[dt.getMonth()] + ' ' + arNum(dt.getFullYear());
+    }
+
+    /* the day schedule */
+    var daySec = document.querySelector('section.day');
+    var sched = (d.schedule || []).filter(function (it) { return it && (it.titleAr || it.time); });
+    if (sched.length) {
+      var ul = daySec && daySec.querySelector('ul');
+      if (ul) {
+        clear(ul);
+        sched.forEach(function (it) {
+          var li = el('li');
+          var b = el('b'); b.textContent = it.time || ''; li.appendChild(b);
+          var sp = el('span'); sp.textContent = it.titleAr || '';
+          if (it.noteAr) sp.textContent += ' — ' + it.noteAr;
+          li.appendChild(sp); ul.appendChild(li);
+        });
+      }
+    } else hide(daySec);
+
+    /* guest info */
+    var infoSec = document.querySelector('section.info');
+    var items = (d.guestInfo && d.guestInfo.items || []).filter(function (it) { return it && (it.titleAr || it.textAr); });
+    if (items.length) {
+      var wrap = infoSec && infoSec.querySelector('.wrap');
+      if (wrap) {
+        Array.prototype.forEach.call(wrap.querySelectorAll('.info-row'), function (n) { wrap.removeChild(n); });
+        items.forEach(function (it) {
+          var row = el('div', 'info-row');
+          var lbl = el('span', 'lbl'); lbl.textContent = it.titleAr || ''; row.appendChild(lbl);
+          var p = el('p'); p.textContent = it.textAr || ''; row.appendChild(p);
+          wrap.appendChild(row);
+        });
+      }
+    } else hide(infoSec);
+
+    /* our story */
+    var storySec = document.querySelector('section.story');
+    var ms = (d.story && d.story.milestones || []).filter(function (m) { return m && (m.textAr || m.titleAr || m.date); });
+    if (ms.length) {
+      var ol = storySec && storySec.querySelector('ol');
+      if (ol) {
+        clear(ol);
+        ms.forEach(function (m) {
+          var li = el('li');
+          var b = el('b'); b.textContent = m.date || ''; li.appendChild(b);
+          var sp = el('span'); sp.textContent = m.textAr || m.titleAr || ''; li.appendChild(sp);
+          ol.appendChild(li);
+        });
+      }
+    } else hide(storySec);
+
+    /* photos: gallery and the two bands only when the couple has her own */
+    var photos = (d.photos || []).filter(function (p) { return p && p.src; });
+    var galSec = document.querySelector('section.gal');
+    if (photos.length) {
+      var grid = galSec && galSec.querySelector('.gal-grid');
+      if (grid) {
+        clear(grid);
+        photos.forEach(function (ph) {
+          var fig = el('figure');
+          var img = document.createElement('img');
+          img.src = photoSrc(ph.src); img.alt = ph.alt || 'صورة من حكايتهم'; img.loading = 'lazy';
+          fig.appendChild(img); grid.appendChild(fig);
+        });
+      }
+      var cap = galSec && galSec.querySelector('.om-ar');
+      if (cap) hide(cap);
+      var bands = document.querySelectorAll('.om-band');
+      Array.prototype.forEach.call(bands, function (band, i) {
+        var ph = photos[i];
+        if (!ph) { hide(band); return; }
+        var img = band.querySelector('img');
+        if (img) img.src = photoSrc(ph.src);
+      });
+    } else {
+      hide(galSec);
+      Array.prototype.forEach.call(document.querySelectorAll('.om-band'), hide);
+    }
+
+    /* the venue block: only the values the document carries; the map embed needs
+       coordinates the document does not carry, so it does not stand in with the sample's */
+    var hallEl = document.querySelector('.hall');
+    if (hallEl && !ev.timeAr) hide(hallEl);
+    var addrEl = document.getElementById('addr');
+    if (addrEl && !ven.addressAr) hide(addrEl);
+    var mapCard = document.querySelector('.mapcard');
+    if (mapCard) {
+      var lat = ven.lat != null ? ven.lat : (ven.location && ven.location.lat);
+      var lng = ven.lng != null ? ven.lng : (ven.location && ven.location.lng);
+      if (lat != null && lng != null) {
+        var fr = mapCard.querySelector('iframe');
+        if (fr) fr.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(lat + ',' + lng) + '&z=15&output=embed';
+      } else hide(mapCard);
+    }
+
+    /* the reply deadline: absent unless the couple set one */
+    var ask = document.querySelector('.rsvp p.ask');
+    var dl = d.rsvp && d.rsvp.deadlineAr;
+    if (ask) { if (dl) ask.textContent = 'ياريت تعرفونا قبل ' + dl; else hide(ask); }
+
+    /* the gift: only the couple's own InstaPay handle, else no section */
+    var gifts = document.getElementById('gifts');
+    var handle = (d.gifts && String(d.gifts.instapay || '').trim()) || '';
+    if (gifts) {
+      if (handle) { gifts.setAttribute('data-instapay', handle); gifts.hidden = false; }
+      else hide(gifts);
+    }
+
+    /* the footer contact: only if the couple gave one */
+    var foot = document.querySelector('footer');
+    var contact = (foot && String(foot.getAttribute('data-contact') || '').trim()) || '';
+    var wl = document.querySelector('.wl-contact');
+    if (wl) { if (contact) { /* the page's own IIFE already built the mailto */ } else hide(wl); }
+
+    /* add to calendar: the couple's date and venue, never 20270521 */
+    var cal = document.getElementById('callink');
+    if (cal) {
+      if (dt && !isNaN(dt)) {
+        var st = new Date(dt.getTime());
+        var en = new Date(dt.getTime() + 3 * 3600 * 1000);
+        function z(t) {
+          return t.getUTCFullYear() + pad2(t.getUTCMonth() + 1) + pad2(t.getUTCDate()) + 'T' +
+            pad2(t.getUTCHours()) + pad2(t.getUTCMinutes()) + '00Z';
+        }
+        var title = 'فرح ' + [gAr, bAr].filter(Boolean).join(' و ');
+        var loc = [ven.nameAr, ven.addressAr].filter(Boolean).join('، ');
+        cal.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+          '&text=' + encodeURIComponent(title) +
+          '&dates=' + z(st) + '/' + z(en) +
+          '&location=' + encodeURIComponent(loc) + '&ctz=Africa/Cairo';
+      } else hide(cal);
+    }
+
+    /* a published link with no order behind it: no reply form, and an honest line about it */
+    if (HAS_S && !ORDER) {
+      var box = document.getElementById('rsvp');
+      if (box) box.classList.add('is-nopay');
+    }
+  }
+
+  PUB.ready.then(function (ok) {
+    if (ok && PUB.doc) bind(PUB.doc);
   });
 })();
 </script>

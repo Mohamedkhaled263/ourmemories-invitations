@@ -191,3 +191,130 @@ html[data-colourway="terracotta-sand"]{
   --gold-type-room:#3D2D00; --gold-type-room-rgb:61 45 0;
   --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
 }
+html[data-colourway="golden-hour"]{
+  /* Golden Hour: cream paper, champagne and gold. Its own family - no burgundy. */
+  --cw-room-rgb:243 234 216; --cw-deep-rgb:233 221 195; --cw-on-rgb:59 44 22;
+  --room-rgb:243 234 216; --room-deep-rgb:233 221 195; --room-line-rgb:226 210 174; --room-lift-rgb:250 243 229;
+  --seal-rgb:190 154 78;
+  --on-room-rgb:59 44 22;
+  --orn-rgb:140 108 44; --orn-a:.42;
+  --flora-filter:brightness(.72) saturate(1.7) drop-shadow(0 1px 1px rgb(var(--ink-rgb) / .30));
+  --a-text:.91;
+  --tint-hall-rgb:59 44 22;
+  --tint-dow-rgb:59 44 22; --a-dow:.91; --a-hall:.91; --a-mark:.91;
+  --gold-rule-rgb:138 106 46; --rule-a-min:.69;
+  --gold-type-room:#332500; --gold-type-room-rgb:51 37 0;
+  --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
+}
+
+/* Golden Hour keeps its own cream-and-gold furniture too: the floating music button is
+   the room's own colour, not the burgundy one it inherits from the base tokens. */
+html[data-colourway="golden-hour"] .music{background:rgb(var(--cw-room-rgb));color:#8C6C2C;border-color:rgb(var(--gold-rule-rgb) / .6)}
+html[data-colourway="golden-hour"] .music[aria-pressed="true"]{background:rgb(var(--cw-deep-rgb));color:rgb(var(--cw-on-rgb))}
+
+/* ============================================================================
+   Golden Hour on the invitation page: the reference look (ref-look.css) paints
+   paper and burgundy for every room, with a lace edge. Golden Hour is its own
+   family - cream paper, champagne, gold type, no burgundy, no lace - so the
+   room overrides that look here, at higher specificity than ref-look.css.
+   ============================================================================ */
+html[data-colourway="golden-hour"]{
+  --ref-burgundy:#8C6C2C; --ref-burgundy-deep:#6B5120;
+  --ref-ink:#3B2C16; --ref-ink-soft:#6D5A3A;
+  --ref-rule:rgba(184,147,74,.4); --ref-rule-soft:rgba(184,147,74,.22);
+  --ref-paper:#FBF6EA; --ref-paper-2:#F6EEDA; --ref-paper-3:#EFE4CB;
+}
+html[data-colourway="golden-hour"] body{
+  --room:#F3EAD8; --room-rgb:243 234 216;
+  --room-deep:#E9DDC3; --room-deep-rgb:233 221 195;
+  --room-line:#E2D2AE; --room-line-rgb:226 210 174;
+  --room-lift:#FAF3E5; --room-lift-rgb:250 243 229;
+  --on-room:#3B2C16; --on-room-rgb:59 44 22;
+  --on-room-soft:#6D5A3A; --on-room-soft-rgb:109 90 58;
+  --gold-type:#8C6C2C; --gold-type-rgb:140 108 44;
+  --gold-ink:#8C6C2C; --gold-ink-rgb:140 108 44;
+  --gold-rule-rgb:184 147 74;
+  --gold-type-room:#6B5120; --gold-type-room-rgb:107 81 32;
+  --tint-dow-rgb:59 44 22; --tint-hall-rgb:59 44 22; --tint-mark-rgb:59 44 22;
+  --a-dow:.9; --a-hall:.9; --a-mark:.86; --a-text:.95; --rule-a-min:.69;
+  background:#F6EEDA;
+  color:#3B2C16;
+}
+html[data-colourway="golden-hour"] .gate{
+  --room-rgb:243 234 216; --room-deep-rgb:233 221 195;
+  --room-line-rgb:226 210 174; --room-lift-rgb:250 243 229;
+  --on-room-rgb:59 44 22;
+}
+html[data-colourway="golden-hour"] body:not([data-page]) main::before,
+html[data-colourway="golden-hour"] body:not([data-page]) main::after{display:none}
+html[data-colourway="golden-hour"] h1,
+html[data-colourway="golden-hour"] h2,
+html[data-colourway="golden-hour"] h3{color:#3B2C16}
+html[data-colourway="golden-hour"] .names h1{color:#3B2C16}
+html[data-colourway="golden-hour"] .info-row .lbl,
+html[data-colourway="golden-hour"] .day b,
+html[data-colourway="golden-hour"] .story b,
+html[data-colourway="golden-hour"] .cal .k,
+html[data-colourway="golden-hour"] .sw li,
+html[data-colourway="golden-hour"] .dow span{color:#8C6C2C}
+
+/* ---------- Golden Hour's gate: the cream paper flap and the round gold seal ----------
+   The page's gate is a rose curtain on every other room. Golden Hour's whole
+   identity is its seal gate, so for this room the curtain goes and the paper
+   envelope with the V flap and the gold wax seal shows instead, drawn from the
+   same palette as kit/templates/11-golden-hour. */
+html[data-colourway="golden-hour"]{
+  --gh-paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='190' viewBox='0 0 150 190' fill='none' stroke='%23C9B489' stroke-opacity='.5' stroke-width='.8' stroke-linecap='round'%3E%3Cpath d='M22 150c8-22 22-40 44-52'/%3E%3Cpath d='M34 122c9 1 18-2 25-8M44 106c9 1 18-2 25-8M56 90c9 1 17-2 23-8'/%3E%3Cpath d='M110 170c-4-18-12-34-26-46'/%3E%3Cpath d='M100 142c-8 0-15-3-20-9M92 126c-8 0-15-3-20-9'/%3E%3Cpath d='M118 30c2 14-2 26-12 36'/%3E%3Cpath d='M112 46c6-4 10-10 11-17M106 58c6-4 10-10 11-17'/%3E%3Cpath d='M20 30c10 8 16 20 18 34'/%3E%3Cpath d='M28 46c-6-4-10-10-11-17M34 58c-6-4-10-10-11-17'/%3E%3Ccircle cx='76' cy='176' r='1.6' fill='%23C9B489' stroke='none'/%3E%3C/svg%3E");
+}
+html[data-colourway="golden-hour"] .gate--curtain{
+  background-image:var(--gh-paper),radial-gradient(120% 80% at 50% 0%,#FCF7EA 0%,#F3EAD6 58%,#E6D9BE 100%);
+  background-size:150px 190px,cover;background-repeat:repeat,no-repeat;
+}
+html[data-colourway="golden-hour"] .gate--curtain .curt{display:none}
+html[data-colourway="golden-hour"] .gate--curtain .env{display:block!important}
+html[data-colourway="golden-hour"] .gate--curtain .fold{display:block!important;height:50%}
+html[data-colourway="golden-hour"] .gate--curtain .letter-card{display:none!important}
+html[data-colourway="golden-hour"] .gate--curtain .flora,
+html[data-colourway="golden-hour"] .gate--curtain .edges,
+html[data-colourway="golden-hour"] .gate--curtain .pl,
+html[data-colourway="golden-hour"] .gate--curtain .rim,
+html[data-colourway="golden-hour"] .gate--curtain .orn{display:none!important}
+html[data-colourway="golden-hour"] .gate--curtain .env-body{background:transparent}
+html[data-colourway="golden-hour"] .gate--curtain .face{
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  background:linear-gradient(178deg,#FFFCF3 0%,#F6EEDA 55%,#E3D3B0 100%);
+  filter:drop-shadow(0 0 .5px rgba(140,112,56,.75)) drop-shadow(0 10px 14px rgba(104,80,34,.42));
+}
+html[data-colourway="golden-hour"] .gate--curtain .face::after{
+  content:"";position:absolute;inset:0;background:var(--gh-paper);background-size:150px 190px;opacity:.6;
+}
+html[data-colourway="golden-hour"] .gate--curtain .seal{width:124px;height:124px;top:50%;filter:none}
+html[data-colourway="golden-hour"] .gate--curtain .seal::before{display:none}
+html[data-colourway="golden-hour"] .gate--curtain .seal-h{background:none}
+html[data-colourway="golden-hour"] .gate--curtain .seal-h svg{display:block}
+html[data-colourway="golden-hour"] .gate--curtain .seal-mono{
+  color:#5A4318;text-shadow:0 1px 0 rgba(255,247,214,.5);font:600 34px/1 var(--om-latin);font-style:italic}
+html[data-colourway="golden-hour"] .gate--curtain .g-kind,
+html[data-colourway="golden-hour"] .gate--curtain .g-names-en{display:none}
+html[data-colourway="golden-hour"] .gate--curtain .g-names{font:400 27px/1.45 var(--om-calligraphy);color:#3B2C16}
+html[data-colourway="golden-hour"] .gate--curtain .g-when{font:400 12px/1.9 var(--om-latin);letter-spacing:.18em;color:#6D5A3A}
+html[data-colourway="golden-hour"] .gate--curtain .cta{color:#8C6C2C;font:400 12.5px/1.6 var(--om-latin);letter-spacing:.24em;text-transform:uppercase;
+  border:1px solid #B8934A;border-radius:0;padding:12px 26px;min-height:0}
+html[data-colourway="golden-hour"] .gate--curtain .cta::after{display:none}
+html[data-colourway="golden-hour"] .gate--curtain .w-hi{stop-color:#F7E9B6}
+html[data-colourway="golden-hour"] .gate--curtain .w-mid{stop-color:#DFC072}
+html[data-colourway="golden-hour"] .gate--curtain .w-lo{stop-color:#BE9A4E}
+html[data-colourway="golden-hour"] .gate--curtain .w-ring{stroke:#8C6C2C}
+html[data-colourway="golden-hour"] .gate--curtain .w-metal{stroke:#F7E9B6}
+html[data-colourway="golden-hour"] .gate--curtain .w-gloss{stroke:rgba(255,247,214,.6)}
+/* the SVG gradients resolve against the wax symbol; for Golden Hour the seal is a
+   solid struck-gold disc, so the fills are given directly rather than via url() */
+html[data-colourway="golden-hour"] #g2wax > path{fill:#D2B266}
+html[data-colourway="golden-hour"] #g2wax > circle[fill]{fill:#E9D28E}
+/* the gold seal disc itself: the same struck-gold gradient the kit gate uses */
+html[data-colourway="golden-hour"] .gate--curtain .seal-h{
+  background:radial-gradient(circle at 36% 28%,#F7E9B6 0%,#DFC072 30%,#BE9A4E 62%,#8C6C2C 100%);
+  border-radius:50%;
+  box-shadow:0 12px 22px -8px rgba(96,74,26,.5),inset 0 0 0 2px rgba(255,247,214,.6),
+    inset 0 0 0 9px rgba(140,108,44,.35),inset 0 0 0 11px rgba(255,247,214,.35)}
+html[data-colourway="golden-hour"] .gate--curtain .seal-h svg{display:none}

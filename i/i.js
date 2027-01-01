@@ -30,13 +30,12 @@
       return;
     }
     if (res.title) document.title = res.title + ' — دعوة';
-    var tpl = /^[a-z0-9-]+$/.test(res.template || '') ? res.template : '01-burgundy-gold';
-    return window.InviteDoc.encode(res.doc || {}).then(function (packed) {
-      frame.src = '../kit/templates/' + tpl + '/index.html#d=' + packed;
-      frame.hidden = false;
-      frame.addEventListener('load', function () { boot.hidden = true; });
-      setTimeout(function () { boot.hidden = true; }, 2500);
-    });
+    /* صفحة الدعوة الحقيقية بقت هي /invitation/: فيها محتوى العروسين والردود في مكان واحد.
+       بنسلّم الضيف عليها بدل ما نعرض نسخة تانية من غير ردود. */
+    var to = order ? ('../invitation/?o=' + encodeURIComponent(order))
+                   : ('../invitation/?s=' + encodeURIComponent(slug));
+    location.replace(to);
+    return null;
   }).catch(function () {
     fail('النت قطع', 'اتأكدي من الاتصال وجرّبي تحديث الصفحة.');
   });
