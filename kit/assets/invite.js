@@ -710,7 +710,7 @@
     function tick(ts) {
       if (!on) return;
       if (!last) last = ts;
-      var dt = Math.min(0.1, (ts - last) / 1000);
+      var dt = Math.min(0.25, Math.max(0, (ts - last) / 1000));
       last = ts;
       var y = top();
       var max = room();
@@ -718,10 +718,14 @@
       var typing = ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);
       if (max < 40) { stop(); return; }
       if (typing || document.hidden || ts < holdUntil) {
-        pos = y;                              /* paused: stay where the guest is */
+        pos = y;                              /* paused: adopt the guest's own place */
       } else {
-        if (y >= max - 2) { stop(); return; }
-        pos = Math.min(max, Math.max(pos, y) + SPEED * dt);
+        /* the guest's own scroll moves the page away from where we left it; the
+           browser's rounding does not, so the fraction survives and the rate holds
+           on 60Hz and on 120Hz */
+        if (Math.abs(y - pos) > 2) pos = y;
+        if (pos >= max - 1) { stop(); return; }
+        pos = Math.min(max, pos + SPEED * dt);
         move(pos);
       }
       raf = requestAnimationFrame(tick);

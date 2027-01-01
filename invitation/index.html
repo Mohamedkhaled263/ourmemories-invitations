@@ -1313,17 +1313,21 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
   function autoTick(ts) {
     if (!auto.on) return;
     if (!auto.last) auto.last = ts;
-    var dt = Math.min(0.1, (ts - auto.last) / 1000);
+    var dt = Math.min(0.25, Math.max(0, (ts - auto.last) / 1000));
     auto.last = ts;
     var y = window.scrollY || window.pageYOffset || 0;
     var max = document.documentElement.scrollHeight - window.innerHeight;
     var ae = document.activeElement;
     var typing = ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);
     if (typing || document.hidden || document.body.style.overflow === 'hidden' || ts < auto.holdUntil) {
-      auto.pos = y;                       /* paused: stay with the guest's own place */
+      auto.pos = y;                       /* paused: adopt the guest's own place */
     } else {
-      if (y >= max - 2) { autoStop(); return; }
-      auto.pos = Math.min(max, Math.max(auto.pos, y) + AUTO_SPEED * dt);
+      /* the guest's own scroll moves the page away from where we left it; the
+         browser's own rounding does not, so the fraction survives and the rate is
+         the same on 60Hz and 120Hz */
+      if (Math.abs(y - auto.pos) > 2) auto.pos = y;
+      if (auto.pos >= max - 1) { autoStop(); return; }
+      auto.pos = Math.min(max, auto.pos + AUTO_SPEED * dt);
       window.scrollTo(0, auto.pos);
     }
     auto.raf = requestAnimationFrame(autoTick);
