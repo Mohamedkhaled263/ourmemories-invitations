@@ -56,3 +56,7 @@ body{
 .inv-h,.inv-h-ar,.inv-card,.inv-info-body{color:#2A0F16}
 .inv-names .inv-amp,.inv-names .inv-pre{color:#5F2E35}
 
+
+/* the names are burgundy ink, not gradient-filled type: on paper a gradient fill
+   is either invisible or a muddy rose, and the reference sets them solid */
+.inv-names h1{background:none!important;color:#5F2E35!important;-webkit-text-fill-color:#5F2E35!important}

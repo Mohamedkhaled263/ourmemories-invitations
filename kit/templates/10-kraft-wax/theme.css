@@ -272,3 +272,10 @@ html.inv-js body[data-sections="full"] .inv-sec.is-in{opacity:1;transform:none}
 #story{--bg:url("../../assets/bg/story-candle.webp");--bg-blur:1px;--bg-bright:1.3;--bg-sat:.94;--bg-scrim:radial-gradient(104% 68% at 50% 40%,rgba(42,32,24,0.40) 0%,rgba(42,32,24,0.24) 58%,rgba(42,32,24,0.08) 100%),linear-gradient(180deg,rgba(74,58,40,0.48),rgba(42,32,24,0.66))}
 #guestinfo{--bg:url("../../assets/bg/kraft-dried.webp");--bg-blur:1px;--bg-bright:1.0;--bg-sat:.94;--bg-scrim:linear-gradient(180deg,rgba(248,241,227,0.61),rgba(241,232,216,0.63))}
 #rsvp{--bg:url("../../assets/bg/details-onyx.webp");--bg-blur:1px;--bg-bright:0.9;--bg-sat:.94;--bg-scrim:radial-gradient(104% 68% at 50% 40%,rgba(42,32,24,0.40) 0%,rgba(42,32,24,0.24) 58%,rgba(42,32,24,0.08) 100%),linear-gradient(180deg,rgba(74,58,40,0.48),rgba(42,32,24,0.66))}
+
+/* The reference look: the page is paper. The photographic backdrop layer under
+   every section is switched off here, in the template's own theme, so the
+   invitation panels sit on cream the way the reference does. */
+.inv-sec > .inv-bg{background-image:none!important;filter:none!important;background-color:#FEFAF5!important}
+.inv-sec > .inv-bg::after{background:none!important}
+.inv-sec .inv-cover-names,.inv-sec .inv-cover-greet,.inv-sec .inv-cover-date{color:#5F2E35!important}

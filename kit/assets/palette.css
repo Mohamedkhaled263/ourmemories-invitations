@@ -54,12 +54,12 @@ html.inv-palette #schedule,html.inv-palette #story,html.inv-palette #rsvp,html.i
     color-mix(in srgb,var(--inv-bg) 44%,transparent) 60%,color-mix(in srgb,var(--inv-bg) 22%,transparent) 100%),
     linear-gradient(180deg,color-mix(in srgb,var(--inv-bg-2) 76%,transparent),color-mix(in srgb,var(--inv-bg) 90%,transparent))}
 
-/* a section whose ground is a photograph carries light type, whatever its surface
-   colour is: the cream surfaces only work where the cream ground survives */
-.inv-sec--light.has-photo .inv-ar,.inv-sec--light.has-photo .inv-dar{color:var(--inv-surface-2)}
-.inv-sec--light.has-photo .inv-dline,.inv-sec--light.has-photo .inv-pre{color:var(--inv-accent-2)}
-.inv-sec--light.has-photo .inv-names h1{text-shadow:0 1px 0 rgba(0,0,0,.25)}
-.inv-sec--light.has-photo .inv-frame::before{filter:none}
+/* The photographic grounds are gone from every template (the reference look is
+   paper), so the light-type-on-a-photo rules that used to follow them are gone
+   too: the names and the small lines stay ink on paper on every colourway, never
+   white. If a ground is ever reintroduced, restore light type with it. */
+.inv-sec .inv-names .inv-ar,.inv-sec .inv-names .inv-dar{color:var(--inv-ink)}
+.inv-sec .inv-names .inv-dline,.inv-sec .inv-names .inv-pre{color:var(--inv-accent)}
 
 /* a section heading is English term over Arabic title, like the cover's eyebrow */
 .inv-h{line-height:1.4}

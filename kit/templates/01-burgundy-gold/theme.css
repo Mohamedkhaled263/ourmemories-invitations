@@ -395,3 +395,10 @@ body[data-sections="full"] .inv-music{height:auto;min-height:52px;padding-bottom
 .inv-reveal{padding:22px 18px 16px}
 .inv-reveal .inv-orn{margin:5px 0 4px}
 .inv-reveal .inv-rc-date{margin-top:2px}
+
+/* The reference look: the page is paper. The photographic backdrop layer under
+   every section is switched off here, in the template's own theme, so the
+   invitation panels sit on cream the way the reference does. */
+.inv-sec > .inv-bg{background-image:none!important;filter:none!important;background-color:#FEFAF5!important}
+.inv-sec > .inv-bg::after{background:none!important}
+.inv-sec .inv-cover-names,.inv-sec .inv-cover-greet,.inv-sec .inv-cover-date{color:#5F2E35!important}
