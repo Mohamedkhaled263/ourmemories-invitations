@@ -132,7 +132,7 @@
     }
 
     h += '<div class="om-btn-row" style="margin-top:18px">';
-    if (o.invitation_link) h += '<a class="om-btn om-btn--ghost" href="' + OM.esc(OM.absLink(o.invitation_link)) + '" target="_blank" rel="noopener">معاينة</a>';
+    if (o.id) h += '<a class="om-btn om-btn--ghost" href="' + OM.esc(OM.absLink('i/?o=' + o.id)) + '" target="_blank" rel="noopener">معاينة</a>';
     if (canEdit) h += '<button class="om-btn om-btn--ghost" id="d-edit">عدّلي الدعوة</button>';
     h += '<button class="om-btn om-btn--ghost" id="d-dl">نزّلي نسخة</button>';
     if (waHref) h += '<a class="om-btn om-btn--ghost" href="' + OM.esc(waHref) + '" target="_blank" rel="noopener">الدعم</a>';

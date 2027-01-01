@@ -45,6 +45,26 @@
     });
   }
 
+  /* ---------- «دعواتي» في القائمة ----------
+     بتتحط من هنا مرة واحدة بدل ما تتكتب في الهيدر بتاع كل صفحة،
+     وبتاخد نفس شكل «حسابي» بالظبط لأنها نسخة منه. */
+  (function () {
+    function addAfter(scope) {
+      var acc = document.querySelector(scope + ' a[data-nav="account"]');
+      if (!acc) return;
+      if (document.querySelector(scope + ' a[data-nav="invitations"]')) return;
+      var a = acc.cloneNode(true);
+      a.setAttribute('data-nav', 'invitations');
+      a.textContent = 'دعواتي';
+      a.classList.remove('on');
+      var href = acc.getAttribute('href') || 'account/';
+      a.setAttribute('href', href.replace(/account\/?$/, 'my/'));
+      acc.insertAdjacentElement('afterend', a);
+    }
+    addAfter('.nav');
+    addAfter('.drawer');
+  })();
+
   /* ---------- الظرف (الصفحة الرئيسية بس) ---------- */
   var screen = document.getElementById('screen');
   var env = document.getElementById('env');

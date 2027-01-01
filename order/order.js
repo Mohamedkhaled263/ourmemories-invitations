@@ -21,6 +21,10 @@
   }
   function err(msg) { OM.toast(msg); }
 
+  /* عنوان واحد للدعوة، بيتحسب من رقم الطلب: i/?o=...
+     الطلب نفسه هو اللي شايل الدعوة، فاللينك مايتغيرش لو الدعوة اتعدّلت. */
+  function inviteLink(id) { return OM.base + 'i/?o=' + id; }
+
   /* ---------------- الإقلاع ---------------- */
   function rawPacked() {
     var h = (location.hash || '').replace(/^#/, '');
@@ -96,7 +100,7 @@
     function show(o) {
       S.order = o; S.code = o.code;
       S.quote = { total: o.price };
-      S.link = o.invitation_link || '';
+      S.link = o.id ? inviteLink(o.id) : (o.invitation_link || '');
       if (o.status === 'due' || o.status === 'receipt_review') { return renderStep3(); }
       if (o.status === 'live') { return renderLive(); }
       return renderDone(o.status);
@@ -311,6 +315,7 @@
     }).then(function (r) {
       S.order = r;
       S.code = r.code;
+      if (r && r.id) S.link = inviteLink(r.id);
       saveLocal(r, name, phone);
       S.busy = false;
       if (r.paid) { renderDone('paid'); return; }
