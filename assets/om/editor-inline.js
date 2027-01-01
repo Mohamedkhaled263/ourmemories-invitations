@@ -40,7 +40,17 @@
     if (opts.ltr) i.dir = 'ltr';
     i.value = get(path) == null ? '' : get(path);
     i.addEventListener('input', function () { set(path, i.value); });
+    i.addEventListener('focus', function () { revealFor(path); });
     w.appendChild(i); return w;
+  }
+
+  function revealFor(path) {
+    var sec = null;
+    if (/^couple|^copy/.test(path)) sec = 'names';
+    else if (/^event|^venue/.test(path)) sec = 'details';
+    else if (/^rsvp/.test(path)) sec = 'rsvp';
+    var box = $('#invite'), t = sec && box && box.querySelector('#' + sec);
+    if (t && box) box.scrollTo({ top: t.offsetTop - box.offsetTop, behavior: 'smooth' });
   }
 
   function build() {

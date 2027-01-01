@@ -475,10 +475,12 @@
     btn.addEventListener('click', function () { if (on) stopMusic(); else startMusic(); });
     /* the guest's tap that opens the invitation is the interaction that lets the
        music start: the open button, or anywhere on the envelope cover */
-    var opener = document.getElementById('inv-open');
-    if (opener) opener.addEventListener('click', startMusic);
-    var cover = document.getElementById('cover');
-    if (cover) cover.addEventListener('pointerdown', function () { setTimeout(startMusic, 0); }, { once: true });
+    if (!document.body.classList.contains('ed')) {
+      var opener = document.getElementById('inv-open');
+      if (opener) opener.addEventListener('click', startMusic);
+      var cover = document.getElementById('cover');
+      if (cover) cover.addEventListener('pointerdown', function () { setTimeout(startMusic, 0); }, { once: true });
+    }
     function phrase() {
       if (!ctx) return;
       var t0 = ctx.currentTime + .05;
