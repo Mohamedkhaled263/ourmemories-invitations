@@ -20,7 +20,8 @@
 .lib .price{text-align:center;font-size:12.5px;color:var(--dim);margin:8px 0 0}
 .lib .rule{height:1px;background:var(--line2);margin:22px 0}
 
-.lib-grid{display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
+.lib-grid{display:grid;grid-template-columns:1fr;gap:44px;align-items:start}
+.lib-row{display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
 .card{background:rgba(255,250,240,.03);border:1px solid var(--line2);border-radius:18px;overflow:hidden}
 .tile{display:block;background:#1B0409;position:relative}
 .tile img{display:block;width:100%;height:auto}
@@ -40,7 +41,7 @@
 .note{margin-top:14px;font-size:11.5px;color:var(--dim2);text-align:center}
 
 @media(min-width:900px){
-  .lib-grid{grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:34px}
+  .lib-row{grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:34px}
   .lib-head{grid-column:1/-1}
   .meta{padding:20px 24px 24px}
   .sws{grid-template-columns:repeat(5,1fr);gap:18px 8px;margin-top:0}
@@ -82,13 +83,14 @@
     <div class="lib-head">
       <div class="kick">OUR MEMORIES</div>
       <h1>المكتبة</h1>
-      <p class="sub">تصميم واحد · عشر ألوان</p>
+      <p class="sub">تصميمان · والرسالة بعشر ألوان</p>
       <p class="sell">بدّلي اللون في أي وقت، كلامك وصورك زي ما هما.</p>
       <p class="price" data-om="rule-line">التصميم والنشر مجانًا · أول ٥ ردود علينا · بعدها ١٩٩ جنيه مرة واحدة</p>
       <div class="rule"></div>
     </div>
 
     <div class="lib-grid">
+      <div class="lib-row">
       <article class="card" data-design="the-letter" data-colourways="burgundy-letter,emerald-palace,ivory-blush,midnight-nile,black-tie,olive-grove">
         <a class="tile" id="tile" href="../invitation/?c=burgundy-letter" aria-label="معاينة الرسالة العنابية">
           <img id="shot" src="../assets/om/img/colourways/burgundy-letter.webp" alt="معاينة الدعوة" width="780" height="1688">
@@ -142,6 +144,22 @@
         </div>
         <button class="open" id="open" type="button">افتحي الدعوة</button>
         <p class="note">اللون هو الخيار الوحيد اللي بيتغير</p>
+      </div>
+      </div>
+
+      <div class="lib-row">
+      <article class="card" data-design="the-classic">
+        <a class="tile" href="../invitation/" aria-label="معاينة الرسالة الكلاسيكية">
+          <img src="../assets/om/img/colourways/classic.webp" alt="معاينة الدعوة الكلاسيكية" width="780" height="1688">
+        </a>
+      </article>
+
+      <div class="meta">
+        <div class="name">الرسالة الكلاسيكية</div>
+        <div class="count">لون واحد · ورق كريمي ووردة</div>
+        <a class="open" href="../invitation/" style="text-align:center;line-height:52px;text-decoration:none">افتحي الدعوة</a>
+        <p class="note">ستارة ورد كبيرة بتتفتح من الجنبين على الدعوة</p>
+      </div>
       </div>
     </div>
   </div>
