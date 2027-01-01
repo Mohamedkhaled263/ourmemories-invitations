@@ -1,0 +1,150 @@
+/* The editor, built from the direction mock (1 Jan 2027).
+   Cream page, burgundy ink, gold hairline. Sticky phone preview + controls column
+   at desktop, preview first then controls at 390. Behaviour is the kit's. */
+
+:root{
+  --paper:#FBF6EC; --paper-2:#F3EAD9; --ink:#1C1410; --ink-2:#6B5D4F;
+  --burgundy:#4A101D; --gold:#C9A45C; --gold-deep:#8A6D2F; --line:#E2D3B8; --forest:#2E3B2F;
+  --display:'Amiri','Noto Naskh Arabic',serif;
+  --ui:'IBM Plex Sans Arabic',system-ui,sans-serif;
+  --latin:'Cormorant Garamond',Georgia,serif;
+  --shadow-phone:0 32px 64px rgba(28,20,16,.18);
+}
+*{box-sizing:border-box}
+html,body{background:var(--paper)}
+body{color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+body.ed{overflow-x:hidden;overflow-y:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+
+/* ---------- top bar ---------- */
+.ed-bar{position:sticky;top:0;z-index:50;height:56px;background:var(--paper);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;padding:0 18px;gap:12px}
+.ed-bar .side{display:flex;align-items:center;gap:12px}
+.ed-bar .brand b{font-family:var(--latin);font-weight:600;font-size:15px;letter-spacing:.18em;white-space:nowrap}
+.ed-bar .saved{font-size:12px;color:var(--ink-2);white-space:nowrap}
+.ed-bar .eye{display:none}
+.ed-bar .pill{display:none;height:40px;padding:0 22px;border-radius:999px;background:var(--forest);
+  color:var(--paper);font-size:14px;font-weight:600;border:0;cursor:pointer}
+@media(min-width:900px){.ed-bar .eye,.ed-bar .pill{display:inline-flex;align-items:center}}
+.eye{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:inline-flex;
+  align-items:center;justify-content:center;font-size:16px;color:var(--ink-2);background:var(--paper);cursor:pointer}
+
+/* ---------- the page ---------- */
+.ed-wrap{display:flex;flex-direction:column}
+@media(min-width:900px){.ed-wrap{flex-direction:row-reverse;height:calc(100dvh - 56px)}}
+.ed-preview{background:var(--paper-2);padding:16px 20px 14px;display:flex;flex-direction:column;align-items:center;
+  position:sticky;top:56px;z-index:30}
+@media(min-width:900px){.ed-preview{position:static;flex:1;justify-content:center;overflow:hidden}}
+.ed-phone{width:min(250px,calc(100vw - 56px));border-radius:28px;border:8px solid #14100D;overflow:hidden;
+  box-shadow:var(--shadow-phone);background:#14100D}
+@media(min-width:900px){.ed-phone{width:380px;border-radius:36px;border-width:10px}}
+.ed-phone .screen{position:relative;width:100%;height:min(66vh,540px);background:#fff;overflow-y:auto;
+  overscroll-behavior:contain;scrollbar-width:none}
+.ed-phone .screen::-webkit-scrollbar{display:none}
+@media(min-width:900px){.ed-phone .screen{height:min(78vh,720px)}}
+.ed-preview .hint{font-size:12px;color:var(--ink-2);margin:10px 0 0}
+
+/* the invitation renders inside the phone at its own proportions */
+body.ed #invite{height:auto;min-height:100%}
+#invite .inv-sec{min-height:100%}
+
+.ed-controls{background:var(--paper);padding:8px 20px 110px}
+@media(min-width:900px){.ed-controls{width:480px;overflow-y:auto;padding:24px 32px 80px}}
+.ed-sec{padding:22px 0;border-bottom:1px solid var(--line)}
+.ed-sec:last-child{border-bottom:0}
+.ed-label{font-size:12px;font-weight:600;color:var(--gold-deep);margin:0 0 12px}
+.ed-pills{display:flex;flex-wrap:wrap;gap:10px}
+.ed-pill{height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  font-family:var(--display);font-size:17px;cursor:pointer}
+.ed-pill.on{background:var(--forest);color:var(--paper);border-color:var(--forest)}
+.cw-name-big{font-family:var(--display);font-size:20px;margin:0 0 10px}
+.cw-row{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
+.cw-row::-webkit-scrollbar{display:none}
+.cw-mini{flex:0 0 auto;width:64px;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;background:none;cursor:pointer}
+.cw-mini img{width:100%;display:block}
+.cw-mini.on{border-color:var(--gold);box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--gold)}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--gold-deep);margin-bottom:6px}
+.field input,.field textarea{width:100%;height:52px;border-radius:14px;border:1px solid var(--line);
+  background:#fff;padding:0 14px;font-family:var(--ui);font-size:16px;color:var(--ink)}
+.field textarea{height:auto;padding:12px 14px;font-family:var(--display);font-size:18px;line-height:1.7;resize:vertical}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--gold)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.track{display:flex;align-items:center;gap:12px;height:56px;border-bottom:1px solid var(--line);font-size:15px;width:100%;
+  background:none;border-left:0;border-right:0;border-top:0;padding:0;cursor:pointer;text-align:start}
+.track .play{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:inline-flex;
+  align-items:center;justify-content:center;font-size:12px}
+.track.on{font-weight:600}
+.track.on .dot{margin-inline-start:auto;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.slots{display:flex;gap:14px}
+.slot{width:96px;background:none;border:0;padding:0;cursor:pointer}
+.slot .mask{width:96px;height:120px;border-radius:60px 60px 8px 8px;border:1px dashed var(--gold);
+  background:var(--paper-2) center/cover;display:flex;align-items:center;justify-content:center;font-size:12px;
+  color:var(--ink-2);text-align:center;padding:6px;overflow:hidden}
+.slot .cap{font-size:12px;color:var(--ink-2);margin-top:6px;text-align:center}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;font-size:15px;width:100%;
+  background:none;border:0;cursor:pointer;text-align:start}
+.sw{width:44px;height:26px;border-radius:999px;background:var(--line);position:relative;flex:0 0 auto}
+.sw.on{background:var(--forest)}
+.sw::after{content:'';position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+.sw.on::after{right:auto;left:3px}
+
+/* ---------- bottom bar (390) ---------- */
+.ed-bottom{position:fixed;bottom:0;left:0;right:0;background:var(--paper);border-top:1px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;z-index:60}
+.ed-bottom .pill{flex:1;height:48px;border-radius:999px;background:var(--forest);color:var(--paper);
+  font-size:15px;font-weight:600;border:0;cursor:pointer}
+@media(min-width:900px){.ed-bottom{display:none}}
+
+/* ---------- the way in ---------- */
+.ed-start{position:static;inset:auto;z-index:auto;overflow:visible;background:var(--paper);color:var(--ink);
+  font-family:var(--ui);padding:20px 16px 40px}
+.ed-start-in{max-width:560px;margin:0 auto}
+.ed-hero{display:flex;justify-content:center}
+.ed-start .ed-phone .screen{height:min(52vh,420px)}
+.ed-hero-line{text-align:center;font-size:14px;line-height:1.9;color:var(--ink-2);margin:14px 0 0}
+.ed-start-cta{display:block;width:100%;max-width:340px;margin:16px auto 10px;height:52px;border:0;border-radius:999px;
+  background:var(--forest);color:var(--paper);font-family:var(--ui);font-size:16px;font-weight:600;cursor:pointer}
+.ed-hero-sub{text-align:center;font-size:13px;line-height:1.9;color:var(--ink-2);margin:0 8px 18px}
+.ed-linkbtn{display:block;margin:14px auto 0;background:none;border:0;color:var(--gold-deep);font-family:var(--ui);
+  font-size:13px;text-decoration:underline;cursor:pointer}
+#ed-occs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0}
+@media(min-width:900px){#ed-occs{grid-template-columns:1fr 1fr 1fr}}
+#ed-occs .ed-occ{position:relative;display:block;width:100%;padding:0;margin:0;border:1px solid var(--line);
+  border-radius:14px;overflow:hidden;background:#fff;text-align:center;cursor:pointer;font-family:var(--ui)}
+#ed-occs .ed-occ b{display:block;padding:10px 4px;font-family:var(--display);font-size:18px;font-weight:400}
+#ed-occs .ed-art{position:relative;display:block;width:100%;aspect-ratio:3/4;overflow:hidden;
+  background-color:#2A0710;background-size:cover;background-position:50% 40%}
+#ed-occs .ed-art::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(10,2,6,0) 42%,rgba(10,2,6,.62) 78%,rgba(10,2,6,.9) 100%)}
+#ed-occs .ed-art-names{position:absolute;z-index:2;left:8px;right:8px;bottom:28px;text-align:center;
+  font-family:var(--display);font-size:20px;color:#F6E7C8}
+#ed-occs .ed-art-date{position:absolute;z-index:2;left:8px;right:8px;bottom:12px;text-align:center;
+  font-size:10px;color:rgba(246,231,200,.8)}
+
+/* ---------- sheets, in cream ---------- */
+.ed-veil{position:fixed;inset:0;z-index:70;background:rgba(28,20,16,.5)}
+.ed-sheet{position:fixed;left:0;right:0;bottom:0;z-index:80;max-height:82dvh;display:flex;flex-direction:column;
+  background:var(--paper);border-top:1px solid var(--line);border-radius:16px 16px 0 0;
+  box-shadow:0 -24px 60px -24px rgba(28,20,16,.4);padding-bottom:env(safe-area-inset-bottom)}
+.ed-sheet-head{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.ed-sheet-head span{font-family:var(--display);font-size:19px;color:var(--ink)}
+.ed-x{margin-inline-start:auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
+  background:transparent;color:var(--ink-2);font-size:14px;cursor:pointer}
+.ed-sheet-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:14px 14px 22px;color:var(--ink);font-family:var(--ui)}
+.ed-hint{font-size:13px;line-height:1.9;color:var(--ink-2);margin:0 0 12px}
+.ed-field label{color:var(--gold-deep)}
+.ed-field input,.ed-field textarea,.ed-field select{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.ed-field input:focus,.ed-field textarea:focus{border-color:var(--gold)}
+.ed-btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px}
+.ed-btn--solid{background:var(--forest);color:var(--paper);border-color:transparent}
+.ed-toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translate(-50%,10px);
+  background:var(--ink);color:var(--paper);border-radius:999px;padding:9px 18px;font-size:13px;opacity:0;
+  transition:opacity .2s,transform .2s;z-index:90;pointer-events:none}
+.ed-toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* the kit's own chrome does not belong in the editor page */
+#ed-bar .ed-chip{display:none}
+.inv-music{display:none}
+#invite .inv-lightbox{position:absolute}

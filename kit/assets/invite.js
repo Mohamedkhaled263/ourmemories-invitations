@@ -450,26 +450,35 @@
     });
     document.body.appendChild(btn);
     var ctx = null, timer = null, on = false, audio = null;
-    btn.addEventListener('click', function () {
+    function startMusic() {
       var label = document.getElementById('inv-music-label');
-      if (!on) {
-        if (mode === 'file' && d.music.src) {
-          audio = audio || new Audio(d.music.src);
-          audio.loop = true; audio.volume = .6; audio.play().catch(function () { });
-        } else {
-          try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); }
-          catch (e) { label.textContent = '—'; return; }
-          phrase();
-          timer = setInterval(phrase, mood.gap);
-        }
-        on = true; btn.setAttribute('aria-pressed', 'true'); label.textContent = 'إيقاف';
+      if (on) return;
+      if (mode === 'file' && d.music.src) {
+        audio = audio || new Audio(d.music.src);
+        audio.loop = true; audio.volume = .6; audio.play().catch(function () { });
       } else {
-        if (audio) audio.pause();
-        if (timer) { clearInterval(timer); timer = null; }
-        on = false; btn.setAttribute('aria-pressed', 'false');
-        label.textContent = (d.music && d.music.labelAr) || 'music';
+        try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); }
+        catch (e) { if (label) label.textContent = '—'; return; }
+        phrase();
+        timer = setInterval(phrase, mood.gap);
       }
-    });
+      on = true; btn.setAttribute('aria-pressed', 'true');
+      if (label) label.textContent = 'إيقاف';
+    }
+    function stopMusic() {
+      var label = document.getElementById('inv-music-label');
+      if (audio) audio.pause();
+      if (timer) { clearInterval(timer); timer = null; }
+      on = false; btn.setAttribute('aria-pressed', 'false');
+      if (label) label.textContent = (d.music && d.music.labelAr) || 'music';
+    }
+    btn.addEventListener('click', function () { if (on) stopMusic(); else startMusic(); });
+    /* the guest's tap that opens the invitation is the interaction that lets the
+       music start: the open button, or anywhere on the envelope cover */
+    var opener = document.getElementById('inv-open');
+    if (opener) opener.addEventListener('click', startMusic);
+    var cover = document.getElementById('cover');
+    if (cover) cover.addEventListener('pointerdown', function () { setTimeout(startMusic, 0); }, { once: true });
     function phrase() {
       if (!ctx) return;
       var t0 = ctx.currentTime + .05;

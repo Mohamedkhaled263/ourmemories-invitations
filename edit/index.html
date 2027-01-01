@@ -3,44 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#33060F">
-<title>عدّل دعوتك — OUR MEMORIES</title>
-<link rel="stylesheet" href="../assets/om/site.css?v=hero2">
+<meta name="theme-color" content="#FBF6EC">
+<title>عدّلي دعوتك — OUR MEMORIES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../kit/assets/base.css?v=c08ce3fc">
 <link rel="stylesheet" href="../kit/templates/01-burgundy-gold/theme.css?v=f881df51">
 <link rel="stylesheet" href="../kit/assets/palette.css?v=8262f7d9">
 <link rel="stylesheet" href="../kit/assets/editor.css?v=55b72034">
-<link rel="stylesheet" href="../assets/om/editor-desk.css?v=2">
+<link rel="stylesheet" href="../assets/om/editor-redesign.css?v=1">
 </head>
 <body data-sections="full" data-cover="envelope" data-theme="01-burgundy-gold" data-data="../kit/data/ahmed-sara.json">
-<header class="hdr" id="hdr">
-  <div class="hdr-in">
-    <a class="brand" href="../"><b>OUR MEMORIES</b><span>دعوات إلكترونية</span></a>
-    <nav class="nav">
-      <a href="../" data-nav="home">الرئيسية</a>
-      <a href="../designs/" data-nav="designs">التصميمات</a>
-      <a href="../pricing/" data-nav="pricing">الأسعار</a>
-      <a href="../edit/" data-nav="order" class="on">اطلبي دعوة</a>
-      <a href="../account/" data-nav="account">حسابي</a>
-    </nav>
-    <a class="hdr-cta" href="../edit/">ابدئي دلوقتي</a>
-    <button class="hdr-burger" id="burger" aria-label="القائمة" aria-expanded="false" aria-controls="drawer">
-      <i></i><i></i><i></i>
-    </button>
+
+<div class="ed-bar" id="ed-bar">
+  <div class="side">
+    <a class="brand" href="../"><b>OUR MEMORIES</b></a>
+    <span class="saved" id="ed-saved"></span>
   </div>
-</header>
-<div class="drawer" id="drawer" hidden>
-  <a href="../" data-nav="home">الرئيسية</a>
-  <a href="../designs/" data-nav="designs">التصميمات</a>
-  <a href="../pricing/" data-nav="pricing">الأسعار</a>
-  <a href="../edit/" data-nav="order" class="on">اطلبي دعوة</a>
-  <a href="../account/" data-nav="account">حسابي</a>
-  <a class="drawer-cta" href="../edit/">ابدئي دلوقتي — مجانًا</a>
-  <p class="drawer-note">التصميم والنشر مجانًا، وأول ٥ ردود من الضيوف علينا.</p>
+  <div class="side">
+    <button class="eye" id="ed-preview-btn" type="button" aria-label="معاينة الضيف">◉</button>
+    <button class="pill" id="ed-publish" type="button">انشري وابعتي</button>
+  </div>
 </div>
 
-<main class="ed-page">
-
+<!-- the way in: one screen, one tap -->
 <div id="ed-start" class="ed-start" hidden>
   <div class="ed-start-in">
     <div class="ed-start-hero">
@@ -54,58 +41,25 @@
       <p class="ed-hero-line">دي دعوة فرح جاهزة — اعملي زيها في دقيقتين.</p>
     </div>
     <div class="ed-start-copy">
-      <button class="ed-start-cta" id="ed-begin">ابدئي دعوتك</button>
-      <p class="ed-hero-sub">اختاري المناسبة، حطي الأسامي والتاريخ وصورتكم، وابعتـيها لينك واحد على واتساب.</p>
+      <button class="ed-start-cta" id="ed-begin" type="button">ابدئي دعوتك</button>
+      <p class="ed-hero-sub">اختاري المناسبة، حطي الأسامي والتاريخ وصورتكم، وابعتيها لينك واحد على واتساب.</p>
       <div class="ed-occs" id="ed-occs"></div>
-      <button class="ed-linkbtn" id="ed-start-resume" hidden>افتح آخر دعوة عدّلتها</button>
+      <button class="ed-linkbtn" id="ed-start-resume" type="button" hidden>افتح آخر دعوة عدّلتها</button>
     </div>
   </div>
 </div>
 
-<div id="invite"></div>
-
-<footer>
-  <div class="wrap">
-    <div class="ftr">
-      <div class="fbrand">
-        <b>OUR MEMORIES</b>
-        <p>دعوات إلكترونية مصرية بالعربي: ظرف بيتفتح، موسيقى، خريطة القاعة، وردود الضيوف في مكان واحد.
-          الدفع فودافون كاش أو إنستاباي.</p>
-        <a class="wa-btn" data-support href="#" hidden>كلمينا على واتساب</a>
-      </div>
-      <div class="fcol">
-        <b>الموقع</b>
-        <a href="../">الرئيسية</a>
-        <a href="../designs/">التصميمات</a>
-        <a href="../pricing/">الأسعار</a>
-        <a href="../faq/">الأسئلة</a>
-      </div>
-      <div class="fcol">
-        <b>حسابك</b>
-        <a href="../edit/">اطلبي دعوة</a>
-        <a href="../account/">حسابي وطلباتي</a>
-        <a href="../account/#track">تابعي طلب بكود</a>
-      </div>
-      <div class="fcol">
-        <b>قانوني</b>
-        <a href="../terms/">الشروط والأحكام</a>
-        <a href="../privacy/">الخصوصية</a>
-        <a href="../refund/">الاسترجاع</a>
-      </div>
-      <p class="fnote">© <span id="year">٢٠٢٦</span> OUR MEMORIES — دعوات إلكترونية · القاهرة، مصر</p>
-    </div>
+<div class="ed-wrap" id="ed-wrap" hidden>
+  <div class="ed-preview">
+    <div class="ed-phone"><div class="screen" id="invite"></div></div>
+    <p class="hint">دي دعوتك زي ما ضيوفك هيشوفوها</p>
   </div>
-</footer>
+  <div class="ed-controls" id="ed-controls"></div>
+</div>
 
-</main>
-
-<div id="ed-bar" class="ed-bar" hidden>
-  <button class="ed-chip" data-sheet="occasion"><i>◆</i><span>المناسبة</span></button>
-  <button class="ed-chip" data-sheet="bg"><i>▤</i><span>الخلفية</span></button>
-  <button class="ed-chip" data-sheet="music"><i>♪</i><span>الموسيقى</span></button>
-  <button class="ed-chip" data-sheet="text"><i>✎</i><span>الكلام</span></button>
-  <button class="ed-chip" data-sheet="colors"><i>◐</i><span>الألوان</span></button>
-  <button class="ed-chip ed-chip--save" data-sheet="save"><i>↗</i><span>حفظ</span></button>
+<div class="ed-bottom" id="ed-bottom" hidden>
+  <button class="eye" type="button" id="ed-preview-btn2" aria-label="معاينة الضيف">◉</button>
+  <button class="pill" type="button" id="ed-publish2">انشري وابعتي</button>
 </div>
 
 <div id="ed-sheet" class="ed-sheet" hidden>
@@ -125,44 +79,6 @@
 <script src="../kit/assets/editor.js?v=5a4c51d4"></script>
 <script src="../assets/om/editor-hook.js?v=42fd71dc" defer></script>
 <script src="../assets/om/inv-cloud.js?v=1" defer></script>
-<script src="../assets/om/site.js?v=49a99cf9"></script>
-<script>
-/* The way in. The CTA and the phone mock start the editor exactly the way an
-   occasion card does; the grid is untouched for anyone who wants to choose
-   first. Page-local, so kit/assets/editor.js stays as it is for /invitation/. */
-(function () {
-  var tries = 0;
-  function begin() {
-    var card = document.querySelector('#ed-occs .ed-occ');
-    if (!card) { if (++tries < 120) requestAnimationFrame(begin); return; }
-    card.click();
-  }
-  function hit(e) {
-    var el = e.target && e.target.closest ? e.target : null;
-    if (!el) return false;
-    return !!(el.closest('#ed-begin') || el.closest('#ed-start .ed-phone'));
-  }
-  document.addEventListener('click', function (e) {
-    if (!hit(e)) return;
-    e.preventDefault();
-    e.stopPropagation();
-    begin();
-  }, true);
-  document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Enter' && e.key !== ' ') return;
-    if (!hit(e)) return;
-    e.preventDefault();
-    e.stopPropagation();
-    begin();
-  }, true);
-  var phone = document.querySelector('#ed-start .ed-phone');
-  if (phone) {
-    phone.setAttribute('role', 'button');
-    phone.setAttribute('tabindex', '0');
-    phone.setAttribute('aria-label', '\u0627\u0628\u062f\u0626\u064a \u062f\u0639\u0648\u062a\u0643');
-    phone.style.cursor = 'pointer';
-  }
-})();
-</script>
+<script src="../assets/om/editor-inline.js?v=1" defer></script>
 </body>
 </html>

@@ -1179,5 +1179,5 @@
     $('#ed-veil').addEventListener('click', closeSheet);
     init();
   });
-  window.__ed = { state: state, openSheet: openSheet, set: set, touch: touch, field: field, group: group, btn: btn, mini: mini, SEC: SEC, ADDABLE: ADDABLE };
+  window.__ed = { state: state, openSheet: openSheet, set: set, touch: touch, field: field, group: group, btn: btn, mini: mini, SEC: SEC, ADDABLE: ADDABLE, setTemplate: setTemplate, TEMPLATES: TEMPLATES, repaint: repaint, KIT: KIT };
 })();
