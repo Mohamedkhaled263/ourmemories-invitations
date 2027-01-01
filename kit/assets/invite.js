@@ -685,6 +685,72 @@
   }
 
   /* ---------- boot ---------- */
+  /* ---------- the page walks down by itself, slowly ---------- */
+  /* The same drift as the guest page: it keeps moving whether or not the guest
+     scrolls, so each section's own animation plays. A wheel, a touch, a key or a
+     form field pauses it and it picks up after a few seconds of quiet; it stops at
+     the end of the page. It never runs inside a frame, so the editor's phone
+     preview stays still, and never inside the editor itself. */
+  function autoWalk(d, root) {
+    if (!window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.self !== window.top) return;
+    if (document.body.classList.contains('ed')) return;
+    var SPEED = 11, RESUME = 4500;
+    var on = false, raf = 0, last = 0, holdUntil = 0, pos = 0;
+    /* the kit pages scroll inside #invite, the guest page scrolls the document */
+    var box = document.getElementById('invite');
+    if (!(box && box.scrollHeight > box.clientHeight + 10 && /auto|scroll/.test(getComputedStyle(box).overflowY))) {
+      box = document.scrollingElement || document.documentElement;
+    }
+    function top() { return box.scrollTop || 0; }
+    function room() { return box.scrollHeight - box.clientHeight; }
+    function move(y) { box.scrollTop = y; }
+    function stop() { on = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
+    function hold(ms) { holdUntil = performance.now() + ms; last = 0; }
+    function tick(ts) {
+      if (!on) return;
+      if (!last) last = ts;
+      var dt = Math.min(0.1, (ts - last) / 1000);
+      last = ts;
+      var y = top();
+      var max = room();
+      var ae = document.activeElement;
+      var typing = ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);
+      if (max < 40) { stop(); return; }
+      if (typing || document.hidden || ts < holdUntil) {
+        pos = y;                              /* paused: stay where the guest is */
+      } else {
+        if (y >= max - 2) { stop(); return; }
+        pos = Math.min(max, Math.max(pos, y) + SPEED * dt);
+        move(pos);
+      }
+      raf = requestAnimationFrame(tick);
+    }
+    function start() {
+      if (on) return;
+      on = true; last = 0; pos = top();
+      raf = requestAnimationFrame(tick);
+    }
+    window.addEventListener('wheel', function () { hold(RESUME); }, { passive: true });
+    window.addEventListener('touchstart', function () { hold(RESUME); }, { passive: true });
+    window.addEventListener('touchmove', function () { hold(RESUME); }, { passive: true });
+    window.addEventListener('pointerdown', function () { hold(RESUME); }, { passive: true });
+    window.addEventListener('keydown', function (e) {
+      if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].indexOf(e.key) < 0) return;
+      hold(e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'Home' ? RESUME * 2 : RESUME);
+    });
+    document.addEventListener('focusin', function (e) {
+      if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) hold(60000);
+    });
+    document.addEventListener('input', function () { hold(60000); });
+    document.addEventListener('visibilitychange', function () { last = 0; });
+    /* the open button scrolls to the names smoothly: let that land first */
+    var opener = document.getElementById('inv-open');
+    if (opener) opener.addEventListener('click', function () { setTimeout(start, 1600); });
+    else setTimeout(start, 2500);
+    return { stop: stop };
+  }
+
   function boot(d) {
     var root = document.getElementById('invite') || document.body;
     root.classList.add('inv');
@@ -703,6 +769,7 @@
     addBackgrounds(d, root);
     applySectionBg(d, root);
     mountMusic(d, root);
+    autoWalk(d, root);
     if (fullMode()) scrollReveal(root);
     document.documentElement.classList.add('inv-js');
     document.title = pair(d, 'ar').two
