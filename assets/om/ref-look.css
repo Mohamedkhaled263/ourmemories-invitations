@@ -1,0 +1,231 @@
+/* OUR MEMORIES — the reference look.
+   Built from the three references Mohamed sent (the measured mechanics sheet):
+   cream paper ground, a burgundy lace border down both sides of the invitation,
+   letterspaced English small caps centred between two short rules, burgundy
+   pill buttons, a real embedded map, real dress-code swatches, diamond
+   dividers. Loaded last on the homepage, the invitation page and the editor,
+   so it overrides the earlier surfaces rather than editing them. */
+
+:root{
+  --ref-paper:#FEFAF5;
+  --ref-paper-2:#F5F2EF;
+  --ref-paper-3:#F0E7DF;
+  --ref-burgundy:#5F2E35;      /* lace, rules, buttons */
+  --ref-burgundy-deep:#611E25; /* the envelope band */
+  --ref-ink:#2A0F16;
+  --ref-ink-soft:#5C3A40;
+  --ref-rule:rgba(95,46,53,.22);
+  --ref-rule-soft:rgba(95,46,53,.13);
+  --ref-latin:'Cormorant Garamond',Georgia,serif;
+  /* the lace: a scalloped vine edge, drawn once and repeated down the sides */
+  --ref-lace:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='56' viewBox='0 0 24 56' fill='none' stroke='%235F2E35' stroke-width='.9' stroke-linecap='round'%3E%3Cpath d='M12 0v56' stroke-opacity='.5'/%3E%3Cpath d='M12 8c-6 3-9 8-9 14 0 5 4 9 9 9s9-4 9-9c0-6-3-11-9-14z' stroke-opacity='.55'/%3E%3Cpath d='M12 22c-2 2-3 4-3 6' stroke-opacity='.5'/%3E%3Cpath d='M12 22c2 2 3 4 3 6' stroke-opacity='.5'/%3E%3Ccircle cx='12' cy='35' r='1.6' fill='%235F2E35' stroke='none' fill-opacity='.55'/%3E%3Cpath d='M4 40c4 2 6 5 8 9 2-4 4-7 8-9' stroke-opacity='.45'/%3E%3Cpath d='M12 49v7' stroke-opacity='.4'/%3E%3C/svg%3E");
+}
+
+/* =====================================================================
+   the invitation page: cream room, lace edges, caps-with-rules headings
+   ===================================================================== */
+
+/* the palette is ten surfaces (theme.css); remap them so the page turns to
+   paper and burgundy without touching a single rule inside it */
+body{
+  --room:#FEFAF5;         --room-rgb:254 250 245;
+  --room-deep:#F5F2EF;    --room-deep-rgb:245 242 239;
+  --room-line:#F0E7DF;    --room-line-rgb:240 231 223;
+  --room-lift:#FFFDF9;    --room-lift-rgb:255 253 249;
+  --room-shade-2:#EFE3D2; --room-shade-2-rgb:239 227 210;
+  --on-room:#2A0F16;      --on-room-rgb:42 15 22;
+  --on-room-soft:#5C3A40; --on-room-soft-rgb:92 58 64;
+  --gold-type:#5F2E35;    --gold-type-rgb:95 46 53;
+  --gold-ink:#5F2E35;     --gold-ink-rgb:95 46 53;
+  --gold-rule-rgb:95 46 53;
+  background:#FEFAF5;
+  color:var(--ref-ink);
+}
+
+/* the sealed envelope stays burgundy: it is the one dark object on the paper */
+.gate{
+  --room-rgb:74 16 29; --room-deep-rgb:58 11 21; --room-line-rgb:97 30 37;
+  --room-lift-rgb:126 35 52; --on-room-rgb:243 227 207;
+}
+
+/* the lace border down both sides of the invitation column, full height */
+body:not([data-page]) main{position:relative}
+body:not([data-page]) main::before,body:not([data-page]) main::after{
+  content:"";position:absolute;top:0;bottom:0;width:24px;z-index:1;pointer-events:none;
+  background:var(--ref-lace) repeat-y center top/24px 56px;
+  opacity:.5;
+}
+body:not([data-page]) main::before{left:0}
+body:not([data-page]) main::after{right:0;transform:scaleX(-1)}
+@media(min-width:760px){
+  body:not([data-page]) main::before{left:calc(50% - 236px)}
+  body:not([data-page]) main::after{right:calc(50% - 236px)}
+}
+
+/* section headings: English small caps, letterspaced, between two short rules */
+.k,.cal .k,.det .k,.dress .k,.rsvp .k,.gifts .k,footer .k{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  font-family:var(--ref-latin);font-size:11.5px;letter-spacing:.36em;text-transform:uppercase;
+  color:var(--ref-burgundy);margin:0 0 var(--om-4);padding:0;
+}
+.k::before,.k::after{
+  content:"";display:block;width:22px;height:1px;background:currentColor;opacity:.75;flex:0 0 auto;
+}
+
+/* section dividers: a small diamond, never a card and never a rule */
+.part > section:not(:first-of-type)::before{
+  content:"";display:block;width:6px;height:6px;margin:0 auto var(--om-5);
+  background:var(--ref-burgundy);opacity:.45;transform:rotate(45deg);
+}
+
+/* every action is a burgundy pill */
+.act,.acts .act{
+  background:var(--ref-burgundy);color:#FEFAF5;border:0;border-bottom:0;border-radius:999px;
+  min-height:46px;padding:0 22px;font-family:var(--ref-latin);font-size:12px;
+  letter-spacing:.2em;text-transform:uppercase;font-weight:600;
+}
+.act svg{color:#F3E3CF}
+.send{
+  background:var(--ref-burgundy);color:#FEFAF5;border:0;border-radius:999px;
+  font-family:var(--ref-latin);letter-spacing:.2em;
+}
+.pick button{
+  background:var(--ref-burgundy);color:#FEFAF5;border:0;border-radius:999px;
+}
+.pick button[aria-pressed="true"]{background:var(--ref-burgundy-deep);box-shadow:inset 0 0 0 2px #FEFAF5}
+
+/* the map: a rounded card holding a real map, then the pill under it */
+.mapcard{
+  margin:var(--om-5) 0 var(--om-4);border-radius:14px;overflow:hidden;
+  border:1px solid var(--ref-rule);background:var(--ref-paper-2);
+  aspect-ratio:4/3;position:relative;
+}
+.mapcard iframe{display:block;width:100%;height:100%;border:0;filter:saturate(.85)}
+
+/* dress code swatches: real circles, room to breathe, caps labels */
+.sw{gap:var(--om-5);flex-wrap:wrap;justify-content:center}
+.sw li{
+  flex-direction:column;gap:6px;font-family:var(--ref-latin);font-size:10.5px;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--ref-ink-soft);
+}
+.sw i{
+  width:34px;height:34px;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.35),inset 0 -2px 4px rgba(0,0,0,.18),
+    0 0 0 1px var(--ref-rule),0 3px 8px -3px rgba(42,15,22,.35);
+}
+
+/* the paper sections lose their old panel tint: same paper as the room */
+.names,.dress,.invite,.day,.info,.story,.gal,.cal,.det,.rsvp,.gifts,footer{
+  background:transparent;
+}
+
+/* =====================================================================
+   the homepage: same paper, same burgundy, same caps
+   ===================================================================== */
+body[data-page="home"],body[data-page="designs"],body[data-page="pricing"]{
+  --bg:#FEFAF5; --bg2:#F5F2EF; --bg3:#F0E7DF;
+  --gold:#5F2E35; --gold2:#5F2E35; --gold3:#4A222A;
+  --ink:#2A0F16; --dim:rgba(42,15,22,.72); --dim2:rgba(42,15,22,.5);
+  --line:rgba(95,46,53,.24); --line2:rgba(95,46,53,.14);
+  --card:rgba(95,46,53,.04);
+  background:
+    linear-gradient(rgba(254,250,245,.94),rgba(254,250,245,.94)),
+    url("img/paper-cream-600.webp") 0 0/600px auto repeat;
+  color:var(--ink);
+}
+.hdr{background:rgba(254,250,245,.86);border-bottom:1px solid var(--line2)}
+.hdr.on{background:rgba(254,250,245,.97);border-bottom-color:var(--line2)}
+.brand b{color:#5F2E35}
+.brand span{color:rgba(42,15,22,.5)}
+.nav a{color:rgba(42,15,22,.72)}
+.nav a:hover,.nav a.on{color:#5F2E35;background:rgba(95,46,53,.07)}
+.hdr-cta{background:#5F2E35;color:#FEFAF5;box-shadow:none;font-weight:600}
+.hdr-burger{background:rgba(95,46,53,.05);border-color:var(--line2)}
+.hdr-burger i{background:#5F2E35}
+.drawer{background:rgba(254,250,245,.99)}
+.drawer a{color:var(--ink);border-bottom-color:var(--line2)}
+.drawer a.on{color:#5F2E35}
+.drawer-cta{background:#5F2E35;color:#FEFAF5}
+.drawer .drawer-note{color:rgba(42,15,22,.5)}
+
+.btn{background:#5F2E35;color:#FEFAF5;border:0;font-weight:600;box-shadow:none}
+.btn--solid{background:#5F2E35;color:#FEFAF5;box-shadow:none}
+.btn--ghost{background:transparent;color:#5F2E35;border:0;border-bottom:1px solid rgba(95,46,53,.4);
+  border-radius:0;padding:0 6px;min-height:44px}
+
+h1,h2,h3{color:#5F2E35}
+h1 em{color:var(--ink)}
+.sec-head p,.lead,.step p,.feat p,.price-line,.paynote,.final p,.doc p,.doc li,.ftr a,.faq .ans{color:rgba(42,15,22,.72)}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;border:0;padding:0;border-radius:0;
+  font-family:var(--ref-latin);font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;
+  color:#5F2E35;margin:0 0 16px;
+}
+.eyebrow::before,.eyebrow::after{content:"";width:20px;height:1px;background:currentColor;opacity:.75}
+.price-line b{color:#5F2E35}
+.trust,.trust span{color:rgba(42,15,22,.5)}
+
+.stage-note a,.open-cta a{background:#5F2E35;color:#FEFAF5;font-weight:600}
+.stage-note span{color:rgba(42,15,22,.5)}
+.phone{background:linear-gradient(180deg,#5F2E35,#3A0B15);border-color:rgba(95,46,53,.5);
+  box-shadow:0 40px 70px -34px rgba(42,15,22,.55),0 0 0 1px rgba(255,255,255,.04) inset}
+.screen{background:#FEFAF5}
+
+.step,.feat .art,.price-box,.gal a,.gal-more a,.back{background:#FFFDF9;border-color:var(--line2)}
+.step .num{border-color:rgba(95,46,53,.3);color:#5F2E35}
+.step h3,.feat h3,.price-box h3,.gal b,.feat .more,.gal-more a,.back,.doc h2,.doc a,
+.ftr .fcol b,.ftr .fbrand b{color:#5F2E35}
+.step .art,.feat .art{background:rgba(95,46,53,.05)}
+.occ{background:linear-gradient(180deg,#FFFDF9,#F6EAD9);border-color:var(--line2)}
+.occ b{color:#5F2E35}
+.occ em{color:rgba(42,15,22,.6)}
+.occ .go{color:rgba(42,15,22,.45)}
+.occ::before{background:linear-gradient(180deg,#FFFDF7,#F6EAD9)}
+.occ::after{border-top-color:#5F2E35}
+.price-box{background:#FFFDF9;box-shadow:0 30px 60px -44px rgba(42,15,22,.4)}
+.ptable li{border-bottom-color:var(--line2)}
+.ptable b{color:#5F2E35}
+.ptable span{color:var(--ink)}
+.ptable small{color:rgba(42,15,22,.5)}
+.inc li::before,.faq summary::before{color:#5F2E35}
+.faq summary{color:var(--ink)}
+footer{background:none;border-top-color:var(--line2)}
+.mock .ln{background:rgba(95,46,53,.16)}
+.mock .ln.gold{background:#5F2E35}
+.mock .chip{border-color:rgba(95,46,53,.3);color:#5F2E35}
+.mock .map{background:repeating-linear-gradient(45deg,rgba(95,46,53,.1) 0 10px,transparent 10px 20px),rgba(95,46,53,.04)}
+.mock .pin{background:#5F2E35;box-shadow:0 0 0 6px rgba(95,46,53,.15)}
+.mock .note{background:rgba(95,46,53,.05);border-color:rgba(95,46,53,.15);color:rgba(42,15,22,.72)}
+.crumb,.crumb a{color:rgba(42,15,22,.55)}
+.page-h p{color:rgba(42,15,22,.72)}
+
+/* the envelope screen's own eyebrow gets the same caps-and-rules treatment */
+.names .om-eyebrow{
+  display:inline-flex;align-items:center;gap:12px;font-size:11.5px;letter-spacing:.36em;
+  color:var(--ref-burgundy);
+}
+.names .om-eyebrow::before,.names .om-eyebrow::after{
+  content:"";display:block;width:22px;height:1px;background:currentColor;opacity:.75;
+}
+/* the couple's names are the one calligraphic line on the page */
+.names h1{font-family:var(--om-calligraphy);font-weight:400;color:var(--ref-ink)}
+
+/* the secondary type that the colourway tables painted in gold on a dark room
+   is burgundy on paper; the alpha floors rise so nothing drops below reading */
+body{
+  --gold-type-room:#5F2E35;   --gold-type-room-rgb:95 46 53;
+  --tint-dow-rgb:42 15 22;    --tint-hall-rgb:92 58 64;   --tint-mark-rgb:92 58 64;
+  --a-dow:.68; --a-hall:.86; --a-mark:.8; --a-text:.94; --rule-a-min:.55;
+}
+.info-row .lbl,.day b,.story b,.cal .k,.sw li,.dow span{color:#5F2E35}
+
+/* the two RSVP choices are two separate pills, never one merged shape */
+.pick{display:flex;flex-direction:column;gap:12px}
+.pick button{min-height:58px;padding:10px 22px;justify-content:center;text-align:center}
+.pick .pick-en{font-family:var(--ref-latin);letter-spacing:.2em}
+
+/* on a wide screen the invitation stays one phone-wide column: photographs sit
+   inside it, never full-bleed across the desk */
+@media(min-width:760px){
+  .om-band,.story,.gal{max-width:420px;margin-left:auto;margin-right:auto}
+}
