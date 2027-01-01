@@ -458,7 +458,8 @@
     cursor:pointer}
   .stepper button:disabled{opacity:.32}
   .stepper span{font-family:var(--om-ui);font-size:20px;color:var(--om-wine-900);min-width:24px;text-align:center}
-  .send:hover{background:var(--env-flap-4)}
+  /* when the bar comes up the label goes to cream: wine on wine was 1.26:1 */
+  .send:hover,.send:focus-visible{background:var(--env-flap-4);color:var(--om-cream-100)}
   .send:focus-visible{outline:none;box-shadow:0 0 0 2px var(--om-cream-100),0 0 0 4px var(--om-gold-600)}
   .thanks{display:none;text-align:center;padding:var(--om-5) 0 0;border:0;border-top:1px solid rgb(var(--gold-rgb) / .5);border-radius:0}
   .thanks b{display:block;font-family:var(--om-display);font-size:24px;margin-bottom:8px}
