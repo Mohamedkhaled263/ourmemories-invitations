@@ -567,7 +567,7 @@
     sec.id = 'gifts';
     sec.appendChild(el('div', 'inv-frame'));
     heading(sec, c.giftsTitleAr || 'هدية', c.giftsTitleEn || 'Gift');
-    var line = el('p', 'inv-k', esc(c.giftsLineAr || 'لو حبيتوا تجيبوا هدية، التحويل على إنستاباي.'));
+    var line = el('p', 'inv-k', esc(c.giftsLineAr || 'وجودكم هو الهدية.'));
     line.style.cssText = 'text-align:center;line-height:1.9;margin:0 auto 18px;max-width:300px';
     sec.appendChild(line);
 
@@ -578,7 +578,8 @@
     panel.id = 'inv-gift-panel';
     panel.hidden = true;
     panel.style.cssText = 'margin:16px auto 0;max-width:300px;text-align:center';
-    panel.innerHTML = '<div class="inv-k" style="margin:0 0 6px">InstaPay · إنستاباي</div>' +
+    panel.innerHTML = '<div style="font-size:15px;line-height:1.8;margin:0 0 10px">' + esc(c.giftCuteAr || 'ولو حبيتوا تفرحونا زيادة') + '</div>' +
+      '<div class="inv-k" style="margin:0 0 6px">InstaPay · إنستاباي</div>' +
       '<div id="inv-gift-handle" dir="ltr" style="font-size:17px;line-height:1.7;word-break:break-all;margin:0 0 12px">' + esc(handle) + '</div>' +
       '<button type="button" class="inv-btn" id="inv-gift-copy">' + esc(c.giftCopyAr || 'انسخ العنوان') + '</button>';
     sec.appendChild(btn);

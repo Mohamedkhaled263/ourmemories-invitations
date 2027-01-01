@@ -197,6 +197,8 @@
     color:var(--om-cream-100);margin:0;line-height:1.5}
   .gate .g-names-en{font-family:var(--om-latin);font-size:11px;letter-spacing:.3em;text-transform:uppercase;
     color:rgba(243,227,207,.72);margin:6px 0 0}
+  .gate .g-when{font-family:var(--om-body);font-size:14px;letter-spacing:.01em;line-height:1.8;
+    color:rgba(243,227,207,.88);margin:10px 0 0}
   .gate .cta{min-height:48px;padding:0 22px;border:0;border-radius:0;position:relative;
     background:transparent;color:var(--om-cream-100);font-family:var(--om-latin);font-size:12px;
     letter-spacing:.26em;text-transform:uppercase;font-weight:400;
@@ -413,6 +415,7 @@
   .gift-cap{font-family:var(--om-body);font-size:13px;color:rgba(243,227,207,.82);letter-spacing:.02em}
   .gift-panel{margin:var(--om-4) auto 0;max-width:300px;border-top:1px solid rgba(201,164,92,.5);padding-top:var(--om-4)}
   .gift-panel[hidden]{display:none}
+  .gift-cute{font-family:var(--om-body);font-size:15px;color:rgba(243,227,207,.9);margin:0 0 10px;line-height:1.8}
   .gift-lbl{font-family:var(--om-body);font-size:12px;color:var(--om-gold-500);letter-spacing:.14em;margin:0 0 6px}
   .gift-handle{font-family:var(--om-ui);font-size:17px;color:var(--om-cream-100);margin:0 0 12px;word-break:break-all}
   .gift-copy{font-family:var(--om-body);font-size:13px;color:var(--om-cream-100);background:rgba(201,164,92,.16);
@@ -841,12 +844,9 @@
     </button>
   </div>
   <div class="stack">
-    <p class="line">A Love Letter From</p>
     <p class="g-names">أحمد وسارة</p>
     <p class="g-names-en">Ahmed &amp; Sara</p>
-    <p class="om-news" id="news">
-      <span class="om-news-t">AN UNMISSABLE EVENT</span>
-    </p>
+    <p class="g-when">الجمعة ٢١ مايو ٢٠٢٧</p>
     <button class="cta" id="open" type="button">Open The Invitation</button>
     <p class="hint">OUR MEMORIES</p>
   </div>
@@ -1030,7 +1030,7 @@
   <section class="gifts" id="gifts" data-instapay="ahmed.sara@instapay" hidden>
     <div class="wrap">
       <p class="k">Gift</p>
-      <p class="ask">وجودكم هو الهدية. ولو حبيتوا، التحويل على إنستاباي.</p>
+      <p class="ask">وجودكم هو الهدية.</p>
       <button class="gift" id="gift-btn" type="button" aria-expanded="false" aria-controls="gift-panel">
         <span class="gift-art" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1042,6 +1042,7 @@
         <span class="gift-cap" id="gift-cap">افتح الهدية</span>
       </button>
       <div class="gift-panel" id="gift-panel" hidden>
+        <p class="gift-cute">ولو حبيتوا تفرحونا زيادة</p>
         <p class="gift-lbl">إنستاباي</p>
         <p class="gift-handle" id="gift-handle" dir="ltr"></p>
         <button class="gift-copy" id="gift-copy" type="button">انسخ العنوان</button>
