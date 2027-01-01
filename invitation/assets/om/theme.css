@@ -15,6 +15,11 @@
   --ink-soft:var(--om-ink-600); --ink-soft-rgb:92 58 64;
   --gold:var(--om-gold-500); --gold-rgb:201 164 92;
   --gold-ink:var(--om-gold-600); --gold-ink-rgb:168 131 63;
+  /* gold for TYPE on the paper panels. The decorative gold above is 1.9-2.9:1
+     against cream, which is right for a rule or a seal edge and wrong for small
+     caps a guest has to read. This one is the same hue, darker, and clears 4.5:1
+     on the paper. Use it only for text that sits on paper. */
+  --gold-type:#7E5F1C; --gold-type-rgb:126 95 28;
   --seal:var(--om-wine-600); --seal-rgb:107 26 42;
   /* the rest of the colours this page actually uses, one name each */
   --room-lift:#7E2334; --room-lift-rgb:126 35 52;
