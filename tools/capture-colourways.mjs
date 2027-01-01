@@ -75,12 +75,17 @@ if (!['arch', 'kit', 'gate'].includes(source)) {
 const settleMs = Number(arg('settle', 1400));
 const chrome = process.env.CHROME || 'google-chrome';
 
-const plan = only ? COLOURWAYS.filter((c) => c.slug === only) : COLOURWAYS;
-if (!plan.length) {
-  console.error('No colourway matches --slug ' + only);
-  console.error('Known slugs: ' + COLOURWAYS.map((c) => c.slug).join(', '));
-  process.exit(2);
-}
+const plan = only
+  ? String(only).split(',').map((s) => s.trim()).filter(Boolean).map((slug) => {
+      const c = COLOURWAYS.find((x) => x.slug === slug);
+      if (!c) {
+        console.error('Unknown slug: ' + slug);
+        console.error('Known slugs: ' + COLOURWAYS.map((x) => x.slug).join(', '));
+        process.exit(2);
+      }
+      return c;
+    })
+  : COLOURWAYS;
 
 function urlFor(c) {
   if (source === 'gate') {

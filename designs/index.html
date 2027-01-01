@@ -3,90 +3,186 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#15040B">
 <title>Our Memories — مكتبة التصاميم</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Noto+Naskh+Arabic:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/om/site.css?v=hero2">
 <style>
-:root{--cream:#F7F1E6;--paper:#FFFBF3;--line:#E6D6BE;--ink:#2A1A16;--muted:#7A6258;--gold:#8A6A46}
-*{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
-.wrap{max-width:560px;margin:0 auto;padding:26px 18px 40px}
-.kick{font-family:"Cormorant Garamond",serif;font-size:10px;letter-spacing:.34em;color:var(--gold);text-align:center}
-h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:26px;letter-spacing:.16em;text-align:center;margin:8px 0 6px}
-.sub{text-align:center;font-size:12px;color:var(--muted);margin:0}
-.sell{text-align:center;font-size:11.5px;color:var(--gold);margin:8px 0 0}
-.price{text-align:center;font-size:11px;color:#5E4A40;margin:6px 0 0}
-.rule{height:1px;background:var(--line);margin:18px 0}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 10px 26px rgba(70,30,20,.10)}
-.tile{display:block;background:#2A0F16}
+/* the library: one card, ten colours, on the site's own shell */
+.lib{max-width:1040px}
+.lib-head{text-align:center;margin:0 0 22px}
+.lib .kick{font-family:'Cormorant Garamond',serif;font-size:10px;letter-spacing:.34em;color:var(--gold);text-align:center}
+.lib h1{margin:6px 0 8px;letter-spacing:.04em}
+.lib .sub{text-align:center;font-size:14px;color:var(--ink);opacity:.82;margin:0}
+.lib .sell{text-align:center;font-size:13.5px;color:var(--gold2);margin:10px 0 0;opacity:.9}
+.lib .price{text-align:center;font-size:12.5px;color:var(--dim);margin:8px 0 0}
+.lib .rule{height:1px;background:var(--line2);margin:22px 0}
+
+.lib-grid{display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
+.card{background:rgba(255,250,240,.03);border:1px solid var(--line2);border-radius:18px;overflow:hidden}
+.tile{display:block;background:#1B0409;position:relative}
 .tile img{display:block;width:100%;height:auto}
-.meta{padding:14px 16px 16px}
-.name{font-family:"Amiri",serif;font-weight:700;font-size:22px;text-align:center}
-.en{font-family:"Cormorant Garamond",serif;font-size:10px;letter-spacing:.3em;color:var(--gold);text-align:center;margin-top:4px}
-.count{text-align:center;font-size:11px;color:var(--muted);margin-top:6px}
-.sws{display:grid;grid-template-columns:repeat(5,1fr);gap:12px 6px;margin-top:18px}
+.meta{padding:16px 18px 20px}
+.name{font-family:'Amiri',serif;font-weight:700;font-size:24px;text-align:center;color:var(--gold2)}
+.en{font-family:'Cormorant Garamond',serif;font-size:10px;letter-spacing:.3em;color:var(--gold);text-align:center;margin-top:4px}
+.count{text-align:center;font-size:12px;color:var(--dim);margin-top:8px}
+.sws{display:grid;grid-template-columns:repeat(5,1fr);gap:14px 6px;margin-top:20px}
 .sw{background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
-.dot{display:block;width:40px;height:40px;border-radius:50%;margin:0 auto 6px;position:relative;transition:transform .15s}
+.dot{display:block;width:40px;height:40px;border-radius:50%;margin:0 auto 7px;position:relative;transition:transform .15s}
 .dot i{position:absolute;inset:9px;border-radius:50%;opacity:.9}
 .sw.on .dot{transform:scale(1.08);outline:2px solid var(--gold);outline-offset:3px}
-.sw b{font-weight:500;font-size:11.5px;color:#5E4A40;line-height:1.3;display:block;white-space:nowrap}
-.open{display:block;margin:18px auto 0;padding:12px 22px;border:1px solid var(--gold);border-radius:999px;background:none;color:var(--gold);font-family:inherit;font-size:12px;letter-spacing:.06em;cursor:pointer}
-.note{margin-top:14px;font-size:10px;color:var(--gold);text-align:center}
+.sw b{font-weight:400;font-size:12px;color:var(--ink);line-height:1.3;display:block;white-space:nowrap;opacity:.86}
+.sw.on b{color:var(--gold2);opacity:1}
+.open{display:block;margin:22px auto 0;min-height:52px;padding:0 30px;border:0;border-radius:999px;
+  background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2A1004;font-family:inherit;
+  font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 14px 30px -18px var(--gold)}
+.note{margin-top:14px;font-size:11.5px;color:var(--dim2);text-align:center}
+
+@media(min-width:900px){
+  .lib-grid{grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:34px}
+  .lib-head{grid-column:1/-1}
+  .meta{padding:20px 24px 24px}
+  .sws{grid-template-columns:repeat(5,1fr);gap:18px 8px;margin-top:0}
+  .dot{width:44px;height:44px;margin:0 auto 8px}
+  .open{width:100%}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="kick">OUR MEMORIES</div>
-  <h1>THE LIBRARY</h1>
-  <p class="sub">تصميم واحد · عشر ألوان</p>
-  <p class="sell">بدّلي اللون في أي وقت، كلامك وصورك زي ما هما.</p>
-  <p class="price" data-om="rule-line">التصميم والنشر مجانًا · أول ٥ ردود علينا · بعدها ١٩٩ جنيه مرة واحدة</p>
-  <div class="rule"></div>
-  <article class="card" data-design="the-letter" data-colourways="burgundy-letter,emerald-palace,ivory-blush,midnight-nile,black-tie,olive-grove">
-    <a class="tile" id="tile" href="../invitation/" aria-label="معاينة الرسالة العنابية">
-      <img id="shot" src="../assets/om/img/colourways/burgundy-letter.webp" alt="معاينة الدعوة">
-    </a>
-    <div class="meta">
-      <div class="name">الرسالة</div>
-      <div class="en">THE LETTER</div>
-      <div class="count" id="selname">الرسالة العنابية · عشر ألوان</div>
-      <div class="sws" role="group" aria-label="اختيار اللون">
-      <button class="sw on" type="button" data-slug="burgundy-letter" data-page="../burgundy-letter-arch.html" data-full="الرسالة العنابية" aria-pressed="true">
-        <span class="dot" style="background:#3A0B15;box-shadow:inset 0 0 0 1px #C9A45C"><i style="background:#F6EAD9"></i></span>
-        <b>العنابية</b>
-      </button>      <button class="sw" type="button" data-slug="emerald-palace" data-page="../emerald-palace-arch.html" data-full="القصر الزمردي" aria-pressed="false">
-        <span class="dot" style="background:#061D16;box-shadow:inset 0 0 0 1px #C9A45C"><i style="background:#F5EFDF"></i></span>
-        <b>الزمردي</b>
-      </button>      <button class="sw" type="button" data-slug="ivory-blush" data-page="../ivory-blush-arch.html" data-full="العاج الوردي" aria-pressed="false">
-        <span class="dot" style="background:#C2A196;box-shadow:inset 0 0 0 1px #9A7434"><i style="background:#EFD3C4"></i></span>
-        <b>الوردي</b>
-      </button>      <button class="sw" type="button" data-slug="midnight-nile" data-page="../midnight-nile-arch.html" data-full="النيل الليلي" aria-pressed="false">
-        <span class="dot" style="background:#0A1224;box-shadow:inset 0 0 0 1px #C3C7CE"><i style="background:#F2EFE6"></i></span>
-        <b>الليلي</b>
-      </button>      <button class="sw" type="button" data-slug="black-tie" data-page="../black-tie-arch.html" data-full="الربطة السوداء" aria-pressed="false">
-        <span class="dot" style="background:#080606;box-shadow:inset 0 0 0 1px #C9A45C"><i style="background:#F4EFE6"></i></span>
-        <b>السوداء</b>
-      </button>      <button class="sw" type="button" data-slug="olive-grove" data-page="../olive-grove-arch.html" data-full="بستان الزيتون" aria-pressed="false">
-        <span class="dot" style="background:#21291B;box-shadow:inset 0 0 0 1px #B79A5E"><i style="background:#F2EDDF"></i></span>
-        <b>الزيتون</b>
-      </button>      <button class="sw" type="button" data-slug="terracotta-sand" data-page="../terracotta-sand-arch.html" data-full="الرمل الطيني" aria-pressed="false">
-        <span class="dot" style="background:#D8A87B;box-shadow:inset 0 0 0 1px #8A5A24"><i style="background:#FBF0E0"></i></span>
-        <b>الطيني</b>
-      </button>      <button class="sw" type="button" data-slug="dusty-blue" data-page="../dusty-blue-arch.html" data-full="الأزرق المترب" aria-pressed="false">
-        <span class="dot" style="background:#C3D7E2;box-shadow:inset 0 0 0 1px #6F8593"><i style="background:#F6FAFB"></i></span>
-        <b>المترب</b>
-      </button>      <button class="sw" type="button" data-slug="marble-gold" data-page="../marble-gold-arch.html" data-full="الرخام الذهبي" aria-pressed="false">
-        <span class="dot" style="background:#EDEAE2;box-shadow:inset 0 0 0 1px #9A7434"><i style="background:#FBF9F5"></i></span>
-        <b>الرخام</b>
-      </button>      <button class="sw" type="button" data-slug="kraft-wax" data-page="../kraft-wax-arch.html" data-full="الكرافت الشمعي" aria-pressed="false">
-        <span class="dot" style="background:#5F4631;box-shadow:inset 0 0 0 1px #C9A45C"><i style="background:#F3E7D6"></i></span>
-        <b>الكرافت</b>
-      </button>
-      </div>
-      <button class="open" id="open" type="button">افتحي الدعوة</button>
-      <p class="note">اللون هو الخيار الوحيد اللي بيتغير</p>
-    </div>
-  </article>
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="../"><b>OUR MEMORIES</b><span>دعوات إلكترونية</span></a>
+    <nav class="nav">
+      <a href="../" data-nav="home">الرئيسية</a>
+      <a href="../designs/" data-nav="designs" class="on">التصميمات</a>
+      <a href="../pricing/" data-nav="pricing">الأسعار</a>
+      <a href="../edit/" data-nav="order">اطلبي دعوة</a>
+      <a href="../account/" data-nav="account">حسابي</a>
+    </nav>
+    <a class="hdr-cta" href="../edit/">ابدئي دلوقتي</a>
+    <button class="hdr-burger" id="burger" aria-label="القائمة" aria-expanded="false" aria-controls="drawer">
+      <i></i><i></i><i></i>
+    </button>
+  </div>
+</header>
+<div class="drawer" id="drawer" hidden>
+  <a href="../" data-nav="home">الرئيسية</a>
+  <a href="../designs/" data-nav="designs" class="on">التصميمات</a>
+  <a href="../pricing/" data-nav="pricing">الأسعار</a>
+  <a href="../edit/" data-nav="order">اطلبي دعوة</a>
+  <a href="../account/" data-nav="account">حسابي</a>
+  <a class="drawer-cta" href="../edit/">ابدئي دلوقتي — مجانًا</a>
+  <p class="drawer-note">التصميم والنشر مجانًا، وأول ٥ ردود من الضيوف علينا.</p>
 </div>
+
+<main>
+<section class="sec">
+  <div class="wrap lib">
+    <div class="lib-head">
+      <div class="kick">OUR MEMORIES</div>
+      <h1>THE LIBRARY</h1>
+      <p class="sub">تصميم واحد · عشر ألوان</p>
+      <p class="sell">بدّلي اللون في أي وقت، كلامك وصورك زي ما هما.</p>
+      <p class="price" data-om="rule-line">التصميم والنشر مجانًا · أول ٥ ردود علينا · بعدها ١٩٩ جنيه مرة واحدة</p>
+      <div class="rule"></div>
+    </div>
+
+    <div class="lib-grid">
+      <article class="card" data-design="the-letter" data-colourways="burgundy-letter,emerald-palace,ivory-blush,midnight-nile,black-tie,olive-grove">
+        <a class="tile" id="tile" href="../invitation/?c=burgundy-letter" aria-label="معاينة الرسالة العنابية">
+          <img id="shot" src="../assets/om/img/colourways/burgundy-letter.webp" alt="معاينة الدعوة" width="780" height="1688">
+        </a>
+      </article>
+
+      <div class="meta">
+        <div class="name">الرسالة</div>
+        <div class="en">THE LETTER</div>
+        <div class="count" id="selname">الرسالة العنابية · عشر ألوان</div>
+        <div class="sws" role="group" aria-label="اختيار اللون">
+          <button class="sw on" type="button" data-slug="burgundy-letter" data-page="../burgundy-letter-arch.html" data-full="الرسالة العنابية" aria-pressed="true">
+            <span class="dot" style="background:#3D1216;box-shadow:inset 0 0 0 1px #C9A45C"><i style="background:#F3E3CF"></i></span>
+            <b>العنابية</b>
+          </button>
+          <button class="sw" type="button" data-slug="emerald-palace" data-page="../emerald-palace-arch.html" data-full="القصر الزمردي" aria-pressed="false">
+            <span class="dot" style="background:#0E2A1F;box-shadow:inset 0 0 0 1px #C9A45C"><i style="background:#F3E3CF"></i></span>
+            <b>الزمردي</b>
+          </button>
+          <button class="sw" type="button" data-slug="ivory-blush" data-page="../ivory-blush-arch.html" data-full="العاج الوردي" aria-pressed="false">
+            <span class="dot" style="background:#C2A398;box-shadow:inset 0 0 0 1px #9A7434"><i style="background:#322A28"></i></span>
+            <b>الوردي</b>
+          </button>
+          <button class="sw" type="button" data-slug="midnight-nile" data-page="../midnight-nile-arch.html" data-full="النيل الليلي" aria-pressed="false">
+            <span class="dot" style="background:#192137;box-shadow:inset 0 0 0 1px #C9A45C"><i style="background:#F3E3CF"></i></span>
+            <b>الليلي</b>
+          </button>
+          <button class="sw" type="button" data-slug="black-tie" data-page="../black-tie-arch.html" data-full="الربطة السوداء" aria-pressed="false">
+            <span class="dot" style="background:#1C1712;box-shadow:inset 0 0 0 1px #C9A45C"><i style="background:#F3E3CF"></i></span>
+            <b>السوداء</b>
+          </button>
+          <button class="sw" type="button" data-slug="olive-grove" data-page="../olive-grove-arch.html" data-full="بستان الزيتون" aria-pressed="false">
+            <span class="dot" style="background:#313724;box-shadow:inset 0 0 0 1px #C9A45C"><i style="background:#F3E3CF"></i></span>
+            <b>الزيتون</b>
+          </button>
+          <button class="sw" type="button" data-slug="terracotta-sand" data-page="../terracotta-sand-arch.html" data-full="الرمل الطيني" aria-pressed="false">
+            <span class="dot" style="background:#CCAE8A;box-shadow:inset 0 0 0 1px #9A7434"><i style="background:#352D24"></i></span>
+            <b>الطيني</b>
+          </button>
+          <button class="sw" type="button" data-slug="dusty-blue" data-page="../dusty-blue-arch.html" data-full="الأزرق المترب" aria-pressed="false">
+            <span class="dot" style="background:#B6C3CA;box-shadow:inset 0 0 0 1px #9A7434"><i style="background:#2F3335"></i></span>
+            <b>المترب</b>
+          </button>
+          <button class="sw" type="button" data-slug="marble-gold" data-page="../marble-gold-arch.html" data-full="الرخام الذهبي" aria-pressed="false">
+            <span class="dot" style="background:#CECABF;box-shadow:inset 0 0 0 1px #9A7434"><i style="background:#363532"></i></span>
+            <b>الرخام</b>
+          </button>
+          <button class="sw" type="button" data-slug="kraft-wax" data-page="../kraft-wax-arch.html" data-full="الكرافت الشمعي" aria-pressed="false">
+            <span class="dot" style="background:#72583E;box-shadow:inset 0 0 0 1px #C9A45C"><i style="background:#F3E3CF"></i></span>
+            <b>الكرافت</b>
+          </button>
+        </div>
+        <button class="open" id="open" type="button">افتحي الدعوة</button>
+        <p class="note">اللون هو الخيار الوحيد اللي بيتغير</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ftr">
+      <div class="fbrand">
+        <b>OUR MEMORIES</b>
+        <p>دعوات إلكترونية مصرية بالعربي: ظرف بيتفتح، موسيقى، خريطة القاعة، وردود الضيوف في مكان واحد.
+          الدفع فودافون كاش أو إنستاباي.</p>
+        <a class="wa-btn" data-support href="#" hidden>كلمينا على واتساب</a>
+      </div>
+      <div class="fcol">
+        <b>الموقع</b>
+        <a href="../">الرئيسية</a>
+        <a href="../designs/">التصميمات</a>
+        <a href="../pricing/">الأسعار</a>
+        <a href="../faq/">الأسئلة</a>
+      </div>
+      <div class="fcol">
+        <b>حسابك</b>
+        <a href="../edit/">اطلبي دعوة</a>
+        <a href="../account/">حسابي وطلباتي</a>
+        <a href="../account/#track">تابعي طلب بكود</a>
+      </div>
+      <div class="fcol">
+        <b>قانوني</b>
+        <a href="../terms/">الشروط والأحكام</a>
+        <a href="../privacy/">الخصوصية</a>
+        <a href="../refund/">الاسترجاع</a>
+      </div>
+      <p class="fnote">© <span id="year">٢٠٢٦</span> OUR MEMORIES — دعوات إلكترونية · القاهرة، مصر</p>
+    </div>
+  </div>
+</footer>
+
 <script src="../assets/om/pricing.js?v=after5"></script>
 <script>
 (function(){
@@ -99,12 +195,13 @@ h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:26px;letter-
     var slug=b.getAttribute('data-slug'), page=b.getAttribute('data-page');
     shot.src='../assets/om/img/colourways/'+slug+'.webp';
     var sn=document.getElementById('selname'); if(sn) sn.textContent=(b.getAttribute('data-full')||'')+' · عشر ألوان';
-    tile.href='../invitation/'; tile.setAttribute('aria-label','معاينة '+(b.getAttribute('data-full')||''));
+    tile.href='../invitation/?c='+slug; tile.setAttribute('aria-label','معاينة '+(b.getAttribute('data-full')||''));
     open.setAttribute('data-page',page);
   }
   sws.forEach(function(b){ b.addEventListener('click',function(){pick(b);}); });
-  open.addEventListener('click',function(){ location.href='../invitation/'; });
+  open.addEventListener('click',function(){ location.href='../invitation/?c='+((current&&current.getAttribute('data-slug'))||'burgundy-letter'); });
   if(window.OM_PRICING && window.OM_PRICING.render) window.OM_PRICING.render();
 })();
 </script>
+<script src="../assets/om/site.js?v=49a99cf9"></script>
 </body></html>
