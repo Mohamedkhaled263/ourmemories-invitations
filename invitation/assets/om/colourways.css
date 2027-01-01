@@ -32,13 +32,15 @@
    footer mark. They were tints chosen for a dark room: on a light room the
    weekday headers measured 1.08 and were not there at all. The five rooms that
    need it carry their own tint colour and the alpha that clears 4.5 on the
-   surface the line sits on; the five dark rooms define none of them and keep
-   the values they had. */
+   surface the line sits on. Every room now carries them: the dark rooms lift
+   their weekday headers from .55 to .60-.70 and their footer mark from .55 to
+   .52-.60, which is a tint either way, and keep the hall line at .7. */
 html[data-colourway="black-tie"]{
   --room-rgb:28 23 18; --room-deep-rgb:24 20 15; --room-line-rgb:46 42 37; --room-lift-rgb:107 104 101;
   --seal-rgb:85 45 51;
   --on-room-rgb:243 227 207;
   --orn-rgb:240 216 168; --orn-a:.17;
+  --tint-dow-rgb:217 195 180; --a-dow:.60; --a-hall:.7; --a-mark:.52;
   --gold-rule-rgb:201 164 92; --rule-a-min:0;
   --gold-type-room:#C9A45C; --gold-type-room-rgb:201 164 92;
   --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
@@ -48,6 +50,7 @@ html[data-colourway="burgundy-letter"]{
   --seal-rgb:87 43 50;
   --on-room-rgb:243 227 207;
   --orn-rgb:240 216 168; --orn-a:.17;
+  --tint-dow-rgb:217 195 180; --a-dow:.62; --a-hall:.7; --a-mark:.54;
   --gold-rule-rgb:201 164 92; --rule-a-min:0;
   --gold-type-room:#C9A45C; --gold-type-room-rgb:201 164 92;
   --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
@@ -68,6 +71,7 @@ html[data-colourway="emerald-palace"]{
   --seal-rgb:85 46 51;
   --on-room-rgb:243 227 207;
   --orn-rgb:240 216 168; --orn-a:.17;
+  --tint-dow-rgb:217 195 180; --a-dow:.63; --a-hall:.7; --a-mark:.54;
   --gold-rule-rgb:201 164 92; --rule-a-min:0;
   --gold-type-room:#C9A45C; --gold-type-room-rgb:201 164 92;
   --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
@@ -109,6 +113,7 @@ html[data-colourway="midnight-nile"]{
   --seal-rgb:85 45 55;
   --on-room-rgb:243 227 207;
   --orn-rgb:240 216 168; --orn-a:.17;
+  --tint-dow-rgb:217 195 180; --a-dow:.62; --a-hall:.7; --a-mark:.53;
   --gold-rule-rgb:201 164 92; --rule-a-min:0;
   --gold-type-room:#C9A45C; --gold-type-room-rgb:201 164 92;
   --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
@@ -118,6 +123,7 @@ html[data-colourway="olive-grove"]{
   --seal-rgb:85 48 51;
   --on-room-rgb:243 227 207;
   --orn-rgb:240 216 168; --orn-a:.17;
+  --tint-dow-rgb:217 195 180; --a-dow:.70; --a-hall:.7; --a-mark:.60;
   --gold-rule-rgb:201 164 92; --rule-a-min:0;
   --gold-type-room:#C9A45C; --gold-type-room-rgb:201 164 92;
   --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
