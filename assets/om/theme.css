@@ -1,0 +1,77 @@
+/* Our Memories - the master palette for the invitation page.
+   Ten named surfaces. Every rule in invitation/index.html reads these, and the
+   page carries no colour literal of its own: change these ten and the whole
+   page changes, which is what makes a new design a table rather than a copy.
+   The -rgb triples exist so alpha variants read from the same value. */
+:root{
+  /* THE PALETTE. Ten named surfaces; every rule below reads them, so a new
+     design is a table of ten values rather than a copy of this stylesheet. */
+  --room:var(--om-wine-900); --room-rgb:58 11 21;
+  --room-deep:var(--om-wine-800); --room-deep-rgb:74 16 29;
+  --room-line:var(--om-wine-700); --room-line-rgb:87 20 31;
+  --paper:var(--om-cream-200); --paper-rgb:246 234 217;
+  --paper-shadow:var(--om-cream-300); --paper-shadow-rgb:239 223 201;
+  --ink:var(--om-ink-900); --ink-rgb:42 15 22;
+  --ink-soft:var(--om-ink-600); --ink-soft-rgb:92 58 64;
+  --gold:var(--om-gold-500); --gold-rgb:201 164 92;
+  --gold-ink:var(--om-gold-600); --gold-ink-rgb:168 131 63;
+  /* gold for TYPE on the paper panels. The decorative gold above is 1.9-2.9:1
+     against cream, which is right for a rule or a seal edge and wrong for small
+     caps a guest has to read. This one is the same hue, darker, and clears 4.5:1
+     on the paper. Use it only for text that sits on paper. */
+  --gold-type:#7E5F1C; --gold-type-rgb:126 95 28;
+  --seal:var(--om-wine-600); --seal-rgb:107 26 42;
+  /* the rest of the colours this page actually uses, one name each */
+  --room-lift:#7E2334; --room-lift-rgb:126 35 52;
+  --black:#000000; --black-rgb:0 0 0;
+  --room-shade-2:#3B1119; --room-shade-2-rgb:59 17 25;
+  --room-ink:#250A11; --room-ink-rgb:37 10 17;
+  --room-black:#140409; --room-black-rgb:20 4 9;
+  --c-7c2334:#7C2334; --c-7c2334-rgb:124 35 52;
+  --c-6a1a29:#6A1A29; --c-6a1a29-rgb:106 26 41;
+  --room-deep-3:#430E1A; --room-deep-3-rgb:67 14 26;
+  --paper-lift:#FCF4E6; --paper-lift-rgb:252 244 230;
+  --paper-shade-5:#F4E7D2; --paper-shade-5-rgb:244 231 210;
+  --paper-shade:#E7D5B9; --paper-shade-rgb:231 213 185;
+  --paper-warm:#FBF3E4; --paper-warm-rgb:251 243 228;
+  --paper-shade-3:#EBD9BF; --paper-shade-3-rgb:235 217 191;
+  --paper-shade-4:#EFE6D4; --paper-shade-4-rgb:239 230 212;
+  --room-deep-4:#4A0F1B; --room-deep-4-rgb:74 15 27;
+  --on-room:#F3E3CF; --on-room-rgb:243 227 207;
+  --warn:#8A2B2B; --warn-rgb:138 43 43;
+  --env-flap-4:#5A1522; --env-flap-4-rgb:90 21 34;
+  --room-shade:#3A0D16; --room-shade-rgb:58 13 22;
+  --room-ink-2:#26080F; --room-ink-2-rgb:38 8 15;
+  --room-black-2:#100205; --room-black-2-rgb:16 2 5;
+  --room-lift-2:#71202F; --room-lift-2-rgb:113 32 47;
+  --room-lift-3:#601826; --room-lift-3-rgb:96 24 38;
+  --room-deep-2:#4E121D; --room-deep-2-rgb:78 18 29;
+  --gold-shine-1:#8A6A2E; --gold-shine-1-rgb:138 106 46;
+  --rose:#96293C; --rose-rgb:150 41 60;
+  --room-mid:#5E1220; --room-mid-rgb:94 18 32;
+  --room-shade-3:#38080F; --room-shade-3-rgb:56 8 15;
+  --gold-pale:#F0D8A8; --gold-pale-rgb:240 216 168;
+  --paper-bright:#FBF7EF; --paper-bright-rgb:251 247 239;
+  --paper-shade-2:#E9DFCF; --paper-shade-2-rgb:233 223 207;
+  --gold-deeper:#5E4413; --gold-deeper-rgb:94 68 19;
+  --gold-shine-2:#9A7734; --gold-shine-2-rgb:154 119 52;
+  --gold-deep:#6B4E17; --gold-deep-rgb:107 78 23;
+  --env-shadow:#0A0205; --env-shadow-rgb:10 2 5;
+  --c-080204:#080204; --c-080204-rgb:8 2 4;
+  --c-ffe4c4:#FFE4C4; --c-ffe4c4-rgb:255 228 196;
+  --c-9e4248:#9E4248; --c-9e4248-rgb:158 66 72;
+  --c-1a0409:#1A0409; --c-1a0409-rgb:26 4 9;
+  --c-3a0a14:#3A0A14; --c-3a0a14-rgb:58 10 20;
+  --c-782c28:#782C28; --c-782c28-rgb:120 44 40;
+  --c-28070d:#28070D; --c-28070d-rgb:40 7 13;
+  --c-1c0409:#1C0409; --c-1c0409-rgb:28 4 9;
+  --c-5a1523:#5A1523; --c-5a1523-rgb:90 21 35;
+  --c-120307:#120307; --c-120307-rgb:18 3 7;
+  --c-1e080d:#1E080D; --c-1e080d-rgb:30 8 13;
+  --on-room-soft:#D9C3B4; --on-room-soft-rgb:217 195 180;
+  --white:#FFFFFF; --white-rgb:255 255 255;
+  --c-f7e4ba:#F7E4BA; --c-f7e4ba-rgb:247 228 186;
+  --c-fff0d6:#FFF0D6; --c-fff0d6-rgb:255 240 214;
+  --c-ffe2aa:#FFE2AA; --c-ffe2aa-rgb:255 226 170;
+  --c-ffecc4:#FFECC4; --c-ffecc4-rgb:255 236 196;
+}

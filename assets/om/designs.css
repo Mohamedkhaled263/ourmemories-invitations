@@ -1,0 +1,161 @@
+/* Our Memories — the six ornaments.
+   One per design, set on <html data-motif="...">. Nothing here changes the
+   master's structure: every rule is a pseudo-element on an element the master
+   already has, positioned absolutely, so no section moves and no line of text
+   is crossed. All strokes are 1px and nothing goes above 62%. */
+
+/* 1. HAIRLINE FRAME — one 1px rule inset 16px, top and bottom of a section,
+      never the sides. */
+[data-motif="frame"] section.invite,
+[data-motif="frame"] section.det,
+[data-motif="frame"] section.day,
+[data-motif="frame"] section.info,
+[data-motif="frame"] section.story,
+[data-motif="frame"] section.gal,
+[data-motif="frame"] section.cal,
+[data-motif="frame"] section.rsvp{position:relative}
+[data-motif="frame"] section.invite::before,
+[data-motif="frame"] section.det::before,
+[data-motif="frame"] section.day::before,
+[data-motif="frame"] section.info::before,
+[data-motif="frame"] section.story::before,
+[data-motif="frame"] section.gal::before,
+[data-motif="frame"] section.cal::before,
+[data-motif="frame"] section.rsvp::before{
+  content:'';position:absolute;left:16px;right:16px;top:0;height:1px;
+  background:rgb(var(--gold-rgb) / .62);pointer-events:none}
+[data-motif="frame"] section.invite::after,
+[data-motif="frame"] section.det::after,
+[data-motif="frame"] section.day::after,
+[data-motif="frame"] section.info::after,
+[data-motif="frame"] section.story::after,
+[data-motif="frame"] section.gal::after,
+[data-motif="frame"] section.cal::after,
+[data-motif="frame"] section.rsvp::after{
+  content:'';position:absolute;left:16px;right:16px;bottom:0;height:1px;
+  background:rgb(var(--gold-rgb) / .62);pointer-events:none}
+
+/* 2. POINTED ARCH — one arch outline behind the section eyebrow, apex 8px
+      above it, the two sides running down to the panel edge. */
+[data-motif="arch"] section:has(> .wrap > p.k){position:relative}
+[data-motif="arch"] section > .wrap > p.k{position:relative;z-index:1}
+[data-motif="arch"] section:has(> .wrap > p.k)::before{
+  content:'';position:absolute;left:0;right:0;top:40px;height:176px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100 L0 46 Q0 12 50 2 Q100 12 100 46 L100 100' fill='none' stroke='%23C9A45C' stroke-opacity='.62' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+    center top / 100% 100% no-repeat}
+
+/* 3. DIAMOND RULE — the master's own hairline, with a 4px square turned 45°
+      centred on it. */
+[data-motif="diamond"] .rule{position:relative}
+[data-motif="diamond"] .rule::after{
+  content:'';position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;
+  transform:rotate(45deg);background:rgb(var(--gold-rgb) / .9)}
+
+/* 4. CORNER SCROLL — one 24px arabesque curl at the top-left and top-right of
+      the panel, mirrored. */
+[data-motif="scroll"] #inv{position:relative}
+[data-motif="scroll"] #inv::before,
+[data-motif="scroll"] #inv::after{
+  content:'';position:absolute;top:8px;width:24px;height:24px;pointer-events:none;z-index:2;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 22 C2 10 10 2 22 2 M2 22 C2 14 8 8 16 8 C20 8 22 11 21 14 C20 17 16 18 14 16' fill='none' stroke='%23C9A45C' stroke-opacity='.55' stroke-width='1'/%3E%3C/svg%3E")
+    center / 24px 24px no-repeat}
+[data-motif="scroll"] #inv::before{left:12px}
+[data-motif="scroll"] #inv::after{right:12px;transform:scaleX(-1)}
+
+/* 5. MASHRABIYA LATTICE — a 24px band of 8px dots at the top of one section,
+      6% ink, no strokes. The only one that can sit behind text. */
+[data-motif="lattice"] section.det{position:relative}
+[data-motif="lattice"] section.det::before{
+  content:'';position:absolute;left:16px;right:16px;top:0;height:24px;pointer-events:none;
+  background-image:radial-gradient(circle, rgb(var(--ink-rgb) / .06) 1px, transparent 1.1px);
+  background-size:8px 8px}
+
+/* 6. SEAL ECHO — a 28px circle with an inner and an outer ring, once per
+      design, in the footer. */
+[data-motif="echo"] footer{position:relative}
+[data-motif="echo"] footer::before{
+  content:'';position:absolute;left:50%;top:6px;width:28px;height:28px;margin-left:-14px;
+  border-radius:50%;border:1px solid rgb(var(--gold-rgb) / .62);
+  box-shadow:inset 0 0 0 1px rgb(var(--gold-rgb) / .32);pointer-events:none}
+
+/* LIGHT ROOM — where the room behind the envelope is light, the words that sat
+   on it in cream have to become ink or they disappear, and the gate's dark-room
+   radial has to become a flat wash or it reads as a stain. This reaches only
+   the gate; the invitation's own paper is untouched. */
+[data-light-room="1"] .gate--full{background:linear-gradient(180deg,rgb(var(--room-line-rgb)) 0%,rgb(var(--room-rgb)) 62%,rgb(var(--room-deep-rgb)) 100%)}
+[data-light-room="1"] .gate .g-names,
+[data-light-room="1"] .gate .g-names-en,
+[data-light-room="1"] .gate .g-when,
+[data-light-room="1"] .gate .cta,
+[data-light-room="1"] .gate .hint,
+[data-light-room="1"] .gate .lc-names{color:rgb(var(--ink-rgb) / .92)}
+[data-light-room="1"] .gate .lc-eyebrow{color:rgb(var(--eyebrow-rgb))}
+/* the gate's own call to action carries the strongest weight on a light ground */
+[data-light-room="1"] .gate .cta{color:rgb(var(--ink-rgb));box-shadow:inset 0 -1px 0 rgb(var(--ink-rgb) / .55)}
+
+/* two accents per palette: text gold clears 4.5:1 on its ground, the palette's
+   own gold stays on hairlines, rules and the seal edge, where it carries no text */
+main section .k,
+main section .lbl,
+main .day,
+main li b,
+.om-eyebrow{color:rgb(var(--gold-text-rgb))}
+/* Muse: the eyebrow is a stated value per colourway (--eyebrow), tuned to
+   the named floor in the palette spec - not a flat gold. */
+.lc-eyebrow{color:rgb(var(--eyebrow-rgb))}
+[data-light-room="1"] main .act,
+[data-light-room="1"] main .cta,
+[data-light-room="1"] main .hall,
+[data-light-room="1"] main .addr{color:rgb(var(--ink-rgb))}
+/* Muse: the call to action sits on the envelope body, not on a lighter band */
+[data-design] .gate--full .lip{display:none}
+
+/* Muse: the fold edge is a hairline, not a band - the master's 20px blur under
+   the flap is what widens it to a ribbon, so it comes down to 2px here */
+[data-design] .fold-face{filter:drop-shadow(0 2px 2px rgb(var(--env-shadow-rgb) / .35))}
+
+/* Muse: on the pale ground the two small lines were carrying .92 alpha and fell
+   under 4.5:1 (AHMED & SARA 4.07, the date 3.83). They go to full ink here; the
+   names and the CTA already passed and are left alone. */
+[data-light-room="1"] .gate .g-names-en,
+[data-light-room="1"] .gate .g-when{color:rgb(var(--ink-rgb))}
+
+/* Muse: on Ivory the CTA showed a pale line, the chevron and then a second dark
+   line. One gold hairline, as on the other five, and no ink rule under it. */
+[data-light-room="1"] .gate .cta{box-shadow:none}
+[data-light-room="1"] .gate .cta::before{background:rgb(var(--gold-rgb) / .95)}
+
+/* Muse: Ivory's body read colder than its room because the shared envelope layer
+   paints a white highlight over the warm tokens. On the light ground the body is
+   painted from the palette's own warm tones instead - one warm step. */
+[data-light-room="1"] .env-body{
+  background:
+    url(img/paper-grain.webp),
+    radial-gradient(76% 40% at 50% 44%, rgb(var(--paper-rgb) / .22) 0%, rgb(var(--paper-rgb) / 0) 72%),
+    linear-gradient(178deg, var(--room-lift) 0%, var(--seal) 34%, var(--room-line) 78%, var(--room-deep) 100%);
+}
+
+/* Kraft is a mid tone: the .72 alpha on the Latin line left it at 3.65:1, so on
+   that one colourway the line carries the full on-room tone. */
+[data-design="kraft-wax-arch"] .gate .g-names-en{color:rgb(var(--on-room-rgb))}
+
+/* Muse: the strip below the envelope is the page's own ground showing past the
+   body's bottom shadow, so on a light ground it reads as a band. The ground gets
+   the same bottom vignette as the body, and the step goes away. */
+/* the strip is painted by the page's own template rule (--gap band, see gen.py
+   css_block): a black vignette here only darkened the body and left the step. */
+
+/* Marble Gold carries a real veined surface (generated stone, not a filter),
+   multiplied into the palette's own shading so the body keeps its light. */
+[data-design="marble-gold-arch"] .env-body{
+  background-image:url(img/marble-veins.webp),
+    linear-gradient(178deg,var(--room-lift) 0%,var(--seal) 34%,var(--room-line) 78%,var(--room-deep) 100%);
+  background-size:cover,auto;
+  background-blend-mode:multiply,normal}
+
+/* the marble surface sits last and outranks the light-room body rule */
+[data-design="marble-gold-arch"][data-light-room="1"] .env-body{
+  background-image:url(img/marble-veins.webp),
+    linear-gradient(178deg,var(--room-lift) 0%,var(--seal) 34%,var(--room-line) 78%,var(--room-deep) 100%);
+  background-size:cover,auto;
+  background-blend-mode:multiply,normal}
