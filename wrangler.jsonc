@@ -1,0 +1,14 @@
+{
+  // Cloudflare Workers with Static Assets. Nothing runs on the server: the Worker
+  // serves the files in ./dist and nothing else.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "ourmemories-invitations",
+  "compatibility_date": "2027-01-01",
+  "assets": {
+    "directory": "./dist",
+    // /edit/ -> edit/index.html, /pricing/ -> pricing/index.html, same as today.
+    "html_handling": "auto-trailing-slash",
+    // No 404.html in the site, so an unknown path is a plain 404.
+    "not_found_handling": "none"
+  }
+}

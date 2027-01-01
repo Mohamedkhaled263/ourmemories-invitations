@@ -1,0 +1,4 @@
+# build output for the Cloudflare export — never committed
+dist/
+node_modules/
+.wrangler/
