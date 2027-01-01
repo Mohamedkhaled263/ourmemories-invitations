@@ -229,3 +229,19 @@ body{
 @media(min-width:760px){
   .om-band,.story,.gal{max-width:420px;margin-left:auto;margin-right:auto}
 }
+
+/* =====================================================================
+   the library page: paper cards and burgundy pills, no dark ground
+   ===================================================================== */
+body[data-page="designs"] .card{background:#FFFDF9;border-color:var(--line2);
+  box-shadow:0 24px 50px -42px rgba(42,15,22,.4)}
+body[data-page="designs"] .tile{background:#F5F2EF}
+body[data-page="designs"] .open{background:#5F2E35;color:#FEFAF5;box-shadow:none}
+body[data-page="designs"] .lib .kick{color:#5F2E35}
+body[data-page="designs"] .lib .price{color:rgba(42,15,22,.55)}
+body[data-page="designs"] .lib .rule{background:rgba(95,46,53,.16)}
+body[data-page="designs"] .name{color:#5F2E35}
+body[data-page="designs"] .count,body[data-page="designs"] .note{color:rgba(42,15,22,.55)}
+body[data-page="designs"] .sw b{color:rgba(42,15,22,.72)}
+body[data-page="designs"] .sw.on b{color:#5F2E35}
+body[data-page="designs"] .sw.on .dot{outline-color:#5F2E35}
