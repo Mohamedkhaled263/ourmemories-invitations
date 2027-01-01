@@ -126,5 +126,43 @@
 <script src="../assets/om/editor-hook.js?v=42fd71dc" defer></script>
 <script src="../assets/om/inv-cloud.js?v=1" defer></script>
 <script src="../assets/om/site.js?v=49a99cf9"></script>
+<script>
+/* The way in. The CTA and the phone mock start the editor exactly the way an
+   occasion card does; the grid is untouched for anyone who wants to choose
+   first. Page-local, so kit/assets/editor.js stays as it is for /invitation/. */
+(function () {
+  var tries = 0;
+  function begin() {
+    var card = document.querySelector('#ed-occs .ed-occ');
+    if (!card) { if (++tries < 120) requestAnimationFrame(begin); return; }
+    card.click();
+  }
+  function hit(e) {
+    var el = e.target && e.target.closest ? e.target : null;
+    if (!el) return false;
+    return !!(el.closest('#ed-begin') || el.closest('#ed-start .ed-phone'));
+  }
+  document.addEventListener('click', function (e) {
+    if (!hit(e)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    begin();
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    if (!hit(e)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    begin();
+  }, true);
+  var phone = document.querySelector('#ed-start .ed-phone');
+  if (phone) {
+    phone.setAttribute('role', 'button');
+    phone.setAttribute('tabindex', '0');
+    phone.setAttribute('aria-label', '\u0627\u0628\u062f\u0626\u064a \u062f\u0639\u0648\u062a\u0643');
+    phone.style.cursor = 'pointer';
+  }
+})();
+</script>
 </body>
 </html>
