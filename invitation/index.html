@@ -702,11 +702,56 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
 
 </style>
 <link rel="stylesheet" href="../assets/om/ref-look.css?v=1">
+<style>
+/* ---------- the curtain gate ----------
+   Two panels of roses meet in the middle and slide apart to reveal the
+   invitation. The pattern is the two-panel reveal: one positioning context,
+   each panel half the stage, the open state translates each by its own width,
+   overflow hidden clips them so the page never scrolls sideways. */
+.gate--curtain{background:transparent}
+.gate--curtain .env{display:none}
+.curt{position:absolute;inset:0;z-index:6;overflow:hidden;pointer-events:none}
+.curt-p{position:absolute;top:-2%;bottom:-2%;width:50.4%;overflow:hidden;
+  background:url("assets/om/img/examples/g4.webp") center/cover no-repeat;
+  transition:transform 1.35s cubic-bezier(.76,0,.24,1);will-change:transform;
+  box-shadow:0 0 42px rgba(60,16,26,.28)}
+.curt-p--l{left:0;border-radius:0 8px 8px 0}
+.curt-p--r{right:0;border-radius:8px 0 0 8px}
+.curt-roses{position:absolute;inset:-6%;display:block;
+  background:url("assets/om/img/examples/g4.webp") 46% 40%/cover no-repeat;
+  filter:saturate(.96) contrast(1.04) brightness(.98)}
+.curt-p--r .curt-roses{background-position:54% 60%}
+.curt-p--r .curt-roses{transform:scaleX(-1)}
+.curt-fold{position:absolute;inset:0;display:block;mix-blend-mode:multiply;opacity:.45;
+  background:repeating-linear-gradient(90deg,rgba(74,16,29,.30) 0 5px,rgba(255,255,255,.12) 5px 13px,rgba(74,16,29,.12) 13px 25px)}
+.curt-scrim{position:absolute;inset:0;z-index:7;pointer-events:none;transition:opacity .8s;
+  background:radial-gradient(95% 62% at 50% 80%,rgba(58,11,21,.78) 0%,rgba(58,11,21,.34) 56%,rgba(58,11,21,.12) 100%)}
+.gate--curtain.is-opening .curt-p--l{transform:translateX(-102%)}
+.gate--curtain.is-opening .curt-p--r{transform:translateX(102%)}
+.gate--curtain.is-opening .curt-scrim{opacity:0}
+.gate--curtain .stack{z-index:9;color:#FBF4E7}
+.gate--curtain .g-kind,.gate--curtain .g-names,.gate--curtain .g-names-en,
+.gate--curtain .g-when,.gate--curtain .cta{color:#FBF4E7;text-shadow:0 2px 14px rgba(58,11,21,.6)}
+.gate--curtain .cta::after{border-color:#F3D9A8}
+/* nothing of the old envelope shows behind the curtain */
+.gate--curtain > svg,.gate--curtain .env,.gate--curtain .fold,.gate--curtain .edges,
+.gate--curtain .flora,.gate--curtain .rim,.gate--curtain .orn,.gate--curtain .letter-card{display:none!important}
+/* one quiet burgundy veil over the roses so the type sits on them, not in them */
+.curt-p::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(74,16,29,.16),rgba(74,16,29,.06) 40%,rgba(74,16,29,.22))}
+@media (prefers-reduced-motion:reduce){.curt-p{transition:none}}
+</style>
 </head>
 <body>
 
 <!-- the sealed envelope: large and full-bleed by default, the small card with ?env=small -->
-<div class="gate gate--full" id="gate" data-part="intro">
+<div class="gate gate--full gate--curtain" id="gate" data-part="intro">
+  <!-- the curtain: two panels of roses that open from the middle -->
+  <div class="curt" aria-hidden="true">
+    <div class="curt-p curt-p--l"><span class="curt-roses"></span><span class="curt-fold"></span></div>
+    <div class="curt-p curt-p--r"><span class="curt-roses"></span><span class="curt-fold"></span></div>
+  </div>
+  <span class="curt-scrim" aria-hidden="true"></span>
   <svg class="g2-defs" width="0" height="0" aria-hidden="true">
     <defs>
       <radialGradient id="g2body" cx=".34" cy=".28" r=".85">
@@ -1760,6 +1805,18 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
     };
   })();
 
+</script>
+<script>
+/* the curtain opens on a tap anywhere, not only on the button */
+(function () {
+  var g = document.getElementById('gate');
+  if (!g) return;
+  g.addEventListener('click', function () {
+    if (g.classList.contains('is-opening')) return;
+    var o = document.getElementById('open');
+    if (o) o.click();
+  });
+})();
 </script>
 </body>
 </html>
