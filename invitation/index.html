@@ -1123,6 +1123,7 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
      the browser, so the button is never a dead circle and nothing is downloaded */
   var track = document.getElementById('track');
   var trackSrc = track ? (track.getAttribute('data-src') || '') : '';
+  var MUSIC_OFF = false;
   var pad = null;
   function padOn() {
     var AC = window.AudioContext || window.webkitAudioContext;
@@ -1269,7 +1270,9 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
   function openIt() {
     if (busy) return;
     busy = true;
-    /* no autoplay: the music button is the only thing that starts sound */
+    /* the tap that opens the envelope is the gesture a browser needs, so the
+       couple's music starts here by itself; the button still stops and starts it */
+    if (!MUSIC_OFF) startMusic();
     var large = gate.classList.contains('gate--full') && !REDUCED;
     if (large) {
       gate.classList.add('is-opening');
@@ -2043,6 +2046,21 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
       gateEl.classList.toggle('gate--curtain', cover === 'curtain');
       gateEl.classList.toggle('gate--envelope', cover === 'envelope');
     }
+
+    /* the couple's music: a track from our library, a link to their own song, or
+       nothing. The editor writes 'silent' for no music; older documents carry
+       nothing at all and keep the generated pad. */
+    var mu = d.music || null;
+    var msrc = '';
+    if (mu && mu.mode === 'library' && mu.track) msrc = '../assets/om/audio/' + mu.track + '.mp3';
+    else if (mu && mu.mode === 'link' && mu.url) msrc = String(mu.url);
+    else if (mu && mu.src) msrc = String(mu.src);
+    if (msrc) {
+      trackSrc = msrc;
+      if (track) { track.setAttribute('data-src', msrc); track.src = msrc; }
+    }
+    MUSIC_OFF = !!(mu && (mu.mode === 'off' || mu.mode === 'silent'));
+    if (music) music.style.display = MUSIC_OFF ? 'none' : '';
 
     /* the gate's top line: Golden Hour reads it as the couple's greeting, the way the
        kit gate does; the other rooms keep the invitation's kind */

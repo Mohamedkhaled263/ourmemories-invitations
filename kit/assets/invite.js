@@ -446,7 +446,13 @@
   function mountMusic(d, root) {
     var mode = (d.music && d.music.mode) || 'generated';
     var mood = MOODS[(d.music && d.music.mood) || 'grand'] || MOODS.grand;
-    if (mode === 'silent') return;
+    /* the couple's own choice: a track from our library, a link to their song.
+       The path is relative to a template page, /kit/templates/<name>/. */
+    var src = '';
+    if (mode === 'library' && d.music.track) src = '../../../assets/om/audio/' + d.music.track + '.mp3';
+    else if (mode === 'link' && d.music.url) src = String(d.music.url);
+    else if (mode === 'file' && d.music.src) src = String(d.music.src);
+    if (mode === 'off' || mode === 'silent') return;
     var btn = el('button', 'inv-music', '<span class="inv-dot"></span><span id="inv-music-label">' + esc((d.music && d.music.labelAr) || 'music') + '</span>');
     btn.type = 'button'; btn.setAttribute('aria-pressed', 'false');
     /* one pill only: the editor repaints on every edit, and each repaint used to
@@ -459,8 +465,8 @@
     function startMusic() {
       var label = document.getElementById('inv-music-label');
       if (on) return;
-      if (mode === 'file' && d.music.src) {
-        audio = audio || new Audio(d.music.src);
+      if (src) {
+        audio = audio || new Audio(src);
         audio.loop = true; audio.volume = .6; audio.play().catch(function () { });
       } else {
         try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); }

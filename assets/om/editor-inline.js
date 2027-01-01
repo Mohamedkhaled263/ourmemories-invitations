@@ -142,7 +142,7 @@
     var moods = [['grand', 'ليلة الفرح'], ['soft', 'دقّات قلب'], ['bright', 'فرح'], ['quiet', 'هادي']];
     moods.forEach(function (m) {
       var t = document.createElement('button'); t.type = 'button'; t.className = 'track';
-      var on = ED.state.doc.music && ED.state.doc.music.mode !== 'silent' && ED.state.doc.music.mood === m[0];
+      var on = ED.state.doc.music && (ED.state.doc.music.mode === 'generated' || !ED.state.doc.music.mode) && ED.state.doc.music.mood === m[0];
       if (on) t.classList.add('on');
       t.innerHTML = '<span class="play">▶</span><span>' + m[1] + '</span>' + (on ? '<span class="dot"></span>' : '');
       t.onclick = function () {
@@ -160,7 +160,42 @@
       ED.state.doc.music.mode = isSilent ? 'generated' : 'silent';
       ED.touch(); markEditing(); build();
     };
-    s.appendChild(silent); box.appendChild(s);
+    s.appendChild(silent);
+
+    /* the couple's own choice: one of our licensed tracks, or a link to their song */
+    var libLabel = document.createElement('p'); libLabel.className = 'ed-label'; libLabel.style.marginTop = '16px';
+    libLabel.textContent = 'أو مقطوعة من مكتبتنا'; s.appendChild(libLabel);
+    [['track-01', 'ليلة زفاف'], ['track-02', 'دخول العروسين'], ['track-03', 'بيانو حنين'],
+      ['track-04', 'زفة فرح'], ['track-05', 'حكايتنا']].forEach(function (t) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'track';
+      var on = ED.state.doc.music && ED.state.doc.music.mode === 'library' && ED.state.doc.music.track === t[0];
+      if (on) b.classList.add('on');
+      b.innerHTML = '<span class="play">▶</span><span>' + t[1] + '</span>' + (on ? '<span class="dot"></span>' : '');
+      b.onclick = function () {
+        ED.state.doc.music = Object.assign({}, ED.state.doc.music || {}, { mode: 'library', track: t[0] });
+        ED.touch(); markEditing(); build();
+      };
+      s.appendChild(b);
+    });
+    var linkLabel = document.createElement('p'); linkLabel.className = 'ed-label'; linkLabel.style.marginTop = '16px';
+    linkLabel.textContent = 'أو لينك أغنية'; s.appendChild(linkLabel);
+    var linkIn = document.createElement('input'); linkIn.type = 'url'; linkIn.className = 'ed-input';
+    linkIn.placeholder = 'https://…';
+    linkIn.value = (ED.state.doc.music && ED.state.doc.music.mode === 'link' && ED.state.doc.music.url) || '';
+    linkIn.style.width = '100%'; linkIn.style.marginTop = '8px'; linkIn.style.height = '48px';
+    linkIn.style.borderRadius = '14px'; linkIn.style.border = '1px solid var(--line)'; linkIn.style.direction = 'ltr';
+    linkIn.onchange = function () {
+      var v = linkIn.value.trim();
+      ED.state.doc.music = Object.assign({}, ED.state.doc.music || {}, { mode: v ? 'link' : 'generated', url: v });
+      ED.touch(); markEditing(); build();
+    };
+    s.appendChild(linkIn);
+    var muNote = document.createElement('p'); muNote.className = 'ed-note';
+    muNote.textContent = (ED.state.doc.music && ED.state.doc.music.mode === 'silent')
+      ? 'الدعوة هتفتح من غير موسيقى.'
+      : 'الموسيقى بتبدأ لوحدها أول ما الضيف يفتح الظرف، وفيه زرار يوقفها.';
+    s.appendChild(muNote);
+    box.appendChild(s);
 
     /* 6. الصور */
     s = sec('الصور');
