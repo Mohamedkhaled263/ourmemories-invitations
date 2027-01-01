@@ -401,10 +401,10 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
   .rsvp.is-done .thanks{display:block}
 
   /* music */
-  .music{position:fixed;top:calc(14px + env(safe-area-inset-top));inset-inline-start:14px;z-index:50;
+  .music{position:fixed;top:calc(14px + env(safe-area-inset-top));inset-inline-start:14px;z-index:70;
     width:44px;height:44px;border-radius:50%;border:1px solid rgb(var(--gold-rgb) / .6);
     background:var(--om-wine-800);color:var(--om-gold-500);display:grid;place-items:center;cursor:pointer;
-    box-shadow:0 0 0 3px rgb(var(--paper-rgb) / .22),0 10px 24px -16px var(--black);opacity:0;pointer-events:none;
+    box-shadow:0 0 0 3px rgb(var(--paper-rgb) / .22),0 10px 24px -16px var(--black);opacity:1;pointer-events:auto;
     transition:opacity var(--om-t-base) var(--om-ease)}
   .music[aria-pressed="true"]{background:var(--om-wine-600);color:var(--om-cream-100)}
   .music.is-on{opacity:1;pointer-events:auto}

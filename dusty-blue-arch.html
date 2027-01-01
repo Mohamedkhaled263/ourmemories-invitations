@@ -313,6 +313,12 @@
   .invite{padding:var(--om-7) 0 var(--om-5);text-align:center}
   .invite .big{font-family:var(--om-body);font-size:17px;line-height:2.15;color:rgb(var(--on-room-rgb) / .94);
     margin:0 auto;max-width:320px}
+  /* map preview inside Time & Place (the ref shows the venue on a map) */
+  .mapcard{margin:var(--om-5) 0 var(--om-4);border-radius:14px;overflow:hidden;
+    border:1px solid rgb(var(--gold-rgb) / .45);background:var(--paper-shade);
+    aspect-ratio:4/3;position:relative}
+  .mapcard iframe{display:block;width:100%;height:100%;border:0;filter:saturate(.85)}
+
   .acts{display:flex;flex-wrap:wrap;gap:var(--om-3) var(--om-5);margin-top:var(--om-4)}
   .acts .act{font-family:var(--om-latin);font-size:12.5px;letter-spacing:.17em;text-transform:uppercase;
     gap:7px;color:var(--om-cream-100);font-weight:600}
@@ -467,10 +473,10 @@
   .rsvp.is-done .thanks{display:block}
 
   /* music */
-  .music{position:fixed;top:calc(14px + env(safe-area-inset-top));inset-inline-start:14px;z-index:50;
+  .music{position:fixed;top:calc(14px + env(safe-area-inset-top));inset-inline-start:14px;z-index:70;
     width:44px;height:44px;border-radius:50%;border:1px solid rgb(var(--gold-rgb) / .6);
     background:var(--om-wine-800);color:var(--om-gold-500);display:grid;place-items:center;cursor:pointer;
-    box-shadow:0 0 0 3px rgb(var(--paper-rgb) / .22),0 10px 24px -16px var(--black);opacity:0;pointer-events:none;
+    box-shadow:0 0 0 3px rgb(var(--paper-rgb) / .22),0 10px 24px -16px var(--black);opacity:1;pointer-events:auto;
     transition:opacity var(--om-t-base) var(--om-ease)}
   .music[aria-pressed="true"]{background:var(--om-wine-600);color:var(--om-cream-100)}
   .music.is-on{opacity:1;pointer-events:auto}
@@ -1000,6 +1006,7 @@
       <h2 id="venue">فندق سميراميس إنتركونتيننتال</h2>
       <p class="addr" id="addr">كورنيش النيل، جاردن سيتي، القاهرة</p>
       <p class="hall">قاعة الأندلس · الاستقبال ٧ مساءً والزفة ٨:٣٠</p>
+      <div class="mapcard"><iframe src="https://maps.google.com/maps?q=30.0439,31.2313&amp;z=15&amp;output=embed" loading="lazy" title="القاعة على الخريطة" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
       <div class="acts">
         <a class="act" id="maplink" href="https://maps.google.com/?q=Semiramis+InterContinental+Cairo" target="_blank" rel="noopener">Open in Google Maps
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
