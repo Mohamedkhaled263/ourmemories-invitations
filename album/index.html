@@ -13,6 +13,9 @@
 <style>
   *{box-sizing:border-box}
   html,body{margin:0;height:100%}
+  /* tokens.css does not carry --ink-rgb, and every rgb(var(--ink-rgb) / x) in this
+     page silently fell back to nothing without it: the dots had no ring at all */
+  :root{--ink-rgb:42 15 22;--paper-rgb:251 244 231}
   body{
     background:
       linear-gradient(rgb(var(--paper-rgb) / .9),rgb(var(--paper-rgb) / .9)),
@@ -54,10 +57,13 @@
   .alb-caption small{display:block;font:400 11.5px/1.9 var(--om-ui);color:rgb(var(--ink-rgb) / .45);
     letter-spacing:.06em;margin-top:4px}
 
-  .alb-dots{display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 16px 0}
-  .alb-dots button{width:6px;height:6px;border-radius:50%;border:0;padding:0;cursor:pointer;
-    background:rgb(var(--ink-rgb) / .18)}
-  .alb-dots button[aria-current="true"]{background:var(--om-gold-600);width:16px;border-radius:999px}
+  .alb-dots{display:flex;align-items:center;justify-content:center;gap:9px;padding:10px 16px 0}
+  /* the pages you have not reached yet are a ring, not a faint dot: at 6px and 18% ink
+     they were invisible on the paper, which is the one thing the dots exist to say */
+  .alb-dots button{width:8px;height:8px;border-radius:50%;padding:0;cursor:pointer;
+    border:1.2px solid rgb(var(--ink-rgb) / .55);background:transparent}
+  .alb-dots button[aria-current="true"]{background:var(--om-gold-600);border-color:var(--om-gold-600);
+    width:18px;border-radius:999px}
 
   /* the empty album, and the couple's own note at the foot */
   .alb-empty{flex:1;display:grid;place-items:center;text-align:center;padding:0 28px}
