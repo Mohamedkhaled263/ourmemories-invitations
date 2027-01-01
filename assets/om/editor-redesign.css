@@ -34,7 +34,7 @@ button{font:inherit;color:inherit}
 .ed-wrap{display:flex;flex-direction:column}
 @media(min-width:900px){.ed-wrap{flex-direction:row-reverse;height:calc(100dvh - 56px)}}
 .ed-preview{background:var(--paper-2);padding:16px 20px 14px;display:flex;flex-direction:column;align-items:center;
-  position:sticky;top:56px;z-index:30}
+  position:static}
 @media(min-width:900px){.ed-preview{position:static;flex:1;justify-content:center;overflow:hidden}}
 .ed-phone{width:min(340px,calc(100vw - 24px));border-radius:28px;border:8px solid #14100D;overflow:hidden;
   box-shadow:var(--shadow-phone);background:#14100D}
@@ -153,3 +153,20 @@ body.ed .ed-wrap .ed-phone #invite{height:min(66vh,540px);min-height:0}
 #ed-bar .ed-chip{display:none}
 .inv-music{display:none}
 #invite .inv-lightbox{position:absolute}
+
+/* sheet controls: the kit's swatch gradient must not paint over the sheet */
+.ed-mini{position:relative}
+.ed-sheet .ed-mini::after{content:none}
+.ed-sheet .ed-mini{width:auto;height:auto;border-radius:8px;padding:4px 10px;border-color:var(--line);color:var(--ink)}
+.ed-sheet input[type=file]{display:block;width:100%;margin:4px 0 2px;background:var(--forest);color:var(--paper);
+  border:0;border-radius:999px;padding:11px 16px;font:inherit;font-size:14px;text-align:center;cursor:pointer}
+.ed-sheet input[type=file]::file-selector-button{display:none}
+.ed-sheet .ed-add{background:var(--forest);color:var(--paper);border:0;border-radius:999px;padding:11px 16px;
+  width:100%;font:inherit;font-size:14px;cursor:pointer}
+.ed-sheet .ed-group{background:#fff !important;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.ed-sheet .ed-group h3{color:var(--gold-deep);font-size:13px;margin:0 0 8px}
+.ed-sheet .ed-field{margin-bottom:10px}
+.ed-sheet .ed-field label{display:block;font-size:12px;margin-bottom:4px}
+.ed-sheet .ed-field input,.ed-sheet .ed-field textarea,.ed-sheet .ed-field select{width:100%;box-sizing:border-box;
+  padding:9px 10px;border-radius:8px;font:inherit;font-size:13px}
+.ed-sheet .ed-note{font-size:12px;color:var(--ink-2);margin:6px 0 0}

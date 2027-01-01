@@ -6,6 +6,20 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var ED = null, doc = null, built = false, saveT = null;
   var KIT = '../kit/';
+  /* the ten colourways, in the gallery's order, mapped to the kit template
+     that paints them. Names and previews are the gallery's own. */
+  var COLOURWAYS = [
+    { id: '01-burgundy-gold', slug: 'burgundy-letter', n: 'العنابي' },
+    { id: '03-emerald-gold', slug: 'emerald-palace', n: 'الزمردي' },
+    { id: '02-ivory-rose', slug: 'ivory-blush', n: 'الوردي' },
+    { id: '04-midnight-silver', slug: 'midnight-nile', n: 'الليلي' },
+    { id: '06-noir-gold', slug: 'black-tie', n: 'الأسود' },
+    { id: '07-sage-ivory', slug: 'olive-grove', n: 'الزيتوني' },
+    { id: '05-terracotta-sand', slug: 'terracotta-sand', n: 'الطيني' },
+    { id: '08-dusty-blue', slug: 'dusty-blue', n: 'المغبّر' },
+    { id: '09-marble-gold', slug: 'marble-gold', n: 'الرخام' },
+    { id: '10-kraft-wax', slug: 'kraft-wax', n: 'الكرافت' }
+  ];
 
   function setSaved(t) {
     var el = $('#ed-saved'); if (el) el.textContent = t;
@@ -68,16 +82,17 @@
     });
     s.appendChild(pills); box.appendChild(s);
 
-    /* 2. اللون */
+    /* 2. اللون — the ten colourways the gallery sells, under their own names
+       and their own rendered previews (not the old kit template thumbs) */
     s = sec('اللون');
     var nm = document.createElement('p'); nm.className = 'cw-name-big';
-    var cur = (ED.TEMPLATES.filter(function (t) { return t.id === ED.state.doc.template; })[0] || {}).n || '';
+    var cur = (COLOURWAYS.filter(function (t) { return t.id === ED.state.doc.template; })[0] || {}).n || '';
     nm.textContent = cur; s.appendChild(nm);
     var row = document.createElement('div'); row.className = 'cw-row';
-    ED.TEMPLATES.forEach(function (t) {
+    COLOURWAYS.forEach(function (t) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'cw-mini';
       if (ED.state.doc.template === t.id) b.classList.add('on');
-      b.innerHTML = '<img src="' + KIT + 'assets/thumbs/' + t.id + '.png" alt="' + t.n + '" loading="lazy">';
+      b.innerHTML = '<img src="../assets/om/img/colourways/' + t.slug + '.webp" alt="' + t.n + '" loading="lazy">';
       b.title = t.n;
       b.onclick = function () { ED.setTemplate(t.id); nm.textContent = t.n; markEditing();
         row.querySelectorAll('.cw-mini').forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on'); };
@@ -196,7 +211,36 @@
     });
   }
 
+  function dressPhotoSheet() {
+    var sheet = $('#ed-sheet'), body = $('#ed-body');
+    if (!sheet || !body || sheet.getAttribute('data-dressed')) return;
+    var inp = $('input[type=file]', body);
+    if (!inp) return;
+    sheet.setAttribute('data-dressed', '1');
+    inp.setAttribute('aria-label', 'ارفعي صورة من جهازك');
+    var own = inp.parentNode;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'ed-add'; b.textContent = 'ارفعي صورة من جهازك';
+    b.onclick = function () { inp.click(); };
+    own.insertBefore(b, inp);
+    inp.style.position = 'absolute'; inp.style.width = '1px'; inp.style.height = '1px';
+    inp.style.opacity = '0'; inp.style.overflow = 'hidden';
+  }
+
+  function wrapSheet() {
+    if (window.__ed && window.__ed.openSheet && !window.__ed.__sheetWrapped) {
+      var origSheet = window.__ed.openSheet;
+      window.__ed.openSheet = function (id) {
+        var r = origSheet.apply(this, arguments);
+        if (id === 'photos') setTimeout(dressPhotoSheet, 40);
+        return r;
+      };
+      window.__ed.__sheetWrapped = true;
+    }
+  }
+
   function wire() {
+    wrapSheet();
     var p1 = $('#ed-publish'), p2 = $('#ed-publish2');
     if (p1) p1.onclick = function () { ED.openSheet('save'); };
     if (p2) p2.onclick = function () { ED.openSheet('save'); };
@@ -209,6 +253,7 @@
   function tick() {
     if (!window.__ed || !window.__ed.state) return;
     ED = window.__ed;
+    wrapSheet();
     var d = ED.state.doc;
     if (d && !built) { showEditor(true); build(); wire(); }
     if (d && !$('#ed-wrap').hidden === false) showEditor(true);
