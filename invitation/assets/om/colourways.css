@@ -10,18 +10,50 @@
    ink measured 2.81, because a mid room caps contrast whichever way you go. Its
    plane is therefore 25% darker than the sampled one, which puts the same cream
    ink at 6.91. That is the only colourway whose gate does not sit on the exact
-   sampled tone. */
+   sampled tone.
+   Each block sets the colour form (--room, --room-deep, --room-line) alongside
+   the -rgb triples: theme.css declares both forms at :root, and only the triple
+   is overridden here, so a block that set just the triple left the body
+   background gradient and the gallery figure painting burgundy on all ten.
+   --gold-type-room is the gold for type that sits on the room itself. The pale
+   gold (201 164 92) is right on a dark room and invisible on a light one: on
+   marble it measured 1.39 against the room. Each block therefore carries the
+   palest gold, at the palette's own hue, that still clears 4.5 on that room. On
+   a dark room that is the palette gold itself, so nothing changes there.
+   --gold-type (theme.css) stays the gold for type on the cream paper.
+   --gold-rule-rgb is the gold for every hairline the body draws, and
+   --rule-a-min is the alpha floor each of those hairlines is held to. A rule
+   at .18 of the palette gold on a light room composites at 1.02 - absent, not
+   faint. The four light rooms carry a deeper rule gold and the floor that puts
+   every rule at 1.4:1 against the darkest surface it sits on; the dark rooms
+   carry the palette gold and a floor of zero, so their rules do not move.
+   --tint-dow-rgb/--a-dow, --a-hall and --a-mark are the secondary text lines -
+   the weekday headers over the calendar, the hall line under the venue, the
+   footer mark. They were tints chosen for a dark room: on a light room the
+   weekday headers measured 1.08 and were not there at all. The five rooms that
+   need it carry their own tint colour and the alpha that clears 4.5 on the
+   surface the line sits on. Every room now carries them: the dark rooms lift
+   their weekday headers from .55 to .60-.70 and their footer mark from .55 to
+   .52-.60, which is a tint either way, and keep the hall line at .7. */
 html[data-colourway="black-tie"]{
   --room-rgb:28 23 18; --room-deep-rgb:24 20 15; --room-line-rgb:46 42 37; --room-lift-rgb:107 104 101;
   --seal-rgb:85 45 51;
   --on-room-rgb:243 227 207;
   --orn-rgb:240 216 168; --orn-a:.17;
+  --tint-dow-rgb:217 195 180; --a-dow:.60; --a-hall:.7; --a-mark:.52;
+  --gold-rule-rgb:201 164 92; --rule-a-min:0;
+  --gold-type-room:#C9A45C; --gold-type-room-rgb:201 164 92;
+  --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
 }
 html[data-colourway="burgundy-letter"]{
   --room-rgb:61 18 22; --room-deep-rgb:52 15 19; --room-line-rgb:77 37 41; --room-lift-rgb:129 101 104;
   --seal-rgb:87 43 50;
   --on-room-rgb:243 227 207;
   --orn-rgb:240 216 168; --orn-a:.17;
+  --tint-dow-rgb:217 195 180; --a-dow:.62; --a-hall:.7; --a-mark:.54;
+  --gold-rule-rgb:201 164 92; --rule-a-min:0;
+  --gold-type-room:#C9A45C; --gold-type-room-rgb:201 164 92;
+  --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
 }
 html[data-colourway="dusty-blue"]{
   --room-rgb:182 195 202; --room-deep-rgb:155 166 172; --room-line-rgb:188 200 206; --room-lift-rgb:208 216 221;
@@ -29,25 +61,41 @@ html[data-colourway="dusty-blue"]{
   --on-room-rgb:47 51 53;
   --orn-rgb:110 84 44; --orn-a:.42;
   --flora-filter:brightness(.72) saturate(1.7) drop-shadow(0 1px 1px rgb(var(--ink-rgb) / .30));
+  --tint-dow-rgb:47 51 53; --a-dow:.88; --a-hall:.89; --a-mark:.82;
+  --gold-rule-rgb:138 106 46; --rule-a-min:.47;
+  --gold-type-room:#473400; --gold-type-room-rgb:71 52 0;
+  --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
 }
 html[data-colourway="emerald-palace"]{
   --room-rgb:14 42 31; --room-deep-rgb:12 36 26; --room-line-rgb:33 59 49; --room-lift-rgb:98 117 109;
   --seal-rgb:85 46 51;
   --on-room-rgb:243 227 207;
   --orn-rgb:240 216 168; --orn-a:.17;
+  --tint-dow-rgb:217 195 180; --a-dow:.63; --a-hall:.7; --a-mark:.54;
+  --gold-rule-rgb:201 164 92; --rule-a-min:0;
+  --gold-type-room:#C9A45C; --gold-type-room-rgb:201 164 92;
+  --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
 }
 html[data-colourway="ivory-blush"]{
   --room-rgb:194 163 152; --room-deep-rgb:165 139 129; --room-line-rgb:199 170 160; --room-lift-rgb:215 195 188;
   --seal-rgb:91 49 56;
-  --on-room-rgb:50 42 40;
+  --on-room-rgb:35 30 28;
   --orn-rgb:110 84 44; --orn-a:.42;
   --flora-filter:brightness(.72) saturate(1.7) drop-shadow(0 1px 1px rgb(var(--ink-rgb) / .30));
+  --tint-dow-rgb:35 30 28; --a-dow:.85; --a-hall:.86; --a-mark:.79;
+  --gold-rule-rgb:138 106 46; --rule-a-min:.69;
+  --gold-type-room:#332500; --gold-type-room-rgb:51 37 0;
+  --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
 }
 html[data-colourway="kraft-wax"]{
   --room-rgb:114 88 62; --room-deep-rgb:73 56 40; --room-line-rgb:94 76 58; --room-lift-rgb:163 146 130;
   --seal-rgb:90 48 54;
   --on-room-rgb:243 227 207;
   --orn-rgb:240 216 168; --orn-a:.30;
+  --tint-dow-rgb:243 227 207; --a-dow:.75; --a-hall:.74; --a-mark:.91;
+  --gold-rule-rgb:201 164 92; --rule-a-min:0;
+  --gold-type-room:#F0D8A8; --gold-type-room-rgb:240 216 168;
+  --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
 }
 html[data-colourway="marble-gold"]{
   --room-rgb:206 202 191; --room-deep-rgb:175 172 162; --room-line-rgb:210 206 196; --room-lift-rgb:223 221 213;
@@ -55,18 +103,30 @@ html[data-colourway="marble-gold"]{
   --on-room-rgb:54 53 50;
   --orn-rgb:110 84 44; --orn-a:.42;
   --flora-filter:brightness(.72) saturate(1.7) drop-shadow(0 1px 1px rgb(var(--ink-rgb) / .30));
+  --tint-dow-rgb:54 53 50; --a-dow:.86; --a-hall:.87; --a-mark:.81;
+  --gold-rule-rgb:138 106 46; --rule-a-min:.42;
+  --gold-type-room:#523C00; --gold-type-room-rgb:82 60 0;
+  --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
 }
 html[data-colourway="midnight-nile"]{
   --room-rgb:25 33 55; --room-deep-rgb:21 28 47; --room-line-rgb:43 51 71; --room-lift-rgb:106 111 125;
   --seal-rgb:85 45 55;
   --on-room-rgb:243 227 207;
   --orn-rgb:240 216 168; --orn-a:.17;
+  --tint-dow-rgb:217 195 180; --a-dow:.62; --a-hall:.7; --a-mark:.53;
+  --gold-rule-rgb:201 164 92; --rule-a-min:0;
+  --gold-type-room:#C9A45C; --gold-type-room-rgb:201 164 92;
+  --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
 }
 html[data-colourway="olive-grove"]{
   --room-rgb:49 55 36; --room-deep-rgb:42 47 31; --room-line-rgb:65 71 54; --room-lift-rgb:121 125 113;
   --seal-rgb:85 48 51;
   --on-room-rgb:243 227 207;
   --orn-rgb:240 216 168; --orn-a:.17;
+  --tint-dow-rgb:217 195 180; --a-dow:.70; --a-hall:.7; --a-mark:.60;
+  --gold-rule-rgb:201 164 92; --rule-a-min:0;
+  --gold-type-room:#C9A45C; --gold-type-room-rgb:201 164 92;
+  --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
 }
 html[data-colourway="terracotta-sand"]{
   --room-rgb:204 174 138; --room-deep-rgb:173 148 117; --room-line-rgb:208 180 147; --room-lift-rgb:222 202 179;
@@ -74,4 +134,8 @@ html[data-colourway="terracotta-sand"]{
   --on-room-rgb:53 45 36;
   --orn-rgb:110 84 44; --orn-a:.42;
   --flora-filter:brightness(.72) saturate(1.7) drop-shadow(0 1px 1px rgb(var(--ink-rgb) / .30));
+  --tint-dow-rgb:53 45 36; --a-dow:.91; --a-hall:.93; --a-mark:.85;
+  --gold-rule-rgb:138 106 46; --rule-a-min:.58;
+  --gold-type-room:#3D2D00; --gold-type-room-rgb:61 45 0;
+  --room:rgb(var(--room-rgb)); --room-deep:rgb(var(--room-deep-rgb)); --room-line:rgb(var(--room-line-rgb));
 }
