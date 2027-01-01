@@ -888,6 +888,9 @@
     <div class="inner" aria-hidden="true"></div>
     <div class="lip" aria-hidden="true"></div>
     <div class="fold-shadow" aria-hidden="true"></div>
+    <img class="gate-bouquet gate-bouquet-l" src="assets/om/img/bouquet.webp" alt="" aria-hidden="true" draggable="false">
+    <img class="gate-bouquet gate-bouquet-r" src="assets/om/img/bouquet.webp" alt="" aria-hidden="true" draggable="false">
+    <img class="gate-dove" src="assets/om/img/dove.webp" alt="" aria-hidden="true" draggable="false">
     <div class="fold" aria-hidden="true">
       <svg class="fold-face" viewBox="0 0 374 427" preserveAspectRatio="none" aria-hidden="true">
         <defs>
@@ -920,10 +923,9 @@
         </g>
         <path d="M0 0L187 427L374 0" fill="none" stroke="#3A1A16" stroke-opacity=".30" stroke-width="1.5" transform="translate(0,1)"/>
         <path d="M0 0L187 427L374 0" fill="none" stroke="#C3C7CE" stroke-opacity="1" stroke-width="1"/>
-        <g style="mix-blend-mode:screen;filter:sepia(.42) saturate(.55) brightness(.86) blur(.5px)" opacity=".52">
-          <path d="M0 0L187 427" fill="none" stroke="url(#lacepat)" stroke-width="0"/>
-          <path d="M374 0L187 427" fill="none" stroke="url(#lacepat)" stroke-width="0"/>
-        </g>
+        <pattern id="laceband" width="18" height="36" patternUnits="userSpaceOnUse"><image href="assets/om/img/lace-band.webp" width="18" height="36" preserveAspectRatio="none"/></pattern>
+        <path d="M0 0L187 427" fill="none" stroke="url(#laceband)" stroke-width="30"/>
+        <path d="M374 0L187 427" fill="none" stroke="url(#laceband)" stroke-width="30"/>
         <path d="M0 .6H374" stroke="#FFFFFF" stroke-opacity=".06" stroke-width="1"/>
       </svg>
       <span class="fold-lining"></span>
@@ -958,6 +960,8 @@
 </button>
 
 <main id="inv">
+<div class="lace-side lace-side-l" aria-hidden="true"></div>
+<div class="lace-side lace-side-r" aria-hidden="true"></div>
 
   <!-- =====================================================================
        The invitation has three parts, in this order and no other:
@@ -975,6 +979,7 @@
 
   <!-- SAVE THE DATE -->
   <section class="names">
+    <img class="body-dove body-dove-a" src="assets/om/img/dove.webp" alt="" aria-hidden="true">
     <div class="wrap">
       <figure class="photo" id="ph-photo" hidden></figure>
       <span class="om-eyebrow">Save The Date</span>
@@ -1064,6 +1069,7 @@
 
   <!-- PHOTO GALLERY -->
   <section class="gal">
+    <img class="body-dove body-dove-b" src="assets/om/img/dove.webp" alt="" aria-hidden="true">
     <div class="wrap">
       <p class="k">Photo Gallery</p>
       <p class="om-ar">لقطات من يومنا. الصور دي أمثلة، وبتتبدل بصوركم.</p>

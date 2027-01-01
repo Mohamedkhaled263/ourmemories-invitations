@@ -159,3 +159,26 @@ main li b,
     linear-gradient(178deg,var(--room-lift) 0%,var(--seal) 34%,var(--room-line) 78%,var(--room-deep) 100%);
   background-size:cover,auto;
   background-blend-mode:multiply,normal}
+
+/* ---------- reference ornaments: gate bouquet + dove, side lace frame, body doves ---------- */
+.gate-bouquet{position:absolute;z-index:6;height:auto;pointer-events:none;
+  filter:drop-shadow(0 10px 16px rgb(var(--env-shadow-rgb) / .45))}
+.gate-bouquet-l{left:-30px;top:-26px;width:150px;transform:rotate(-8deg)}
+.gate-bouquet-r{right:-28px;top:56%;width:132px;transform:scaleX(-1) rotate(-6deg)}
+.gate-dove{position:absolute;z-index:6;right:7%;top:11%;width:98px;pointer-events:none;opacity:.96;
+  filter:drop-shadow(0 5px 9px rgb(var(--black-rgb) / .32))}
+
+.lace-side{position:fixed;top:0;bottom:0;width:26px;z-index:30;pointer-events:none;opacity:.96;
+  background:url(img/lace-band.webp) 0 0/100% auto repeat-y}
+.lace-side-l{left:0}
+.lace-side-r{right:0;transform:scaleX(-1)}
+
+.body-dove{position:absolute;z-index:4;width:106px;pointer-events:none;opacity:.95;
+  filter:drop-shadow(0 6px 10px rgb(var(--black-rgb) / .16))}
+.body-dove-a{right:-8px;top:16px;transform:rotate(-6deg)}
+.body-dove-b{left:-10px;top:26px;transform:scaleX(-1) rotate(4deg);width:90px}
+.gal{position:relative}
+
+/* content sits inside the lace frame, as the reference does */
+#inv .wrap{padding-left:calc(var(--om-gutter) + 18px);padding-right:calc(var(--om-gutter) + 18px)}
+#inv .rsvp .wrap,#inv .gifts .wrap{padding-left:calc(var(--om-gutter) + 18px);padding-right:calc(var(--om-gutter) + 18px)}
