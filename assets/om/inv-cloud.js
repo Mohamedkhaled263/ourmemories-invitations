@@ -8,6 +8,8 @@
   var sc = document.currentScript && document.currentScript.src;
   var BASE = sc ? sc.replace(/assets\/om\/inv-cloud\.js(\?.*)?$/, '') : '../';
   var SB = null, session = null, booting = null, lastSlug = null;
+  /* اللينك اللي بياخد ردود: بيتحدد بعد النشر بس. قبل كده مفيش لينك يتشارك. */
+  var publishedUrl = null;
 
   function el(tag, cls, html) {
     var e = document.createElement(tag);
@@ -15,7 +17,16 @@
     if (html != null) e.innerHTML = html;
     return e;
   }
-  function toast(t) { if (window.OM && OM.toast) OM.toast(t); }
+  function toast(t) {
+    if (window.OM && window.OM.toast) { window.OM.toast(t); return; }
+    /* المحرر مش بيحمّل OM، فبنستخدم شريط الرسائل بتاعه هو */
+    var el = document.getElementById('ed-toast');
+    if (!el) return;
+    el.textContent = t;
+    el.classList.add('on');
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.classList.remove('on'); }, 3200);
+  }
   function note(t) { return el('p', 'ed-note', t); }
   function ar(v) { return String(v).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
   function siteBase() {
@@ -142,7 +153,8 @@
         return;
       }
       if (!session) {
-        wrap.appendChild(note('<b>خلي اللينك قصير ويفضل معاك:</b> احفظي الدعوة في حسابك، وتلاقيها على أي موبايل أو لابتوب.'));
+        wrap.appendChild(note('<b>الضيوف مش هيقدروا يردوا على اللينك اللي فوق.</b> ' +
+          'عشان الردود تشتغل، احفظي دعوتك في حسابك — دقيقة واحدة، وبعدها اللينك بياخد ردود ويشتغل من أي جهاز.'));
         var row = el('div', 'ed-row');
         row.style.cssText = 'display:flex;gap:8px;margin-top:8px';
         var ph = el('input'); ph.type = 'tel'; ph.dir = 'ltr'; ph.placeholder = '01xxxxxxxxx';
@@ -196,6 +208,7 @@
 
     function showLink(r) {
       var url = r.order_id ? shortLink('?o=' + r.order_id) : shortLink('?s=' + r.slug);
+      if (r.order_id) publishedUrl = url;
       ta.value = url;                      /* زرار واتساب بياخد اللينك من هنا */
       var ta2 = document.querySelector('#ed-body textarea.ed-link[readonly] + textarea, #ed-body textarea.ed-link');
       var boxes = document.querySelectorAll('#ed-body textarea.ed-link');
@@ -229,6 +242,33 @@
     return wrap;
   }
 
+  /* مفيش مشاركة لينك قبل النشر: اللينك اللي المحرر بيبنيه بيفتح الدعوة بس ومش بياخد ردود */
+  function guardShare() {
+    document.addEventListener('click', function (ev) {
+      if (publishedUrl) return;
+      var b = ev.target && ev.target.closest ? ev.target.closest('#ed-body button, #ed-body a') : null;
+      if (!b) return;
+      var t = b.textContent || '';
+      if (t.indexOf('شاركيها') < 0 && t.indexOf('انسخي اللينك') < 0) return;
+      ev.preventDefault(); ev.stopPropagation();
+      if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+      var msg = 'اللينك اللي فوق بيفتح الدعوة بس ومش بياخد ردود. احفظيها في حسابك من هنا الأول، وبعدها ابعتيها.';
+      toast(msg);
+      var box = document.querySelector('#ed-body .ed-cloud');
+      if (box) {
+        var warn = box.querySelector('.ed-cloud-warn');
+        if (!warn) {
+          warn = document.createElement('p');
+          warn.className = 'ed-note ed-cloud-warn';
+          warn.style.color = '#F2A5A5';
+          box.insertBefore(warn, box.firstChild);
+        }
+        warn.textContent = msg;
+        if (box.scrollIntoView) box.scrollIntoView({ block: 'center' });
+      }
+    }, true);
+  }
+
   function attach() {
     var body = document.getElementById('ed-body');
     if (!body) return;
@@ -238,6 +278,7 @@
   }
 
   function start() {
+    guardShare();
     boot().then(function () {
       var body = document.getElementById('ed-body');
       if (!body) return;
