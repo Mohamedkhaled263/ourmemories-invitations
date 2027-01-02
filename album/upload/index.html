@@ -12,6 +12,9 @@
 <link rel="stylesheet" href="../../invitation/assets/om/tokens.css">
 <style>
   *{box-sizing:border-box}
+  /* the classes below set their own display, which beats the hidden attribute and
+     left the budget and the picker on screen after they were meant to be gone */
+  [hidden]{display:none !important}
   html,body{margin:0;min-height:100%}
   :root{--ink-rgb:42 15 22;--paper-rgb:251 244 231}
   body{
@@ -71,17 +74,17 @@
   <p class="up-lead" id="up-lead">شاركوا الصور والفيديوهات اللي صورتوها في الفرح. كل حاجة هنا بتوصل للعروسين بس.</p>
   <div class="up-rule"></div>
 
-  <div class="up-budget">
+  <div class="up-budget" id="up-budget" hidden>
     <div><b id="up-left-photos">٣٠٠</b><span>صورة فاضلة</span></div>
     <div><b id="up-left-mb">٢٠٠</b><span>ميجا فاضلة</span></div>
     <div><b id="up-keep">٣٠ يوم</b><span>وبعدها بتتشال</span></div>
   </div>
 
-  <label class="up-pick" for="up-file">
+  <label class="up-pick" id="up-pick" for="up-file" hidden>
     اختاروا الصور والفيديوهات
     <input id="up-file" type="file" accept="image/*,video/*" multiple>
   </label>
-  <p class="up-note">الصور بتتصغّر هنا على الموبايل قبل ما ترفع، عشان ترفع بسرعة وتاخد مكان أقل.</p>
+  <p class="up-note" id="up-note" hidden>الصور بتتصغّر هنا على الموبايل قبل ما ترفع، عشان ترفع بسرعة وتاخد مكان أقل.</p>
   <p class="up-warn" id="up-warn" hidden></p>
   <ul class="up-list" id="up-list"></ul>
   <div class="up-done" id="up-done" hidden><a href="../" id="up-open">شوفوا الألبوم</a></div>
@@ -118,13 +121,25 @@ window.OM_CONFIG = window.OM_CONFIG || {
 
   var list = document.getElementById('up-list');
   var warn = document.getElementById('up-warn');
+  var pick = document.getElementById('up-pick');
+  var note = document.getElementById('up-note');
+  var budget = document.getElementById('up-budget');
+
+  /* nothing is offered until the album answers: a stale or mistyped link must say so
+     before the guest picks a photograph, not after */
+  function available() {
+    if (pick) pick.hidden = false;
+    if (note) note.hidden = false;
+    if (budget) budget.hidden = false;
+  }
   var input = document.getElementById('up-file');
   var leftPhotos = document.getElementById('up-left-photos');
   var leftMb = document.getElementById('up-left-mb');
 
   function paintBudget() {
-    var p = state.server ? state.photos : CAP.photos;
-    var b = state.server ? state.bytes : CAP.total;
+    if (!state.server) return;         /* no numbers before the album has answered */
+    var p = state.photos;
+    var b = state.bytes;
     leftPhotos.textContent = ar(Math.max(0, CAP.photos - p));
     leftMb.textContent = ar(Math.max(0, mb(CAP.total - b)));
   }
@@ -384,7 +399,11 @@ window.OM_CONFIG = window.OM_CONFIG || {
       }
       if (d.event && d.event.dateISO) setDeleteDate(new Date(new Date(d.event.dateISO).getTime() + 30 * 86400000).toISOString());
     }
-    if (!ORDER) { paintBudget(); return; }
+    if (!ORDER) {
+      say(REASONS.no_order);
+      if (input) input.disabled = true;
+      return;
+    }
     rpc('om_album_state', { p_order: ORDER }).then(function (st) {
       if (!st || !st.ok) {
         say(REASONS[(st && st.reason) || 'no_order'] || REASONS.no_order);
@@ -392,8 +411,10 @@ window.OM_CONFIG = window.OM_CONFIG || {
         return;
       }
       paintFromServer(st);
+      available();
     }).catch(function () {
       say('مش عارفين نوصل للألبوم دلوقتي. جرّبوا تاني بعد شوية.');
+      input.disabled = true;
     });
     paintBudget();
   }

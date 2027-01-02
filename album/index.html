@@ -265,6 +265,15 @@
 
   /* the couple's own document: their names, and their photos until guests add */
   function boot() {
+    /* an order on the link that does not answer: say so, rather than show an empty
+       album as if the day had no photographs */
+    if (ORDER && !(window.OM_PUB && window.OM_PUB.ok)) {
+      stage.innerHTML = '<div class="alb-empty"><p><b>الألبوم مش متاح</b>' +
+        'اللينك ده مش شغال. اتأكدوا إنه اللينك اللي وصلكم من العروسين.</p></div>';
+      count.textContent = '';
+      dots.innerHTML = '';
+      return;
+    }
     var d = (window.OM_PUB && window.OM_PUB.doc) || null;
     var own = [];
     if (d) {
