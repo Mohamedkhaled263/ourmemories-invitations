@@ -315,7 +315,7 @@
     /* the couple's own choice: one of our licensed tracks, or a link to their song */
     var libLabel = document.createElement('p'); libLabel.className = 'ed-label'; libLabel.style.marginTop = '16px';
     libLabel.textContent = 'أو مقطوعة من مكتبتنا'; s.appendChild(libLabel);
-    [['track-01', 'ليلة زفاف'], ['track-02', 'دخول العروسين'], ['track-03', 'بيانو حنين'],
+    [['track-06', 'بشارة فخمة'], ['track-01', 'ليلة زفاف'], ['track-02', 'دخول العروسين'], ['track-03', 'بيانو حنين'],
       ['track-04', 'زفة فرح'], ['track-05', 'حكايتنا']].forEach(function (t) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'track';
       var on = ED.state.doc.music && ED.state.doc.music.mode === 'library' && ED.state.doc.music.track === t[0];

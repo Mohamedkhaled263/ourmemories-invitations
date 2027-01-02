@@ -726,6 +726,9 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
   #coverTap{position:fixed;inset:0;z-index:120;overflow:hidden;background:#F8F4EE;cursor:pointer;
     display:grid;place-items:center;text-align:center;-webkit-tap-highlight-color:transparent}
   #coverTap[hidden]{display:none}
+  #coverTap .cv-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    display:block;z-index:1}
+  #coverTap .cv-vid[hidden]{display:none}
   #coverTap .cv-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
     transform:scale(1);will-change:transform;transition:transform .95s cubic-bezier(.2,.7,.2,1)}
   #coverTap .cv-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,8,6,.18),rgba(12,8,6,.5) 65%,rgba(12,8,6,.72));
@@ -737,6 +740,12 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
   #coverTap .cv-when{font:400 15px/1.8 var(--om-body);margin:8px 0 0;opacity:.92}
   #coverTap .cv-hint{margin:26px 0 0;font:500 12.5px/1 var(--om-ui);letter-spacing:.18em;opacity:.8}
   #coverTap.is-going .cv-img{transform:scale(1.14)}
+  /* with the clip the picture is the video: the page's text lifts as the panels
+     part and the cover itself does not move or fade until the invitation arrives */
+  #coverTap.is-video.is-going .cv-img{transform:none}
+  #coverTap.is-video.is-going .cv-type{transform:translateY(-14px);opacity:0}
+  #coverTap.is-video.is-going .cv-scrim{opacity:0}
+  #coverTap.is-video.is-going{opacity:1;pointer-events:none;transition:none}
   #coverTap.is-going .cv-type{transform:translateY(-26px) scale(1.02);opacity:0}
   #coverTap.is-going .cv-scrim{opacity:.35}
   #coverTap.is-going{opacity:0;pointer-events:none;transition:opacity .42s ease .52s}
@@ -806,6 +815,7 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
 <!-- the cover the guest comes in through: image, names, date, one tap -->
 <div id="coverTap" role="button" tabindex="0" aria-label="اضغطي لفتح الدعوة">
   <img class="cv-img" src="assets/om/img/examples/g1.webp" alt="" fetchpriority="high" decoding="async" onerror="this.style.display='none'">
+  <video class="cv-vid" muted playsinline preload="auto" aria-hidden="true" hidden></video>
   <span class="cv-scrim" aria-hidden="true"></span>
   <div class="cv-type">
     <p class="cv-k">OUR MEMORIES</p>
@@ -1370,22 +1380,52 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
   document.getElementById('open').addEventListener('click', openIt);
 
   /* ---------- the cover screen ----------
-     One image, one tap: the picture pushes in, the names lift and fade, and the gate
-     that is already underneath opens. No video: transforms and opacity only. */
+     The cover opens once and stays open: a tap plays the opening clip if there is
+     one (artwork only, the couple's names and date are the page's own text over it),
+     otherwise the picture pushes in and the type lifts and fades. Either way the
+     invitation and its music follow the same tap. */
+  var COVER_CLIP = '../assets/om/covers/cover-open.mp4';
   (function () {
     var cover = document.getElementById('coverTap');
     if (!cover) return;
-    var going = false;
+    var vid = cover.querySelector('.cv-vid');
+    var going = false, clipOk = false;
+
+    function finish() {
+      cover.hidden = true;
+      if (!inv.classList.contains('is-on')) { petals(); reveal(); }
+    }
+    function imageBeat() {
+      cover.classList.add('is-going');
+      openIt();
+      setTimeout(finish, 950);
+    }
     function enter() {
       if (going) return;                 /* a second tap never stacks another beat */
       going = true;
-      cover.classList.add('is-going');
-      /* the gate starts opening on the same tap, underneath the cover: the cover's
-         beat and the gate's own opening are one movement, not two in a row */
-      openIt();
-      setTimeout(function () {
-        cover.hidden = true;
-      }, REDUCED ? 0 : 950);
+      if (REDUCED) { startMusic(); finish(); return; }
+      if (clipOk && vid) {
+        startMusic();                    /* the tap is the gesture sound needs */
+        cover.classList.add('is-video');
+        var fell = false, t1 = 0, t2 = 0;
+        function fallback() {
+          if (fell) return; fell = true;
+          clipOk = false; vid.hidden = true;
+          clearTimeout(t1); clearTimeout(t2);
+          cover.classList.remove('is-video');
+          imageBeat();
+        }
+        /* the clip's own beats: the text lifts as the panels start to part (0.80s)
+           and the real invitation takes over the moment they are open (2.00s) */
+        t1 = setTimeout(function () { cover.classList.add('is-going'); }, 800);
+        t2 = setTimeout(finish, 2000);
+        vid.addEventListener('ended', function () { clearTimeout(t1); clearTimeout(t2); finish(); }, { once: true });
+        vid.addEventListener('error', fallback, { once: true });
+        var p = vid.play();
+        if (p && p.catch) p.catch(fallback);
+        return;
+      }
+      imageBeat();
     }
     cover.addEventListener('click', enter);
     cover.addEventListener('keydown', function (e) {
@@ -1404,11 +1444,17 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
       if (ev.dateAr && wh) wh.textContent = ev.dateAr;
       var ph = (d.photos || []).filter(function (x) { return x && x.src; })[0];
       var img = cover.querySelector('.cv-img');
-      if (img) {
-        /* the occasion cover is the cover; without one the couple's own first
-           photograph stands in */
-        if (COVER_ART[d.cover]) img.src = '../assets/om/img/covers/' + d.cover + '.webp';
-        else if (ph) img.src = photoSrc(ph.src);
+      var src = COVER_ART[d.cover] ? '../assets/om/img/covers/' + d.cover + '.webp'
+        : (ph ? photoSrc(ph.src) : img.src);
+      if (img) img.src = src;
+      /* the clip is artwork only: the still is its poster, and the names and date
+         over it are the page's own text */
+      if (vid && !REDUCED && COVER_ART[d.cover]) {
+        vid.poster = src;
+        vid.hidden = false;
+        vid.addEventListener('loadeddata', function () { clipOk = true; }, { once: true });
+        vid.addEventListener('error', function () { vid.hidden = true; clipOk = false; }, { once: true });
+        vid.src = COVER_CLIP;
       }
     }
     if (window.OM_PUB && OM_PUB.ready) OM_PUB.ready.then(paintCover).catch(paintCover);
@@ -2199,6 +2245,9 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
     if (mu && mu.mode === 'library' && mu.track) msrc = '../assets/om/audio/' + mu.track + '.mp3';
     else if (mu && mu.mode === 'link' && mu.url) msrc = String(mu.url);
     else if (mu && mu.src) msrc = String(mu.src);
+    /* a document that names no music plays our own piece, the one that starts
+       with the cover opening */
+    else if (!mu || mu.mode !== 'off' && mu.mode !== 'silent') msrc = '../assets/om/audio/track-06.mp3';
     if (msrc) {
       trackSrc = msrc;
       if (track) { track.setAttribute('data-src', msrc); track.src = msrc; }
