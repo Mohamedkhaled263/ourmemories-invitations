@@ -87,7 +87,7 @@
     <div class="lib-head">
       <div class="kick">OUR MEMORIES</div>
       <h1>المكتبة</h1>
-      <p class="sub">تصميمان · والرسالة بعشر ألوان</p>
+      <p class="sub">تصميمان · والرسالة بإحدى عشر لونًا</p>
       <p class="sell">بدّلي اللون في أي وقت، كلامك وصورك زي ما هما.</p>
       <p class="price" data-om="rule-line">التصميم والنشر مجانًا · أول ٥ ردود علينا · بعدها ١٩٩ جنيه مرة واحدة</p>
       <div class="rule"></div>
@@ -103,7 +103,7 @@
 
       <div class="meta">
         <div class="name">الرسالة</div>
-        <div class="count" id="selname">الرسالة العنابية · عشر ألوان</div>
+        <div class="count" id="selname">الرسالة العنابية · إحدى عشر لونًا</div>
         <div class="sws" role="group" aria-label="اختيار اللون">
           <button class="sw on" type="button" data-slug="burgundy-letter" data-page="../burgundy-letter-arch.html" data-full="الرسالة العنابية" aria-pressed="true">
             <span class="dot" style="background:#3D1216;box-shadow:inset 0 0 0 1px #C9A45C"><i style="background:#F3E3CF"></i></span>
@@ -214,7 +214,7 @@
     current=b; b.classList.add('on'); b.setAttribute('aria-pressed','true');
     var slug=b.getAttribute('data-slug'), page=b.getAttribute('data-page');
     shot.src='../assets/om/img/colourways/'+slug+'.webp';
-    var sn=document.getElementById('selname'); if(sn) sn.textContent=(b.getAttribute('data-full')||'')+' · عشر ألوان';
+    var sn=document.getElementById('selname'); if(sn) sn.textContent=(b.getAttribute('data-full')||'')+' · إحدى عشر لونًا';
     tile.href='../invitation/?c='+slug; tile.setAttribute('aria-label','معاينة '+(b.getAttribute('data-full')||''));
     open.setAttribute('data-page',page);
   }

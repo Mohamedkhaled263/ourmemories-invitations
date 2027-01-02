@@ -554,7 +554,7 @@
       size.className = 'ed-note'; size.style.cssText = 'margin-top:8px';
       if (link.length > 60000) { size.style.color = '#B3261E'; size.textContent = 'اللينك بقى ' + Math.round(link.length / 1024) + ' كيلو، وواتساب ممكن يقطعه. شيل صورتك أو صغرها.'; }
       else if (link.length > 30000) { size.textContent = 'اللينك ' + Math.round(link.length / 1024) + ' كيلو. بيمشي على واتساب، بس متزوديش صور.'; }
-      else { size.textContent = 'اللينك ' + Math.round(link.length / 1024) + ' كيلو. تمام.'; }
+      else { size.textContent = ''; }
       g.appendChild(size);
     });
   }

@@ -186,5 +186,5 @@
 
   /* سنة الفوتر */
   var y = document.getElementById('year');
-  if (y) y.textContent = '٢٠٢٦';
+  if (y) y.textContent = String(new Date().getFullYear()).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
 })();
