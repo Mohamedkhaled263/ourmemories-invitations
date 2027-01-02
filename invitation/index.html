@@ -4,7 +4,7 @@
   <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>if(/[?&]preview=gate\b/.test(location.search))document.documentElement.setAttribute("data-gate-only","");</script>
+<script>if(/[?&]preview=gate\b/.test(location.search))document.documentElement.setAttribute("data-gate-only","");/* a page whose content comes from a document never shows the sample photograph: *//* the cover stays the page's own paper until the couple's own picture is decoded */if(/[#&]d=/.test(location.hash)||/[?&][so]=/.test(location.search))document.documentElement.setAttribute("data-doc-source","");</script>
 <meta name="theme-color" content="#4A101D">
 <title>دعوة فرح</title>
 <!-- the couple's names: Amiri for the body, Aref Ruqaa for the gate, served from here so
@@ -729,6 +729,8 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
   #coverTap .cv-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
     display:block;z-index:1}
   #coverTap .cv-vid[hidden]{display:none}
+  html[data-doc-source] #coverTap .cv-img{opacity:0;transition:opacity .35s ease}
+  html[data-doc-source] #coverTap .cv-img.is-set{opacity:1}
   #coverTap .cv-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
     transform:scale(1);will-change:transform;transition:transform .95s cubic-bezier(.2,.7,.2,1)}
   #coverTap .cv-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,8,6,.18),rgba(12,8,6,.5) 65%,rgba(12,8,6,.72));
@@ -1446,7 +1448,13 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
       var img = cover.querySelector('.cv-img');
       var src = COVER_ART[d.cover] ? '../assets/om/img/covers/' + d.cover + '.webp'
         : (ph ? photoSrc(ph.src) : img.src);
-      if (img) img.src = src;
+      if (img) {
+        img.src = src;
+        /* the couple's own picture is faded in when it has decoded, so the sample
+           photograph is never what a guest meets */
+        if (img.complete) img.classList.add('is-set');
+        else img.addEventListener('load', function () { img.classList.add('is-set'); }, { once: true });
+      }
       /* the clip is artwork only: the still is its poster, and the names and date
          over it are the page's own text */
       if (vid && !REDUCED && COVER_ART[d.cover]) {
