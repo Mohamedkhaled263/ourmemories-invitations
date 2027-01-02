@@ -112,10 +112,15 @@
     var changed = get('event.dateISO') !== b.iso || get('event.dateAr') !== b.ar ||
                   get('event.dateEn') !== b.en || get('event.dateShort') !== b.short;
     if (changed) { writeDate(b, true); ED.touch(); }
-    /* a deadline that falls after the wedding is not a deadline: it is the template's
-       date left behind when the couple moved theirs. Nothing on the page may ask a
-       guest to reply by a day that is already past the wedding. */
+    /* a deadline the couple never set is not a deadline. Only the picker writes
+       deadlineISO, so text without one is the template's date left behind: drop it and
+       let the editor offer a day instead of the invitation inventing one. */
     if (!ED.state.doc.rsvp) ED.state.doc.rsvp = {};
+    if (get('rsvp.deadlineAr') && !get('rsvp.deadlineISO')) {
+      ED.state.doc.rsvp.deadlineAr = '';
+      ED.touch();
+    }
+    /* a deadline that falls after the wedding is not a deadline either */
     var dl = parseArDate(get('rsvp.deadlineAr')) || dateBits(get('rsvp.deadlineISO')) ||
              dateNoYear(get('rsvp.deadlineAr'), b.iso.slice(0, 4));
     if (dl && dl.iso > b.iso) {

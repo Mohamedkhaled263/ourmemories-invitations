@@ -103,6 +103,7 @@
       if (!res || !res.ok) return false;
       PUB.doc = res.doc || {};
       PUB.ok = true;
+      PUB.orderId = res.order_id || null;
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
       else apply();
       return true;

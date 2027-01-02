@@ -97,8 +97,7 @@
         ],
         "rsvp": {
           "whatsapp": "",
-          "maxGuests": 6,
-          "deadlineAr": "١ مايو"
+          "maxGuests": 6
         },
         "photos": [
           {
@@ -323,8 +322,7 @@
         ],
         "rsvp": {
           "whatsapp": "",
-          "maxGuests": 4,
-          "deadlineAr": "١٠ مايو"
+          "maxGuests": 4
         },
         "photos": [
           {
@@ -485,8 +483,7 @@
         "schedule": [],
         "rsvp": {
           "whatsapp": "",
-          "maxGuests": 3,
-          "deadlineAr": "١٥ مايو"
+          "maxGuests": 3
         },
         "photos": [],
         "verse": {
@@ -647,8 +644,7 @@
         ],
         "rsvp": {
           "whatsapp": "",
-          "maxGuests": 5,
-          "deadlineAr": "١٢ مايو"
+          "maxGuests": 5
         },
         "photos": [
           {
@@ -846,8 +842,7 @@
         ],
         "rsvp": {
           "whatsapp": "",
-          "maxGuests": 5,
-          "deadlineAr": "١٢ مايو"
+          "maxGuests": 5
         },
         "photos": [
           {
@@ -1048,8 +1043,7 @@
         ],
         "rsvp": {
           "whatsapp": "",
-          "maxGuests": 5,
-          "deadlineAr": "١٨ مايو"
+          "maxGuests": 5
         },
         "photos": [
           {
@@ -1203,8 +1197,7 @@
         "schedule": [],
         "rsvp": {
           "whatsapp": "",
-          "maxGuests": 4,
-          "deadlineAr": "١٨ مايو"
+          "maxGuests": 4
         },
         "photos": [
           {
@@ -1384,8 +1377,7 @@
         ],
         "rsvp": {
           "whatsapp": "",
-          "maxGuests": 4,
-          "deadlineAr": "١٥ مايو"
+          "maxGuests": 4
         },
         "photos": [
           {
@@ -1555,8 +1547,7 @@
         ],
         "rsvp": {
           "whatsapp": "",
-          "maxGuests": 2,
-          "deadlineAr": "١٨ مايو"
+          "maxGuests": 2
         },
         "photos": [],
         "guestInfo": {

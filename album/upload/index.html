@@ -60,9 +60,18 @@
   .up-item.err{background:rgb(122 26 38 / .06);border-color:rgb(122 26 38 / .18)}
   .up-item.err .st{color:#8E2433}
 
-  .up-warn{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:rgb(122 26 38 / .07);
-    border:1px solid rgb(122 26 38 / .2);font:400 13px/1.8 var(--om-ui);color:#6E1B27}
+  .up-warn{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:rgb(122 26 38 / .07);    border:1px solid rgb(122 26 38 / .2);font:400 13px/1.8 var(--om-ui);color:#6E1B27}
   .up-done{margin:18px 0 0;text-align:center}
+  .up-wait{margin:16px 0 0;text-align:center;font:400 12.5px/1.7 var(--om-ui);color:rgb(42 15 22 / .5)}
+    box-shadow:inset 0 0 0 1px rgb(42 15 22 / .12)}
+  .up-who p{margin:0 0 6px;font:500 13px/1.5 var(--om-ui);color:var(--om-wine-800)}
+  .up-who label{display:block;margin-top:10px;font:400 11px/1.6 var(--om-ui);color:rgb(42 15 22 / .6)}
+  .up-who label span{color:rgb(42 15 22 / .42)}
+  .up-who input{width:100%;margin-top:4px;padding:11px 12px;border:1px solid rgb(42 15 22 / .18);border-radius:10px;
+    background:#FFFDF8;font:400 14px/1.3 var(--om-ui);color:var(--om-ink-900)}
+  .up-who input:focus{outline:none;box-shadow:0 0 0 3px rgb(42 15 22 / .12)}
+  .up-who button{margin-top:14px;width:100%;padding:14px;border:0;border-radius:999px;background:var(--om-wine-800);
+    color:var(--om-cream-100);font:500 14px/1 var(--om-ui);cursor:pointer}
   .up-done a{display:inline-block;padding:13px 22px;border-radius:999px;background:var(--om-gold-600);
     color:#2A1004;text-decoration:none;font:500 14px/1 var(--om-ui)}
 </style>
@@ -73,6 +82,8 @@
   <h1 class="up-names" id="up-names">صور الضيوف</h1>
   <p class="up-lead" id="up-lead">شاركوا الصور والفيديوهات اللي صورتوها في الفرح. كل حاجة هنا بتوصل للعروسين بس.</p>
   <div class="up-rule"></div>
+
+  <p class="up-wait" id="up-wait">بنجهّز الألبوم…</p>
 
   <div class="up-budget" id="up-budget" hidden>
     <div><b id="up-left-photos">٣٠٠</b><span>صورة فاضلة</span></div>
@@ -86,6 +97,17 @@
   </label>
   <p class="up-note" id="up-note" hidden>الصور بتتصغّر هنا على الموبايل قبل ما ترفع، عشان ترفع بسرعة وتاخد مكان أقل.</p>
   <p class="up-warn" id="up-warn" hidden></p>
+
+  <!-- two lines, once, after the photographs are chosen: the couple has to know who sent
+       what, and asking before the picker would turn the upload into a form -->
+  <div class="up-who" id="up-who" hidden>
+    <p>مين اللي بيبعت الصور دي؟</p>
+    <label for="up-name">اسمك</label>
+    <input id="up-name" type="text" autocomplete="name" maxlength="60" placeholder="الاسم زي ما تحبوا ننادي بيه">
+    <label for="up-caption">كلمة للعروسين <span>· اختياري</span></label>
+    <input id="up-caption" type="text" maxlength="140" placeholder="حاجة تحبوهم يفتكروها">
+    <button id="up-go" type="button">ارفعوا الصور</button>
+  </div>
   <ul class="up-list" id="up-list"></ul>
   <div class="up-done" id="up-done" hidden><a href="../" id="up-open">شوفوا الألبوم</a></div>
 </main>
@@ -121,13 +143,22 @@ window.OM_CONFIG = window.OM_CONFIG || {
 
   var list = document.getElementById('up-list');
   var warn = document.getElementById('up-warn');
+  var who = document.getElementById('up-who');
+  var nameIn = document.getElementById('up-name');
+  var capIn = document.getElementById('up-caption');
+  var goBtn = document.getElementById('up-go');
+  var pending = [], sender = { by: null, caption: null };
   var pick = document.getElementById('up-pick');
   var note = document.getElementById('up-note');
   var budget = document.getElementById('up-budget');
 
+  var wait = document.getElementById('up-wait');
+  function waiting(on) { if (wait) wait.hidden = !on; }
+
   /* nothing is offered until the album answers: a stale or mistyped link must say so
      before the guest picks a photograph, not after */
   function available() {
+    waiting(false);
     if (pick) pick.hidden = false;
     if (note) note.hidden = false;
     if (budget) budget.hidden = false;
@@ -143,7 +174,7 @@ window.OM_CONFIG = window.OM_CONFIG || {
     leftPhotos.textContent = ar(Math.max(0, CAP.photos - p));
     leftMb.textContent = ar(Math.max(0, mb(CAP.total - b)));
   }
-  function say(text) { warn.textContent = text; warn.hidden = !text; }
+  function say(text) { warn.textContent = text; warn.hidden = !text; if (text) waiting(false); }
 
   /* ---------- talking to the database and the bucket ---------- */
   function rpc(fn, body) {
@@ -266,13 +297,36 @@ window.OM_CONFIG = window.OM_CONFIG || {
     input.value = '';
     if (!files.length) return;
     say('');
+    pending = files;
+    var known = '';
+    try { known = localStorage.getItem('om-guest-name') || ''; } catch (e) {}
+    if (known) { startUpload(known, ''); return; }
+    if (who) { who.hidden = false; nameIn.value = ''; capIn.value = ''; nameIn.focus(); }
+  });
+
+  if (goBtn) goBtn.addEventListener('click', function () {
+    var n = String(nameIn.value || '').trim();
+    if (n.length < 2) {
+      say('اكتبوا اسمكم الأول عشان العروسين يعرفوا مين بعت.');
+      nameIn.focus();
+      return;
+    }
+    try { localStorage.setItem('om-guest-name', n); } catch (e) {}
+    say('');
+    startUpload(n, String(capIn.value || '').trim());
+  });
+
+  function startUpload(by, caption) {
+    sender = { by: by || null, caption: caption || null };
+    if (who) who.hidden = true;
+    var files = pending; pending = [];
     files.reduce(function (chain, file) {
       return chain.then(function () { return handle(file); });
     }, Promise.resolve()).then(function () {
       paintBudget();
       document.getElementById('up-done').hidden = state.photos + state.videos === 0;
     });
-  });
+  }
 
   function handle(file) {
     var isVideo = /^video\//.test(file.type);
@@ -338,7 +392,7 @@ window.OM_CONFIG = window.OM_CONFIG || {
     return putObject(path, out.blob, out.blob.type || file.type).then(function () {
       return rpc('om_album_add', {
         p_order: ORDER, p_path: path, p_thumb: null, p_kind: out.kind,
-        p_bytes: out.blob.size, p_name: null, p_caption: null
+        p_bytes: out.blob.size, p_name: sender.by, p_caption: sender.caption
       });
     }).then(function (res) {
       if (res && res.ok) {
@@ -366,14 +420,15 @@ window.OM_CONFIG = window.OM_CONFIG || {
   }
 
   var AR_M = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  /* the day is kept for our own bookkeeping, but it is never printed: a guest is
+     promised a rule — thirty days after the wedding — not a date that moves if the
+     wedding moves */
   function setDeleteDate(iso) {
     var d = new Date(iso);
     if (isNaN(d.getTime())) return;
     state.deleteAfter = d;
-    document.getElementById('up-keep').textContent = ar(d.getDate()) + ' ' + AR_M[d.getMonth()];
     document.getElementById('up-lead').textContent =
-      'شاركوا الصور والفيديوهات اللي صورتوها في الفرح. كل حاجة هنا بتوصل للعروسين بس، وبتتشال يوم ' +
-      ar(d.getDate()) + ' ' + AR_M[d.getMonth()] + '.';
+      'شاركوا الصور والفيديوهات اللي صورتوها في الفرح. كل حاجة هنا بتوصل للعروسين بس، وبتتشال بعد ٣٠ يوم من الفرح.';
   }
 
   function paintFromServer(st) {

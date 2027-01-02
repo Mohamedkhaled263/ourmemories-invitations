@@ -363,8 +363,7 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
   .gift-art svg{width:34px;height:34px;display:block}
   .gift-cap{font-family:var(--om-body);font-size:13px;color:rgb(var(--on-room-rgb) / max(.82, var(--a-text)));letter-spacing:.02em}
   .gift-panel{margin:var(--om-4) auto 0;max-width:300px;border-top:1px solid rgb(var(--gold-rule-rgb) / max(.5, var(--rule-a-min)));padding-top:var(--om-4)}
-  .gift-panel[hidden]{display:none}
-  .gift-cute{font-family:var(--om-body);font-size:15px;color:rgb(var(--on-room-rgb) / max(.9, var(--a-text)));margin:0 0 10px;line-height:1.8}
+  .gift-panel[hidden]{display:none}  .gift-cute{font-family:var(--om-body);font-size:15px;color:rgb(var(--on-room-rgb) / max(.9, var(--a-text)));margin:0 0 10px;line-height:1.8}
   .gift-lbl{font-family:var(--om-body);font-size:12px;color:var(--gold-type-room);letter-spacing:.14em;margin:0 0 6px}
   .gift-handle{font-family:var(--om-ui);font-size:17px;color:rgb(var(--on-room-rgb));margin:0 0 12px;word-break:break-all}
   .gift-copy{font-family:var(--om-body);font-size:13px;color:rgb(var(--on-room-rgb));background:rgb(var(--gold-rgb) / .16);
@@ -401,6 +400,13 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
   .thanks{display:none;text-align:center;padding:var(--om-5) 0 0;border:0;border-top:1px solid rgb(var(--gold-rule-rgb) / max(.5, var(--rule-a-min)));border-radius:0}
   .thanks b{display:block;font-family:var(--om-display);font-size:24px;margin-bottom:8px}
   .thanks span{font-family:var(--om-body);font-size:14px;color:var(--om-ink-600);line-height:1.9}
+  /* the way into the album: after the thanks, and again in the footer for later */
+  .thanks-album{display:inline-block;margin-top:16px;padding:13px 24px;border-radius:999px;
+    background:var(--om-wine-800);color:var(--om-cream-100);text-decoration:none;font:500 13.5px/1 var(--om-ui)}
+  .thanks-album[hidden]{display:none}
+  .foot-album{display:inline-block;margin:4px auto 0;padding:8px 4px;color:rgb(var(--on-room-rgb) / .82);
+    font:400 12px/1.6 var(--om-ui);text-decoration:underline;text-underline-offset:4px}
+  .foot-album[hidden]{display:none}
   .rsvp.is-done .pick,.rsvp.is-done .field,.rsvp.is-done .send,.rsvp.is-done p.ask,.rsvp.is-done .om-cap{display:none}
   .rsvp.is-done .thanks{display:block}
 
@@ -1030,6 +1036,7 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
         <b>وصلنا ردّك</b>
         <span id="thanks-msg"></span>
         <span class="thanks-sub" id="thanks-note" hidden></span>
+        <a class="thanks-album" id="thanks-album" href="../album/upload/" hidden>ارفعوا صور الفرح</a>
       </div>
     </div>
   </section>
@@ -1063,6 +1070,7 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
     <p class="wl-names">Ahmed &amp; Sara</p>
     <p class="wl-contact" hidden></p>
     <button class="replay" id="replay" type="button">Re-open Envelope</button>
+    <a class="foot-album" id="foot-album" href="../album/upload/" hidden>صور الفرح · ارفعوا اللي صورتوه</a>
     <span class="mark">OUR MEMORIES</span>
   </footer>
   </div><!-- /PART 3 -->
@@ -2295,9 +2303,29 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
   }
 
   PUB.ready.then(function (ok) {
-    if (ok && PUB.doc) { bind(PUB.doc); return; }
+    if (ok && PUB.doc) { bind(PUB.doc); wireAlbum(); return; }
     if (HAS_S && !ORDER) showUnavailable();
   });
+
+  /* ---------- the way into the album ----------
+     A guest uploads; they do not browse the couple's album. So both doors point at
+     the upload page for this order, never at /album/. No order, no door: a slug
+     link without an order has nowhere to put a photograph. */
+  function albumHref() {
+    var o = ORDER || (PUB && PUB.orderId) || null;
+    return o ? ('../album/upload/?o=' + String(o).toLowerCase()) : null;
+  }
+  function wireAlbum() {
+    var href = albumHref();
+    if (!href) return;
+    ['thanks-album', 'foot-album'].forEach(function (id) {
+      var a = document.getElementById(id);
+      if (!a) return;
+      a.href = href;
+      a.hidden = false;
+    });
+  }
+  wireAlbum();
 })();
 </script>
 </body>
