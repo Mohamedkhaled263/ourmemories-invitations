@@ -76,7 +76,7 @@
     /* a refusal card prints no code: a QR here would lead to an invitation that
        does not exist */
     var qbox = document.getElementById('qr');
-    if (qbox) { qbox.innerHTML = ''; qbox.hidden = true; }
+    if (qbox) { qbox.innerHTML = ''; qbox.hidden = true; qbox.removeAttribute('data-url'); }
     var qline = document.querySelector('.qrline');
     if (qline) qline.hidden = true;
     document.title = 'الدعوة مش متاحة — OUR MEMORIES';
