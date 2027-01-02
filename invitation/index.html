@@ -2242,17 +2242,25 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
        nothing at all and keep the generated pad. */
     var mu = d.music || null;
     var msrc = '';
+    /* a document that names no music plays our own piece: a short loop, light
+       enough to fetch while the cover is on screen so the tap starts it at once */
+    var ownLoop = false;
     if (mu && mu.mode === 'library' && mu.track) msrc = '../assets/om/audio/' + mu.track + '.mp3';
     else if (mu && mu.mode === 'link' && mu.url) msrc = String(mu.url);
     else if (mu && mu.src) msrc = String(mu.src);
-    /* a document that names no music plays our own piece, the one that starts
-       with the cover opening */
-    else if (!mu || mu.mode !== 'off' && mu.mode !== 'silent') msrc = '../assets/om/audio/track-06.mp3';
+    else if (!mu || (mu.mode !== 'off' && mu.mode !== 'silent')) {
+      msrc = '../assets/om/audio/track-06-loop.mp3';
+      ownLoop = true;
+    }
     if (msrc) {
       trackSrc = msrc;
-      /* the track is fetched while the cover is still on screen, so the tap plays
-         it at once instead of waiting two seconds for the first byte */
-      if (track) { track.setAttribute('data-src', msrc); track.preload = 'auto'; track.src = msrc; try { track.load(); } catch (e) { } }
+      if (track) {
+        track.setAttribute('data-src', msrc);
+        /* only our own loop is fetched up front; a track the couple chose is not */
+        track.preload = ownLoop ? 'auto' : 'none';
+        track.src = msrc;
+        if (ownLoop) { try { track.load(); } catch (e) { } }
+      }
     }
     MUSIC_OFF = !!(mu && (mu.mode === 'off' || mu.mode === 'silent'));
     if (music) music.style.display = MUSIC_OFF ? 'none' : '';

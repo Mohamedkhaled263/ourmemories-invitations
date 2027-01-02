@@ -23,7 +23,6 @@
       S.orders = rows || [];
       S.albums = {};
       renderApp();
-      loadAlbums();
     }).catch(function (e) {
       main('<div class="om-empty"><b>مش قادرين نجيب طلباتك</b>' + OM.esc(e.message || '') +
         '<div style="margin-top:14px"><button class="om-btn om-btn--ghost" id="retry">جرّب تاني</button></div></div>');
@@ -70,6 +69,9 @@
     $('#go-track').onclick = function () { S.tab = 'track'; renderAuth(true); };
     bindCards();
     paintAlbums();
+    /* every re-render after auth asks the album again, so the row is there the
+       moment the account is signed in, not after a reload */
+    loadAlbums();
   }
 
   /* ---------- ألبوم الصور ----------
