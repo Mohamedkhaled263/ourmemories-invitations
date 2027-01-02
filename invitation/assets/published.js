@@ -2,6 +2,7 @@
    بتتحط قبل السكربت الكبير:
      <script src="assets/published.js"></script>
    اللينك بيبقى invitation/?s=<slug> لدعوة منشورة، أو invitation/?o=<رقم الطلب> لطلب.
+   ولينك المعاينة بيبقى invitation/#d=<الدعوة كاملة>، زي صفحات الكيت بالظبط.
    لو مفيش واحد منهم، الصفحة بتفضل زي ما هي بالظبط. */
 (function () {
   'use strict';
@@ -92,7 +93,34 @@
   var body = order ? { p_order: order } : { p_slug: slug };
   var rpc = order ? 'om_order_invite' : 'om_inv_public';
 
-  PUB.ready = ensureCfg().then(function (c) {
+  /* a preview link carries the whole document in the fragment, the same way the kit
+     pages do: the couple sees exactly the page the guest gets, without a server and
+     without a second renderer that could disagree with this one */
+  var packed = (function () {
+    var h = (location.hash || '').replace(/^#/, '');
+    if (!h) return '';
+    if (h.indexOf('d=') === 0) return h.slice(2);
+    try { return new URLSearchParams(h).get('d') || ''; } catch (e) { return ''; }
+  })();
+
+  PUB.ready = (packed && window.InviteDoc)
+    ? window.InviteDoc.decode(packed).then(function (doc) {
+        if (!doc) return false;
+        PUB.doc = doc;
+        PUB.ok = true;
+        PUB.preview = true;
+        var back = document.getElementById('om-back-editor');
+        if (back) {
+          back.hidden = false;
+          back.addEventListener('click', function (e) {
+            if (history.length > 1) { e.preventDefault(); history.back(); }
+          });
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
+        else apply();
+        return true;
+      }).catch(function () { return false; })
+    : ensureCfg().then(function (c) {
     var u = String(c.supabaseUrl || '').replace(/\/$/, '');
     if (!u || !c.supabaseKey) return false;
     return fetch(u + '/rest/v1/rpc/' + rpc, {

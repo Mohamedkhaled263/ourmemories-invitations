@@ -457,7 +457,7 @@
   function openPreview() {
     var d = ED.state.doc;
     window.InviteDoc.encode(d).then(function (packed) {
-      window.open(KIT + 'templates/' + (d.template || '01-burgundy-gold') + '/index.html#d=' + packed, '_blank');
+      window.open('../invitation/#d=' + packed, '_blank');
     });
   }
 

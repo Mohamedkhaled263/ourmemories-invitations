@@ -1131,6 +1131,7 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
   </div><!-- /PART 3 -->
 </main>
 
+<script src="../kit/assets/doc.js?v=4dd23867"></script>
 <script src="assets/published.js"></script>
 <script>
   /* ---------- the calendar: the couple's month, their day marked ---------- */
@@ -2179,6 +2180,10 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
         gateEl.classList.add('is-gone');
         gateEl.hidden = true;
       } else {
+        /* an older document keeps its own gate as its cover, and nothing in front
+           of it: one cover, not two */
+        var ct = document.getElementById('coverTap');
+        if (ct) ct.hidden = true;
         var cover = (d.cover === 'envelope' || d.cover === 'curtain')
           ? d.cover : (cw === 'golden-hour' ? 'envelope' : 'curtain');
         gateEl.classList.toggle('gate--curtain', cover === 'curtain');
@@ -2445,5 +2450,11 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
   wireAlbum();
 })();
 </script>
+
+<!-- back to the editor: shown only when this page was opened as a preview (#d=) -->
+<a id="om-back-editor" href="../edit/" hidden
+   style="position:fixed;top:12px;inset-inline-start:12px;z-index:2147483000;padding:10px 16px;border-radius:999px;
+          background:rgba(30,26,22,.88);color:#F8F4EE;font:500 13px/1 system-ui,sans-serif;text-decoration:none;
+          box-shadow:0 8px 24px -12px rgba(0,0,0,.6)">رجوع للمحرر</a>
 </body>
 </html>

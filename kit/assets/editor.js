@@ -546,7 +546,7 @@
     }
 
     D.encode(state.doc).then(function (packed) {
-      var base = KIT + 'templates/' + tplId() + '/index.html';
+      var base = KIT + 'invitation/';
       var link = base + '#d=' + packed;
       ta.value = link;
       if (ta2) ta2.value = link;
@@ -1060,7 +1060,7 @@
     box.appendChild(wrap);
 
     D.encode(doc || {}).then(function (packed) {
-      var pub = KIT + 'templates/' + tplId() + '/index.html#d=' + packed;
+      var pub = KIT + 'invitation/#d=' + packed;
       var msg = 'عايزة أفعّل دعوتي على OUR MEMORIES. اللينك: ' + pub;
       if (PAY_NUMBER) $('#ed-lock-wa').href = 'https://wa.me/2' + PAY_NUMBER.replace(/^0/, '') + '?text=' + encodeURIComponent(msg);
       else $('#ed-lock-wa').hidden = true;
