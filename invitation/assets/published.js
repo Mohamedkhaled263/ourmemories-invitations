@@ -50,6 +50,12 @@
       setText('.g-names-en', enFull);
       setText('.latin', enFull);
       setText('.wl-names', enFull);
+    } else if (arFull) {
+      /* no English names set: the Arabic names stand in, so the Latin slots never keep
+         the template's names over a couple who are not those people */
+      setText('.g-names-en', arFull);
+      setText('.latin', arFull);
+      setText('.wl-names', arFull);
     }
     if (ev.dateAr) setText('.g-when', ev.dateAr);
     if (ev.dateShort) setText('.g-date-short', ev.dateShort);

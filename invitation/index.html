@@ -1227,6 +1227,20 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
     }
   })();
 
+  /* the couple sets how many people one invitation admits; the form has to honour it.
+     It used to say two no matter what the editor said, so the couple could promise six
+     and the guest be refused at three. */
+  function omMaxGuests() {
+    var d = window.OM_PUB && OM_PUB.doc;
+    var n = d && d.rsvp && +d.rsvp.maxGuests;
+    return (n >= 1 && n <= 20) ? Math.floor(n) : 2;
+  }
+  function capLine(n) {
+    if (n <= 1) return 'كل دعوة لشخص واحد';
+    if (n === 2) return 'كل دعوة لشخصين';
+    return 'كل دعوة لـ' + ar(n) + (n <= 10 ? ' أفراد' : ' فرد');
+  }
+
   /* ---------- guest count: a quiet stepper, capped the way the invitation says ---------- */
   (function () {
     var hidden = document.getElementById('nm');
@@ -1234,16 +1248,17 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
     var minus = document.getElementById('gminus');
     var plus = document.getElementById('gplus');
     if (!hidden || !out || !minus || !plus) return;
-    var MAX = 2;                             /* كل دعوة لشخصين */
     var n = 1;
     function paint() {
+      var max = omMaxGuests();
+      if (n > max) n = max;
       out.textContent = ar(n);
       hidden.value = ar(n);
       minus.disabled = n <= 1;
-      plus.disabled = n >= MAX;
+      plus.disabled = n >= max;
     }
     minus.addEventListener('click', function () { if (n > 1) { n--; paint(); } });
-    plus.addEventListener('click', function () { if (n < MAX) { n++; paint(); } });
+    plus.addEventListener('click', function () { if (n < omMaxGuests()) { n++; paint(); } });
     paint();
   })();
 
@@ -1528,7 +1543,7 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
     var needsName = !!(ident && !ident.hidden);
     if (needsName && name.length < 2) { fail('اكتب اسمك الأول عشان نعرف مين رد.'); document.getElementById('gn').focus(); return; }
     if (!name) name = 'ضيف';
-    if (pick === 'yes' && !(n >= 1 && n <= 2)) { fail('كل دعوة لشخصين، يعني من ١ لـ ٢.'); document.getElementById('nm').focus(); return; }
+    if (pick === 'yes' && !(n >= 1 && n <= omMaxGuests())) { fail(capLine(omMaxGuests()) + '، يعني من ١ لـ ' + ar(omMaxGuests()) + '.'); document.getElementById('nm').focus(); return; }
     if (msg) msg.hidden = true;
     /* only the columns we actually have: anything left out takes its default */
     var row = {
@@ -1939,6 +1954,10 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
 
     /* 6. the capacity note, one source like the names */
     var CAPACITY = 'كل دعوة لشخصين';
+    /* the line above the count is the couple's own number, not a fixed sentence */
+    if (window.OM_PUB && OM_PUB.ready) OM_PUB.ready.then(function () {
+      var t = capLine(omMaxGuests()); CAPACITY = t; if (cap) cap.textContent = t;
+    });
     var cp = (location.search.match(/[?&]cap=([^&]+)/) || [])[1];
     if (cp) { try { CAPACITY = decodeURIComponent(cp); } catch (e) {} }
     var cap = document.querySelector('.om-cap');
