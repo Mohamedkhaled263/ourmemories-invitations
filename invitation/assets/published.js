@@ -76,7 +76,18 @@
   PUB.apply = apply;
 
   window.OM_PUB = PUB;
-  if (!slug && !order) return;
+
+  /* a preview link carries the whole document in the fragment, the same way the kit
+     pages do: the couple sees exactly the page the guest gets, without a server and
+     without a second renderer that could disagree with this one */
+  var packed = (function () {
+    var h = (location.hash || '').replace(/^#/, '');
+    if (!h) return '';
+    if (h.indexOf('d=') === 0) return h.slice(2);
+    try { return new URLSearchParams(h).get('d') || ''; } catch (e) { return ''; }
+  })();
+
+  if (!slug && !order && !packed) return;
 
   /* الصفحة دي مش بتحمّل config.js، فبنجيبه لو محتاجينه */
   function ensureCfg() {
@@ -92,16 +103,6 @@
 
   var body = order ? { p_order: order } : { p_slug: slug };
   var rpc = order ? 'om_order_invite' : 'om_inv_public';
-
-  /* a preview link carries the whole document in the fragment, the same way the kit
-     pages do: the couple sees exactly the page the guest gets, without a server and
-     without a second renderer that could disagree with this one */
-  var packed = (function () {
-    var h = (location.hash || '').replace(/^#/, '');
-    if (!h) return '';
-    if (h.indexOf('d=') === 0) return h.slice(2);
-    try { return new URLSearchParams(h).get('d') || ''; } catch (e) { return ''; }
-  })();
 
   PUB.ready = (packed && window.InviteDoc)
     ? window.InviteDoc.decode(packed).then(function (doc) {
