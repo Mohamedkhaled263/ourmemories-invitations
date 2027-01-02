@@ -91,6 +91,13 @@
       body: JSON.stringify({ p_order: orderId })
     }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
   }
+  /* Arabic counts: 1 صورة، 2 صورتين، 3-10 صور، 11+ صورة */
+  function photoCount(n) {
+    if (n === 1) return 'صورة';
+    if (n === 2) return 'صورتين';
+    if (n >= 3 && n <= 10) return n + ' صور';
+    return n + ' صورة';
+  }
   function loadAlbums() {
     S.albums = {};
     var orders = S.orders.filter(function (row) { return row.order && row.order.id; });
@@ -113,7 +120,7 @@
         var o = row.order, n = S.albums[o.id].length;
         return '<a class="om-item om-item--album" href="../album/?o=' + OM.esc(o.id) + '">' +
           '<div class="om-item-top"><b class="om-item-name">' + OM.esc(orderTitle(o)) + '</b>' +
-          '<span class="om-pill om-pill--paid">' + n + (n === 1 ? ' صورة' : ' صورة') + '</span></div>' +
+          '<span class="om-pill om-pill--paid">' + photoCount(n) + '</span></div>' +
           '<div class="om-item-meta"><span>افتحي الألبوم</span></div></a>';
       }).join('') + '</div>';
   }

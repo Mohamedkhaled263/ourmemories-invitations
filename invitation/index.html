@@ -899,7 +899,7 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
   </div>
 </div>
 
-<audio id="track" loop preload="none" data-src=""></audio>
+<audio id="track" loop preload="auto" data-src=""></audio>
 <button class="music" id="music" type="button" aria-pressed="false" aria-label="الموسيقى">
   <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
   <svg class="mi-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
@@ -2250,7 +2250,9 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
     else if (!mu || mu.mode !== 'off' && mu.mode !== 'silent') msrc = '../assets/om/audio/track-06.mp3';
     if (msrc) {
       trackSrc = msrc;
-      if (track) { track.setAttribute('data-src', msrc); track.src = msrc; }
+      /* the track is fetched while the cover is still on screen, so the tap plays
+         it at once instead of waiting two seconds for the first byte */
+      if (track) { track.setAttribute('data-src', msrc); track.preload = 'auto'; track.src = msrc; try { track.load(); } catch (e) { } }
     }
     MUSIC_OFF = !!(mu && (mu.mode === 'off' || mu.mode === 'silent'));
     if (music) music.style.display = MUSIC_OFF ? 'none' : '';
