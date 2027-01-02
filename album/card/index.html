@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF4E7">
+<title>كارت الترابيزة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../invitation/assets/om/tokens.css">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  :root{--ink-rgb:42 15 22;--paper-rgb:251 244 231}
+  body{
+    background:#E9E2D6;
+    color:var(--om-ink-900);font-family:var(--om-ui);-webkit-font-smoothing:antialiased;
+    display:grid;place-items:center;min-height:100dvh;padding:20px 16px 40px;
+  }
+
+  /* A5 portrait, the size a printer will take without scaling */
+  /* the head sits at the top, the code and its line sit at the foot as one unit.
+     space-between split the paper into two equal empty bands, which made the code
+     float in the middle of the sheet with nothing holding it. */
+  .card{
+    position:relative;width:min(100%,420px);aspect-ratio:148/210;
+    background:
+      linear-gradient(rgb(var(--paper-rgb) / .92),rgb(var(--paper-rgb) / .92)),
+      url("../../invitation/assets/om/img/paper-cream-600.webp");
+    background-size:cover;
+    box-shadow:0 24px 50px -34px rgb(var(--ink-rgb) / .55);
+    padding:clamp(20px,5.6vw,30px) clamp(18px,4.8vw,26px) clamp(22px,6.2vw,34px);display:flex;flex-direction:column;align-items:center;
+    text-align:center;
+  }
+  .card::before{content:"";position:absolute;inset:10px;border:1px solid rgb(var(--ink-rgb) / .28);pointer-events:none}
+  .card::after{content:"";position:absolute;inset:14px;border:1px solid rgb(var(--ink-rgb) / .14);pointer-events:none}
+
+  /* on a phone the card is shown at 358px wide, so fixed point sizes made the head
+     grow against the paper and the code touched it. These follow the sheet. */
+  .mark{font:600 clamp(8px,2.7vw,9.5px)/1 var(--om-serif);letter-spacing:.42em;text-transform:uppercase;color:var(--om-gold-600)}
+  .names{margin:10px 0 0;font:700 clamp(19px,5.8vw,27px)/1.5 var(--om-calligraphy);color:var(--om-wine-800)}
+  .when{margin:6px 0 0;font:400 clamp(9px,2.6vw,10px)/1.6 var(--om-ui);letter-spacing:.08em;color:var(--om-gold-600)}
+  .when[hidden]{display:none}
+  .line{margin:10px 0 0;font:400 clamp(11.5px,3.4vw,13px)/1.85 var(--om-serif);color:rgb(var(--ink-rgb) / .72);max-width:26ch}
+  .rule{width:52px;height:1px;background:rgb(var(--ink-rgb) / .3);margin:0 auto 12px}
+
+  /* the code is the whole point of the card, and it is read across a table: the
+     bigger it is the faster it scans, so it takes the width the paper allows */
+  .qr{width:70%;max-width:290px;aspect-ratio:1;display:grid;place-items:center;margin-top:auto;
+    background:#FFFDF8;padding:clamp(6px,2.4vw,10px);box-shadow:0 0 0 1px rgb(var(--ink-rgb) / .18)}
+  .qr svg{width:100%;height:100%;display:block}
+
+  .after{margin-top:clamp(16px,5vw,26px)}
+  .foot{margin:0;font:400 clamp(10px,3.1vw,11.5px)/1.85 var(--om-ui);color:rgb(var(--ink-rgb) / .55);max-width:32ch}
+
+  /* on screen the card is a preview at about two thirds the sheet's size, so the
+     same 70% code left no band under the copy and the line sat on the frame.
+     The sheet printed from this page keeps the larger code. */
+  @media screen{
+    .qr{width:56%;max-width:240px}
+  }
+  /* a floor under the gap, so the copy never sits on the code's frame even when
+     the paper is exactly full at preview size */
+  .head{margin-bottom:14px}
+  .foot b{display:block;font:500 clamp(11px,3.4vw,12.5px)/1.8 var(--om-ui);color:var(--om-wine-700);margin-bottom:2px}
+
+  .tools{margin-top:18px;display:flex;gap:10px;justify-content:center}
+  .tools button{border:0;border-radius:999px;padding:12px 20px;font:500 14px/1 var(--om-ui);
+    background:var(--om-wine-800);color:var(--om-cream-100);cursor:pointer}
+  .tools button.ghost{background:transparent;color:var(--om-wine-800);box-shadow:inset 0 0 0 1px rgb(var(--ink-rgb) / .3)}
+
+  @media print{
+    @page{size:A5 portrait;margin:0}
+    body{background:#fff;padding:0;display:block;min-height:0}
+    .card{width:148mm;height:210mm;box-shadow:none;margin:0 auto;aspect-ratio:auto}
+    .tools{display:none}
+  }
+</style>
+</head>
+<body>
+<main class="card" id="card">
+  <div class="head">
+    <p class="mark">Our Memories</p>
+    <h1 class="names" id="card-names">صور الفرح</h1>
+    <p class="when" id="card-when" hidden></p>
+    <p class="line" id="card-line">صوروا اللحظات اللي عشتموها معانا، وخلوها تفضل مع العروسين.</p>
+  </div>
+
+  <div class="qr" id="card-qr" aria-label="كود الدخول على ألبوم الصور"></div>
+
+  <div class="after">
+    <div class="rule"></div>
+    <p class="foot"><b>امسحوا الكود بالموبايل</b>وارفعوا الصور والفيديوهات من غير تطبيق ولا حساب.</p>
+  </div>
+</main>
+
+<div class="tools">
+  <button id="card-print" type="button">اطبع</button>
+  <button id="card-copy" class="ghost" type="button">انسخ اللينك</button>
+</div>
+
+<script>
+window.OM_CONFIG = window.OM_CONFIG || {
+  supabaseUrl: 'https://rnbxmkkziyiwysjsafjt.supabase.co',
+  supabaseKey: 'sb_publishable_SKz-NbW_-sg09-HqxhIm6Q_jxxSMgRt'
+};
+</script>
+<script src="../../library/assets/js/vendor/qrcode.js"></script>
+<script src="../../invitation/assets/published.js"></script>
+<script>
+(function () {
+  'use strict';
+  var AR = '٠١٢٣٤٥٦٧٨٩';
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
+
+  var ORDER = (function () {
+    var m = /(?:^|[?&])o=([0-9a-fA-F-]{36})/.exec(location.search || '');
+    return m ? m[1].toLowerCase() : null;
+  })();
+
+  /* the upload page lives one level up from this card, and the QR must carry the
+     whole address, because it is read by a phone that is not on this page */
+  var uploadUrl = new URL('../../album/upload/', location.href).href + (ORDER ? '?o=' + ORDER : '');
+
+  function paintQR() {
+    var box = document.getElementById('card-qr');
+    if (typeof qrcode === 'undefined') { box.textContent = 'الكود مش متاح'; return; }
+    try {
+      var qr = qrcode(0, 'M');
+      qr.addData(uploadUrl);
+      qr.make();
+      box.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+    } catch (e) { box.textContent = 'الكود مش متاح'; }
+  }
+
+  function boot() {
+    var d = (window.OM_PUB && window.OM_PUB.doc) || null;
+    if (d) {
+      var c = d.couple || {};
+      var g = (c.groom && (c.groom.ar || c.groom.en)) || '';
+      var b = (c.bride && (c.bride.ar || c.bride.en)) || '';
+      var names = [g, b].filter(Boolean).join(' و ');
+      if (names) {
+        document.getElementById('card-names').textContent = 'صور فرح ' + names;
+        document.title = 'كارت الترابيزة · ' + names;
+      }
+      /* the date comes from their own document, and only when they wrote one */
+      var ev = d.event || {};
+      var when = ev.dateAr || ev.dateShort || '';
+      if (when) {
+        var w = document.getElementById('card-when');
+        w.textContent = when; w.hidden = false;
+      }
+    }
+    paintQR();
+  }
+  if (window.OM_PUB && window.OM_PUB.ready) window.OM_PUB.ready.then(boot).catch(boot);
+  else boot();
+
+  document.getElementById('card-print').addEventListener('click', function () { window.print(); });
+  document.getElementById('card-copy').addEventListener('click', function () {
+    var btn = this;
+    if (navigator.clipboard) navigator.clipboard.writeText(uploadUrl).then(function () {
+      btn.textContent = 'اتنسخ'; setTimeout(function () { btn.textContent = 'انسخ اللينك'; }, 1600);
+    });
+  });
+})();
+</script>
+</body>
+</html>

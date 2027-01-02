@@ -56,6 +56,8 @@
     text-align:center;max-width:32ch}
   .alb-caption small{display:block;font:400 11.5px/1.9 var(--om-ui);color:rgb(var(--ink-rgb) / .45);
     letter-spacing:.06em;margin-top:4px}
+  .alb-frame video{max-width:100%;max-height:calc(100dvh - 300px);width:auto;height:auto;display:block;
+    border-radius:2px;background:#000}
 
   .alb-dots{display:flex;align-items:center;justify-content:center;gap:9px;padding:10px 16px 0}
   /* the pages you have not reached yet are a ring, not a faint dot: at 6px and 18% ink
@@ -93,7 +95,7 @@
   <p class="alb-count" id="alb-count"></p>
   <main class="alb-stage" id="alb-stage"></main>
   <nav class="alb-dots" id="alb-dots" aria-label="تنقل بين الصور"></nav>
-  <p class="alb-foot">OUR MEMORIES</p>
+  <p class="alb-foot" id="alb-foot">OUR MEMORIES</p>
 </div>
 
 <script src="../invitation/assets/published.js"></script>
@@ -109,8 +111,70 @@
   var dots = document.getElementById('alb-dots');
   var count = document.getElementById('alb-count');
   var namesEl = document.getElementById('alb-names');
+  var foot = document.getElementById('alb-foot');
 
   var photos = [], at = 0, couple = '';
+  /* published.js fetches the site's config after this script starts, so the address
+     and key are read at call time, never captured once at load */
+  function conf() { return window.OM_CONFIG || {}; }
+  var GUEST = [], signedCache = {}, deleteAfter = null, signedIn = false;
+  /* the album the couple opens carries the order, the same way the table card does */
+  var ORDER = (function () {
+    var m = /(?:^|[?&])o=([0-9a-fA-F-]{36})/.exec(location.search || '');
+    return m ? m[1].toLowerCase() : null;
+  })();
+
+  /* the couple's session: the app keeps it under om-auth, and the database only
+     hands over the guest photographs to the order's owner */
+  function token() {
+    try {
+      var v = JSON.parse(localStorage.getItem('om-auth') || 'null');
+      if (!v) return null;
+      return v.access_token || (v.currentSession && v.currentSession.access_token) || null;
+    } catch (e) { return null; }
+  }
+  function api(path, opts) {
+    var t = token(), CFG = conf();
+    opts = opts || {};
+    var h = { apikey: CFG.supabaseKey, Authorization: 'Bearer ' + (t || CFG.supabaseKey),
+              'Content-Type': 'application/json' };
+    return fetch(CFG.supabaseUrl + path, {
+      method: opts.method || 'GET', headers: h,
+      body: opts.body ? JSON.stringify(opts.body) : undefined
+    }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); });
+  }
+
+  function loadGuest() {
+    var CFG = conf();
+    if (!ORDER || !token() || !CFG.supabaseUrl) return Promise.resolve(false);
+    return api('/rest/v1/rpc/om_album_list', { method: 'POST', body: { p_order: ORDER } })
+      .then(function (res) {
+        if (!res || !res.ok) return false;
+        signedIn = true;
+        deleteAfter = res.delete_after || null;
+        if (foot && deleteAfter) foot.textContent = 'الصور بتتشال بعد ٣٠ يوم من الفرح';
+        GUEST = (res.photos || []).map(function (p) {
+          return { guest: true, kind: p.kind === 'video' ? 'video' : 'photo',
+                   path: p.path, thumb: p.thumb, caption: p.caption || '',
+                   by: p.by || '', at: p.created_at };
+        });
+        return true;
+      }).catch(function () { return false; });
+  }
+
+  /* the bucket is private: the picture is only readable through a signed address,
+     and only for the couple. One at a time, because the album shows one at a time. */
+  function signedUrl(path) {
+    var CFG = conf();
+    if (signedCache[path]) return Promise.resolve(signedCache[path]);
+    return api('/storage/v1/object/sign/album/' + path, { method: 'POST', body: { expiresIn: 3600 } })
+      .then(function (r) {
+        var u = r && (r.signedURL || r.signedUrl);
+        if (!u) return '';
+        signedCache[path] = CFG.supabaseUrl + '/storage/v1' + (u.charAt(0) === '/' ? u : '/' + u);
+        return signedCache[path];
+      }).catch(function () { return ''; });
+  }
 
   function photoSrc(src) {
     if (!src) return '';
@@ -136,14 +200,27 @@
     var kicker = document.createElement('figcaption'); kicker.className = 'alb-kicker';
     kicker.textContent = couple ? 'من فرح ' + couple : 'من يوم الفرح';
     var frame = document.createElement('div'); frame.className = 'alb-frame';
-    var im = document.createElement('img');
-    im.src = photoSrc(p.src || p.url || '');
-    im.alt = p.alt || ('صورة ' + ar(at + 1));
-    im.loading = 'eager'; im.decoding = 'async';
-    frame.appendChild(im);
+    if (p.kind === 'video') {
+      var vid = document.createElement('video');
+      vid.controls = true; vid.playsInline = true; vid.preload = 'metadata';
+      vid.setAttribute('playsinline', '');
+      frame.appendChild(vid);
+      if (p.guest) {
+        signedUrl(p.path).then(function (u) { if (u) vid.src = u; });
+        if (p.thumb) signedUrl(p.thumb).then(function (u) { if (u) vid.poster = u; });
+      } else { vid.src = photoSrc(p.src || p.url || ''); }
+    } else {
+      var im = document.createElement('img');
+      im.alt = p.alt || ('صورة ' + ar(at + 1));
+      im.loading = 'eager'; im.decoding = 'async';
+      if (p.guest) {
+        signedUrl(p.path).then(function (u) { if (u) im.src = u; });
+      } else { im.src = photoSrc(p.src || p.url || ''); }
+      frame.appendChild(im);
+    }
     var cap = document.createElement('p'); cap.className = 'alb-caption';
-    cap.innerHTML = esc(p.caption || 'لحظة من يوم الفرح') +
-      (p.by ? '<small>' + esc(p.by) + '</small>' : '');
+    var who = p.by ? '<small>من ' + esc(p.by) + '</small>' : '';
+    cap.innerHTML = esc(p.caption || 'لحظة من يوم الفرح') + who;
     card.appendChild(kicker); card.appendChild(frame); card.appendChild(cap);
     stage.appendChild(card);
 
@@ -189,6 +266,7 @@
   /* the couple's own document: their names, and their photos until guests add */
   function boot() {
     var d = (window.OM_PUB && window.OM_PUB.doc) || null;
+    var own = [];
     if (d) {
       var c = d.couple || {};
       var g = (c.groom && (c.groom.ar || c.groom.en)) || '';
@@ -198,9 +276,19 @@
         namesEl.textContent = couple;
         document.title = 'ألبوم ' + couple;
       }
-      photos = (d.photos || []).filter(function (p) { return p && (p.src || p.url); });
+      own = (d.photos || []).filter(function (p) { return p && (p.src || p.url); });
     }
+    photos = own.slice();
     draw();
+    /* the guests' photographs come from the database, newest first, and they lead the
+       album: the day as it was seen, before the couple's own set */
+    loadGuest().then(function (got) {
+      if (!got || !GUEST.length) return;
+      photos = GUEST.concat(own);
+      at = 0;
+      draw();
+    });
+    if (!ORDER) foot.textContent = 'OUR MEMORIES';
   }
   if (window.OM_PUB && window.OM_PUB.ready) window.OM_PUB.ready.then(boot).catch(boot);
   else boot();
