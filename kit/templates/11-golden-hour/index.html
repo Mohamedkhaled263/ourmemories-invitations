@@ -25,5 +25,22 @@
   wire();
 })();
 </script>
+
+<!-- back to the editor: shown only when this page was opened as a preview (#d=) -->
+<a id="om-back-editor" href="../../../edit/" hidden
+   style="position:fixed;top:12px;inset-inline-start:12px;z-index:2147483000;padding:10px 16px;border-radius:999px;
+          background:rgba(30,26,22,.88);color:#F8F4EE;font:500 13px/1 system-ui,sans-serif;text-decoration:none;
+          box-shadow:0 8px 24px -12px rgba(0,0,0,.6)">رجوع للمحرر</a>
+<script>
+(function () {
+  if (!/[#&]d=/.test(location.hash)) return;
+  var a = document.getElementById('om-back-editor');
+  if (!a) return;
+  a.hidden = false;
+  a.addEventListener('click', function (e) {
+    if (history.length > 1) { e.preventDefault(); history.back(); }
+  });
+})();
+</script>
 </body>
 </html>
