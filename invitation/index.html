@@ -736,7 +736,10 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
   /* the ground: a light graded scrim over the whole photograph, and a soft band
      that follows the type block and blurs away well before the edges. The band
      is what guarantees the floor, so the photograph keeps its light. */
-  #coverTap .cv-scrim{position:absolute;inset:0;
+  /* the photograph carries transform:scale(1), which lifts it into its own layer:
+     an auto z-index leaves the scrim painted underneath it, so the ground has to be
+     given a layer of its own, under the type (z-index 2) and above the picture */
+  #coverTap .cv-scrim{position:absolute;inset:0;z-index:1;
     background:linear-gradient(180deg,rgba(22,10,8,.22),rgba(22,10,8,.12) 34%,rgba(22,10,8,.14) 58%,rgba(22,10,8,.32) 82%,rgba(22,10,8,.55));
     transition:opacity .6s ease}
   #coverTap .cv-type::before{content:"";position:absolute;z-index:-1;inset:-50px -30px;
