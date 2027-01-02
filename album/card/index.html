@@ -8,7 +8,10 @@
 <title>كارت الترابيزة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="preload" href="../../invitation/assets/om/fonts/amiri-700-normal-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../invitation/assets/om/fonts/arefruqaa-700-normal-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../invitation/assets/om/fonts.css?v=1">
 <link rel="stylesheet" href="../../invitation/assets/om/tokens.css">
 <style>
   *{box-sizing:border-box}
@@ -40,7 +43,9 @@
   /* on a phone the card is shown at 358px wide, so fixed point sizes made the head
      grow against the paper and the code touched it. These follow the sheet. */
   .mark{font:600 clamp(8px,2.7vw,9.5px)/1 var(--om-serif);letter-spacing:.42em;text-transform:uppercase;color:var(--om-gold-600)}
-  .names{margin:10px 0 0;font:700 clamp(19px,5.8vw,27px)/1.5 var(--om-calligraphy);color:var(--om-wine-800)}
+  /* the calligraphic face knots below 40px (tokens says so), and this line is 19-27px:
+     the names are set in the display face, the same naskh the printed card was signed off in */
+  .names{margin:10px 0 0;font:700 clamp(19px,5.8vw,27px)/1.5 var(--om-display);color:var(--om-wine-800)}
   .when{margin:6px 0 0;font:400 clamp(9px,2.6vw,10px)/1.6 var(--om-ui);letter-spacing:.08em;color:var(--om-gold-600)}
   .when[hidden]{display:none}
   .line{margin:10px 0 0;font:400 clamp(11.5px,3.4vw,13px)/1.85 var(--om-serif);color:rgb(var(--ink-rgb) / .72);max-width:26ch}

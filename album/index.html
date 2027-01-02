@@ -8,7 +8,10 @@
 <title>ألبوم الفرح</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="preload" href="../invitation/assets/om/fonts/amiri-700-normal-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../invitation/assets/om/fonts/arefruqaa-700-normal-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../invitation/assets/om/fonts.css?v=1">
 <link rel="stylesheet" href="../invitation/assets/om/tokens.css">
 <style>
   *{box-sizing:border-box}
@@ -35,7 +38,8 @@
   .alb-top button:focus-visible{outline:none;box-shadow:0 0 0 3px rgb(var(--ink-rgb) / .18)}
   .alb-brand{font:600 11px/1 var(--om-serif);letter-spacing:.42em;text-transform:uppercase;
     color:var(--om-gold-600);white-space:nowrap}
-  .alb-brand b{display:block;font:700 15px/1.5 var(--om-calligraphy);letter-spacing:0;
+  /* 15px is too small for the calligraphic face — it knots; the display face carries it */
+  .alb-brand b{display:block;font:700 15px/1.5 var(--om-display);letter-spacing:0;
     text-transform:none;color:var(--om-wine-700);margin-top:3px;text-align:center}
 
   .alb-count{margin:8px 0 0;text-align:center;font:400 11px/1 var(--om-ui);letter-spacing:.2em;
@@ -70,7 +74,7 @@
   /* the empty album, and the couple's own note at the foot */
   .alb-empty{flex:1;display:grid;place-items:center;text-align:center;padding:0 28px}
   .alb-empty p{margin:0;font:400 16px/2 var(--om-serif);color:rgb(var(--ink-rgb) / .6);max-width:30ch}
-  .alb-empty b{display:block;font:700 20px/1.6 var(--om-calligraphy);color:var(--om-wine-700);margin-bottom:6px}
+  .alb-empty b{display:block;font:700 20px/1.6 var(--om-display);color:var(--om-wine-700);margin-bottom:6px}
   .alb-foot{margin:10px 0 0;text-align:center;font:400 10.5px/1.6 var(--om-ui);letter-spacing:.22em;
     color:rgb(var(--ink-rgb) / .35);text-transform:uppercase}
 
