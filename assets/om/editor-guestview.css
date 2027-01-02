@@ -1,0 +1,18 @@
+/* the editing panel shows the guest page, not a phone mock: at desktop the
+   black bezel and the mat are gone and the invitation sits on the guest page's
+   own paper, at the widest column the guest page uses. The caption stays - it
+   is the one line that says what the panel is showing. The invitation itself
+   is untouched; this only changes the frame the editor draws around it. */
+@media (min-width:900px){
+  .ed-preview{background:var(--ref-paper,#FEFAF5);padding:0}
+  .ed-preview .ed-phone{width:100%;max-width:none;border:0;border-radius:0;box-shadow:none;background:transparent;overflow:visible}
+  .ed-preview .ed-phone .screen{height:calc(100dvh - 56px);background:transparent}
+  .ed-preview .hint{display:block;color:var(--ink-2)}
+}
+@media (max-width:899px){
+  /* on a phone the window already is a phone: keep its frame, keep the caption */
+  .ed-preview{background:var(--ref-paper,#FEFAF5)}
+}
+/* the panel is the page's width: nothing inside it may spill sideways */
+.ed-preview .ed-phone .screen{overflow-x:hidden}
+.ed-preview .ed-phone #invite{width:100%;max-width:100%}
