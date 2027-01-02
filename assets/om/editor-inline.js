@@ -92,15 +92,37 @@
 
   /* on open: if the Arabic line holds a real date, every other field is rebuilt from
      it; if it does not, the ISO day is the source and the strings follow it */
+  /* a deadline is often written without a year — «قبل ١ مايو» — so the wedding's
+     year is assumed for it; only used to tell whether it falls after the wedding */
+  function dateNoYear(s, year) {
+    var t = toAscii(s), mon = -1;
+    for (var i = 0; i < MONTHS_AR.length; i++) if (t.indexOf(MONTHS_AR[i]) > -1) { mon = i; break; }
+    if (mon < 0) return null;
+    var m = /(\d{1,2})/.exec(t);
+    if (!m) return null;
+    var day = +m[1];
+    if (day < 1 || day > 31) return null;
+    return dateBits(year + '-' + pad2(mon + 1) + '-' + pad2(day));
+  }
+
   function syncDates() {
     if (!ED.state.doc.event) ED.state.doc.event = {};
     var b = parseArDate(get('event.dateAr')) || dateBits(get('event.dateISO'));
     if (!b) return;
     var changed = get('event.dateISO') !== b.iso || get('event.dateAr') !== b.ar ||
                   get('event.dateEn') !== b.en || get('event.dateShort') !== b.short;
-    if (!changed) return;
-    writeDate(b, true);
-    ED.touch();
+    if (changed) { writeDate(b, true); ED.touch(); }
+    /* a deadline that falls after the wedding is not a deadline: it is the template's
+       date left behind when the couple moved theirs. Nothing on the page may ask a
+       guest to reply by a day that is already past the wedding. */
+    if (!ED.state.doc.rsvp) ED.state.doc.rsvp = {};
+    var dl = parseArDate(get('rsvp.deadlineAr')) || dateBits(get('rsvp.deadlineISO')) ||
+             dateNoYear(get('rsvp.deadlineAr'), b.iso.slice(0, 4));
+    if (dl && dl.iso > b.iso) {
+      ED.state.doc.rsvp.deadlineAr = '';
+      ED.state.doc.rsvp.deadlineISO = '';
+      ED.touch();
+    }
   }
 
   function dateField(label, isoPath, arPath, alsoEn) {
