@@ -72,6 +72,11 @@
   .alb-empty{flex:1;display:grid;place-items:center;text-align:center;padding:0 28px}
   .alb-empty p{margin:0;font:400 16px/2 var(--om-serif);color:rgb(var(--ink-rgb) / .6);max-width:30ch}
   .alb-empty b{display:block;font:700 20px/1.6 var(--om-display);color:var(--om-wine-700);margin-bottom:6px}
+  /* the album that is not this account's: say so and show the way out */
+  .alb-gate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+  .alb-gate p{max-width:32ch}
+  .alb-go{display:inline-block;padding:13px 26px;border-radius:999px;background:var(--om-wine-800);
+    color:var(--om-cream-100);text-decoration:none;font:500 14px/1 var(--om-ui)}
   .alb-foot{margin:10px 0 0;text-align:center;font:400 10.5px/1.6 var(--om-ui);letter-spacing:.22em;
     color:rgb(var(--ink-rgb) / .35);text-transform:uppercase}
 
@@ -147,10 +152,13 @@
 
   function loadGuest() {
     var CFG = conf();
-    if (!ORDER || !token() || !CFG.supabaseUrl) return Promise.resolve(false);
+    /* the answer is a state, not a yes/no: an album that is not on the account this
+       browser is signed in to has to say so, not fall back to the couple's own set */
+    if (!ORDER || !CFG.supabaseUrl) return Promise.resolve('noorder');
+    if (!token()) return Promise.resolve('noauth');
     return api('/rest/v1/rpc/om_album_list', { method: 'POST', body: { p_order: ORDER } })
       .then(function (res) {
-        if (!res || !res.ok) return false;
+        if (!res || !res.ok) return (res && res.reason) === 'not_yours' ? 'notyours' : 'failed';
         signedIn = true;
         deleteAfter = res.delete_after || null;
         if (foot && deleteAfter) foot.textContent = 'الصور بتتشال بعد ٣٠ يوم من الفرح';
@@ -159,8 +167,8 @@
                    path: p.path, thumb: p.thumb, caption: p.caption || '',
                    by: p.by || '', at: p.created_at };
         });
-        return true;
-      }).catch(function () { return false; });
+        return 'ok';
+      }).catch(function () { return 'failed'; });
   }
 
   /* the bucket is private: the picture is only readable through a signed address,
@@ -292,11 +300,26 @@
     draw();
     /* the guests' photographs come from the database, newest first, and they lead the
        album: the day as it was seen, before the couple's own set */
-    loadGuest().then(function (got) {
-      if (!got || !GUEST.length) return;
-      photos = GUEST.concat(own);
-      at = 0;
-      draw();
+    loadGuest().then(function (state) {
+      if (state === 'noauth' || state === 'notyours') {
+        /* not this account's album: say it plainly instead of showing the couple's
+           own template photographs as if they were the album */
+        photos = [];
+        dots.innerHTML = ''; count.textContent = '';
+        stage.innerHTML = '<div class="alb-empty alb-gate"><p><b>' +
+          (state === 'noauth' ? 'الألبوم ده محتاج حساب العروسين' : 'الألبوم ده مش على الحساب اللي مسجّل دخول بيه') +
+          '</b>' +
+          (state === 'noauth'
+            ? 'ادخلوا بحسابكم من صفحة حسابكم، وبعدين افتحوا الألبوم من هناك.'
+            : 'سجّلوا خروج وادخلوا بالرقم اللي الدعوة معمولة عليه، وبعدين افتحوا الألبوم من حسابكم.') +
+          '</p><a class="alb-go" href="../account/">افتحوا حسابكم</a></div>';
+        return;
+      }
+      if (state === 'ok' && GUEST.length) {
+        photos = GUEST.concat(own);
+        at = 0;
+        draw();
+      }
     });
     if (!ORDER) foot.textContent = 'OUR MEMORIES';
   }

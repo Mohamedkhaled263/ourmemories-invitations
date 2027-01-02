@@ -21,7 +21,9 @@
     main('<div class="om-skel"></div><div class="om-skel"></div><div class="om-skel"></div>');
     OM.db.myOrders().then(function (rows) {
       S.orders = rows || [];
+      S.albums = {};
       renderApp();
+      loadAlbums();
     }).catch(function (e) {
       main('<div class="om-empty"><b>مش قادرين نجيب طلباتك</b>' + OM.esc(e.message || '') +
         '<div style="margin-top:14px"><button class="om-btn om-btn--ghost" id="retry">جرّب تاني</button></div></div>');
@@ -57,6 +59,7 @@
       S.orders.forEach(function (row) { h += orderCard(row); });
       h += '</div>';
     }
+    h += '<div id="om-albums"></div>';
     h += '<h2 class="om-h2">طلب تاني</h2>' +
       '<p class="om-sub">عندك كود طلب من غير حساب؟ اكتبه هنا مع رقمك.</p>' +
       '<button class="om-btn om-btn--ghost om-btn--wide" id="go-track">تابعي طلب بالكود</button>';
@@ -66,6 +69,53 @@
     };
     $('#go-track').onclick = function () { S.tab = 'track'; renderAuth(true); };
     bindCards();
+    paintAlbums();
+  }
+
+  /* ---------- ألبوم الصور ----------
+     الضيوف بيرفعوا صور على الطلب، والعروسين بيشوفوها في /album/?o=<id>.
+     مفيش باب ليها من الحساب قبل كده، فبنحط هنا كل طلب فيه صور. */
+  function token() {
+    try {
+      var v = JSON.parse(localStorage.getItem('om-auth') || 'null');
+      if (!v) return null;
+      return v.access_token || (v.currentSession && v.currentSession.access_token) || null;
+    } catch (e) { return null; }
+  }
+  function albumList(orderId) {
+    var t = token();
+    if (!t || !OM.cfg.supabaseUrl) return Promise.resolve(null);
+    return fetch(OM.cfg.supabaseUrl + '/rest/v1/rpc/om_album_list', {
+      method: 'POST',
+      headers: { apikey: OM.cfg.supabaseKey, Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_order: orderId })
+    }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  }
+  function loadAlbums() {
+    S.albums = {};
+    var orders = S.orders.filter(function (row) { return row.order && row.order.id; });
+    Promise.all(orders.map(function (row) {
+      return albumList(row.order.id).then(function (res) {
+        if (res && res.ok) S.albums[row.order.id] = (res.photos || []);
+      });
+    })).then(paintAlbums);
+  }
+  function paintAlbums() {
+    var box = $('#om-albums');
+    if (!box) return;
+    var withPhotos = S.orders.filter(function (row) {
+      return S.albums && S.albums[row.order.id] && S.albums[row.order.id].length;
+    });
+    if (!withPhotos.length) { box.innerHTML = ''; return; }
+    box.innerHTML = '<h2 class="om-h2">ألبوم الصور</h2>' +
+      '<p class="om-sub">الصور والفيديوهات اللي بعتها ضيوفكم.</p>' +
+      '<div class="om-list">' + withPhotos.map(function (row) {
+        var o = row.order, n = S.albums[o.id].length;
+        return '<a class="om-item om-item--album" href="../album/?o=' + OM.esc(o.id) + '">' +
+          '<div class="om-item-top"><b class="om-item-name">' + OM.esc(orderTitle(o)) + '</b>' +
+          '<span class="om-pill om-pill--paid">' + n + (n === 1 ? ' صورة' : ' صورة') + '</span></div>' +
+          '<div class="om-item-meta"><span>افتحي الألبوم</span></div></a>';
+      }).join('') + '</div>';
   }
 
   function orderCard(row) {
