@@ -72,6 +72,12 @@
     var pr = document.getElementById('print');
     if (pr) { pr.disabled = true; pr.textContent = 'مفيش حاجة تتطبع'; }
     document.getElementById('sheet').setAttribute('data-state', 'failed');
+    /* a refusal card prints no code: a QR here would lead to an invitation that
+       does not exist */
+    var qbox = document.getElementById('qr');
+    if (qbox) { qbox.innerHTML = ''; qbox.hidden = true; }
+    var qline = document.querySelector('.qrline');
+    if (qline) qline.hidden = true;
     document.title = 'الدعوة مش متاحة — OUR MEMORIES';
   }
 
