@@ -1448,22 +1448,29 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
       var img = cover.querySelector('.cv-img');
       var src = COVER_ART[d.cover] ? '../assets/om/img/covers/' + d.cover + '.webp'
         : (ph ? photoSrc(ph.src) : img.src);
+      /* the still comes first and on its own: the clip and the music wait until it
+         is on screen, so a slow line shows the couple's picture before it fetches
+         half a megabyte of anything else */
+      var afterStill = function () {
+        if (img) img.classList.add('is-set');
+        if (window.__omPrimeAudio) window.__omPrimeAudio();
+        /* the clip is artwork only: the still is its poster, and the names and date
+           over it are the page's own text */
+        if (vid && !REDUCED && COVER_ART[d.cover]) {
+          vid.poster = src;
+          vid.hidden = false;
+          vid.addEventListener('loadeddata', function () { clipOk = true; }, { once: true });
+          vid.addEventListener('error', function () { vid.hidden = true; clipOk = false; }, { once: true });
+          vid.src = COVER_CLIP;
+        }
+      };
       if (img) {
         img.src = src;
         /* the couple's own picture is faded in when it has decoded, so the sample
            photograph is never what a guest meets */
-        if (img.complete) img.classList.add('is-set');
-        else img.addEventListener('load', function () { img.classList.add('is-set'); }, { once: true });
-      }
-      /* the clip is artwork only: the still is its poster, and the names and date
-         over it are the page's own text */
-      if (vid && !REDUCED && COVER_ART[d.cover]) {
-        vid.poster = src;
-        vid.hidden = false;
-        vid.addEventListener('loadeddata', function () { clipOk = true; }, { once: true });
-        vid.addEventListener('error', function () { vid.hidden = true; clipOk = false; }, { once: true });
-        vid.src = COVER_CLIP;
-      }
+        if (img.complete) afterStill();
+        else img.addEventListener('load', afterStill, { once: true });
+      } else afterStill();
     }
     if (window.OM_PUB && OM_PUB.ready) OM_PUB.ready.then(paintCover).catch(paintCover);
     else paintCover();
@@ -2264,10 +2271,19 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
       trackSrc = msrc;
       if (track) {
         track.setAttribute('data-src', msrc);
-        /* only our own loop is fetched up front; a track the couple chose is not */
-        track.preload = ownLoop ? 'auto' : 'none';
+        /* only our own loop is fetched, and only once the couple's cover is on
+           screen: the picture a guest is waiting for must not queue behind audio */
+        track.preload = 'none';
         track.src = msrc;
-        if (ownLoop) { try { track.load(); } catch (e) { } }
+        if (ownLoop) {
+          window.__omPrimeAudio = function () {
+            if (window.__omAudioPrimed) return;
+            window.__omAudioPrimed = true;
+            try { track.preload = 'auto'; track.load(); } catch (e) { }
+          };
+          /* a page that never paints a cover still gets its music ready */
+          setTimeout(function () { if (window.__omPrimeAudio) window.__omPrimeAudio(); }, 4000);
+        }
       }
     }
     MUSIC_OFF = !!(mu && (mu.mode === 'off' || mu.mode === 'silent'));
