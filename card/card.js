@@ -71,7 +71,8 @@
     document.getElementById('date').textContent = 'مقدرناش نجيب بيانات الدعوة من الطلب.';
     var pr = document.getElementById('print');
     if (pr) { pr.disabled = true; pr.textContent = 'مفيش حاجة تتطبع'; }
-    document.getElementById('sheet').setAttribute('data-state', 'failed');
+    var sheet = document.querySelector('.sheet');
+    if (sheet) sheet.setAttribute('data-state', 'failed');
     /* a refusal card prints no code: a QR here would lead to an invitation that
        does not exist */
     var qbox = document.getElementById('qr');
