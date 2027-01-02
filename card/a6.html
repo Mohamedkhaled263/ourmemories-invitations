@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-size="a6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>كارت الدعوة (A6) — OUR MEMORIES</title>
+<link rel="stylesheet" href="../invitation/assets/om/fonts.css?v=1">
+<link rel="stylesheet" href="../invitation/assets/om/tokens.css">
+<link rel="stylesheet" href="card.css?v=1">
+<style>@page{size:105mm 148mm;margin:0}</style>
+</head>
+<body>
+<div class="bar" role="group" aria-label="حجم الكارت">
+  <a href="index.html">A5</a>
+  <a href="a6.html" aria-current="page">A6</a>
+  <button type="button" id="print">اطبع الكارت</button>
+  <a href="../i/" id="open-invite">افتح الدعوة</a>
+</div>
+<p class="hint">اطبع على ١٠٠٪ من غير تصغير: الورقة متقاسة بالمليمتر، والكود مقاس إنه يتقرا في الحجمين.</p>
+<div class="sheet" aria-label="كارت الدعوة">
+  <div class="art" id="art"></div>
+  <div class="panel">
+    <span class="eyebrow">دعوة</span>
+    <h1 class="names" id="names">أحمد وسارة</h1>
+    <p class="mono" id="mono">A &amp; S</p>
+    <div class="rule" aria-hidden="true"><span>◆</span></div>
+    <p class="date" id="date"></p>
+    <p class="time" id="time"></p>
+    <p class="venue" id="venue"></p>
+    <div class="foot">
+      <div class="qr" id="qr"></div>
+      <p class="qrline">امسح الكود تفتح الدعوة</p>
+      <span class="brand">OUR MEMORIES</span>
+    </div>
+  </div>
+</div>
+<script src="../library/assets/js/vendor/qrcode.js?v=1"></script>
+<script src="card.js?v=1"></script>
+</body>
+</html>

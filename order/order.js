@@ -186,8 +186,57 @@
     return v.nameAr || 'المكان لسه مش متحدد';
   }
 
+  /* ---------- تفاصيل الطلب: الغلاف والألبوم وآخر ميعاد ---------- */
+  var COVERS = [
+    ['wedding-02', 'فرح — بورجندي وذهبي'],
+    ['khutuba-01', 'خطوبة'],
+    ['katb-ketab-01', 'كتب كتاب'],
+    ['aqd-quran-01', 'عقد قرآن'],
+    ['henna-01', 'حنة'],
+    ['graduation-01', 'تخرج'],
+    ['birthday-01', 'عيد ميلاد'],
+    ['sebou-01', 'سبوع'],
+    ['opening-02', 'افتتاح']
+  ];
+  function knownCover(id) {
+    var hit = COVERS.filter(function (c) { return c[0] === id; })[0];
+    return hit ? hit[0] : COVERS[0][0];
+  }
+  function coverLabel(id) {
+    var hit = COVERS.filter(function (c) { return c[0] === id; })[0];
+    return hit ? hit[1] : COVERS[0][1];
+  }
+  function coverOptions(sel) {
+    sel = knownCover(sel);
+    return COVERS.map(function (c) {
+      return '<option value="' + c[0] + '"' + (c[0] === sel ? ' selected' : '') + '>' + OM.esc(c[1]) + '</option>';
+    }).join('');
+  }
+  function albumOptions(sel) {
+    return OM.order.ALBUMS.map(function (a) {
+      return '<option value="' + a.id + '"' + (a.id === sel ? ' selected' : '') + '>' + OM.esc(a.ar) + '</option>';
+    }).join('');
+  }
+  function deadlineLine(iso) {
+    if (!iso) return 'تاريخ المناسبة';
+    try {
+      var d = new Date(iso + 'T00:00:00');
+      if (isNaN(d)) return iso;
+      return d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' });
+    } catch (e) { return iso; }
+  }
+  function extrasFromForm() {
+    var cv = $('#f-cover'), al = $('#f-album'), dl = $('#f-deadline');
+    return {
+      cover: cv ? cv.value : '',
+      album: al ? al.value : 'none',
+      deadlineISO: dl ? dl.value : ''
+    };
+  }
+
   function renderStep1() {
     setStep(1);
+    S.extra = S.extra || OM.order.extras.read(S.doc || S.partial || {});
     var price = S.quote && S.quote.total != null ? S.quote.total : 0;
     var bullets =
       '<ul class="om-sub" style="padding-inline-start:18px;margin:10px 0 0">' +
@@ -206,6 +255,19 @@
       '<div class="om-kv"><span>التاريخ</span><b>' + OM.esc(dateLine()) + '</b></div>' +
       '<div class="om-kv"><span>المكان</span><b>' + OM.esc(venueLine()) + '</b></div>' +
       '</div>' +
+      '<div class="om-card" style="margin-top:12px">' +
+      '<div class="om-card-h"><b>تفاصيل الطلب</b></div>' +
+      '<div class="om-field"><label for="f-cover">الغلاف</label>' +
+      '<select id="f-cover" class="om-select">' + coverOptions(S.extra.cover) + '</select>' +
+      '<div class="om-hint">نفس الغلاف بيطلع على كارت الدعوة المطبوع وعلى خلفية الدعوة.</div></div>' +
+      '<div class="om-field"><label for="f-album">الألبوم</label>' +
+      '<select id="f-album" class="om-select">' + albumOptions(S.extra.album) + '</select>' +
+      '<div class="om-hint">صور المناسبة مرتّبة زي الدعوة. تقدر تسيبه فاضي وتقرر بعدين.</div></div>' +
+      '<div class="om-field" style="margin-bottom:0"><label for="f-deadline">آخر ميعاد محتاجين الدعوة فيه</label>' +
+      '<input id="f-deadline" class="ltr" type="date" value="' + OM.esc(S.extra.deadlineISO) + '">' +
+      '<div class="om-hint">لو سيبته فاضي، بنمشي على تاريخ المناسبة.</div>' +
+      '<div class="om-err" id="e-deadline"></div></div>' +
+      '</div>' +
       '<div class="om-card om-card--gold" style="margin-top:12px">' +
       '<div class="om-card-h"><b>سعر الدعوة</b><b style="font-size:19px">' + OM.money(price) + '</b></div>' +
       '<p class="om-tiny muted" style="margin:6px 0 0">مش بتدفعي دلوقتي. الدعوة بتشتغل وتتبعت لضيوفك، والدفع بيبقى مطلوب بعد الرد الخامس.</p>' +
@@ -216,7 +278,7 @@
       '</div>' +
       '<p class="om-tiny muted center" style="margin-top:16px">لما الدفع يبقى مطلوب: فودافون كاش أو إنستاباي، وبترفعي صورة التحويل. مفيش كارت ولا اشتراك.</p>'
     );
-    $('#om-go2').onclick = function () { renderStep2(); };
+    $('#om-go2').onclick = function () { S.extra = extrasFromForm(); renderStep2(); };
   }
 
   /* ---------------- ٢ · بياناتها ---------------- */
@@ -285,13 +347,25 @@
     var code = ($('#f-code').value || '').trim();
     var instapay = ($('#f-instapay') ? $('#f-instapay').value : '').trim();
     var contact = ($('#f-contact') ? $('#f-contact').value : '').trim();
+    var f = $('#f-cover') ? extrasFromForm() : null;
+    if (f) S.extra = f;
+    var extra = S.extra || { cover: '', album: 'none', deadlineISO: '' };
     $('#e-name').textContent = ''; $('#e-phone').textContent = '';
     if ($('#e-contact')) $('#e-contact').textContent = '';
     var bad = false;
     if (name.length < 2) { $('#e-name').textContent = 'اكتبي اسمك'; bad = true; }
     if (!OM.phoneOk(phone)) { $('#e-phone').textContent = 'الرقم لازم ١١ رقم ويبدأ بـ 01'; bad = true; }
     if (contact && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) { if ($('#e-contact')) $('#e-contact').textContent = 'الإيميل شكله مش مظبوط'; bad = true; }
+    if (extra.deadlineISO) {
+      var today = new Date(); today.setHours(0, 0, 0, 0);
+      if (new Date(extra.deadlineISO + 'T00:00:00') < today) {
+        if ($('#e-deadline')) $('#e-deadline').textContent = 'الميعاد اللي فات مش ينفع';
+        bad = true;
+      }
+    }
     if (bad) return;
+    S.extra = extra;
+    S.phone = phone;
 
     S.busy = true;
     busyBtn(btn, true, 'بنسجّل الطلب…');
@@ -306,9 +380,10 @@
             .catch(function () { OM.toast('الطلب هيتسجل من غير حساب، وتقدري تتابعيه بالكود'); });
         });
     }
+    var data = OM.order.extras.write(withContact(S.doc || S.partial, instapay, contact), extra);
     chain.then(function () {
       if (S.from && OM.db.newVersion) {
-        return OM.db.newVersion({ parent: S.from, token: S.token, data: withContact(S.doc || S.partial, instapay, contact),
+        return OM.db.newVersion({ parent: S.from, token: S.token, data: data,
           link: S.link, template: S.template }).then(function (v) {
           v.duplicate = false;
           return v;
@@ -316,7 +391,7 @@
       }
       return OM.db.createOrder({
         occasion: S.occ, name: name, phone: phone, template: S.template,
-        invitation_data: withContact(S.doc || S.partial, instapay, contact), invitation_link: S.link,
+        invitation_data: data, invitation_link: S.link,
         discount_code: code || null, idem: S.idem
       });
     }).then(function (r) {
@@ -361,8 +436,61 @@
     return { vodafone: v, instapay: i, name: n };
   }
 
+  /* الشاشة بتسأل السجل بس. السجل فاضي، فالطلب بيقف على "بانتظار طريقة الدفع". */
+  function payCtx() {
+    var total = S.order && S.order.price != null ? S.order.price : (S.quote && S.quote.total);
+    var ex = S.extra || OM.order.extras.read((S.order && S.order.invitation_data) || S.doc || S.partial || {});
+    var st = (S.order && S.order.status) || 'pending_payment';
+    return {
+      order: S.order || {},
+      code: S.code,
+      phone: S.phone,
+      total: total,
+      pay: S.pay || {},
+      stateLabel: OM.pay.awaiting() ? 'بانتظار طريقة الدفع' : OM.order.label(st),
+      summary: [
+        ['المناسبة', OM.esc(OM.occName(S.occ))],
+        ['الغلاف', OM.esc(coverLabel(ex.cover))],
+        ['الألبوم', OM.esc(OM.order.albumLabel(ex.album))],
+        ['آخر ميعاد', OM.esc(deadlineLine(ex.deadlineISO))],
+        ['السعر', OM.money(total)]
+      ]
+    };
+  }
+
+  function cardUrl() {
+    var id = S.order && S.order.id;
+    return id ? ('../card/index.html?o=' + encodeURIComponent(id)) : '';
+  }
+
+  function renderAwaitingPayment(step) {
+    var ctx = payCtx();
+    var cu = cardUrl();
+    var support = (S.pay && S.pay.support_whatsapp) || '';
+    var waHref = support ? OM.waLink(support, 'مرحبا، عندي طلب دعوة على OUR MEMORIES. كود الطلب: ' + S.code) : '';
+    main(
+      '<h1 class="om-h1">الدفع</h1>' +
+      '<p class="om-sub">طلبك محفوظ. طريقة الدفع لسه متحددتش، فمفيش مبلغ مطلوب منك دلوقتي.</p>' +
+      OM.order.strip((S.order && S.order.status) || 'pending_payment') +
+      step.html +
+      '<div class="om-card" style="margin-top:12px">' +
+      '<div class="om-card-h"><b>كارت الدعوة</b></div>' +
+      '<p class="om-sub" style="margin-top:0">نفس الدعوة على كارت ورقي، بغلافها وأسمائكم وميعادها، وفيه كود بيفتح الدعوة الرقمية. جاهز للطباعة A5 أو A6.</p>' +
+      (cu ? '<a class="om-btn om-btn--ghost om-btn--wide" href="' + OM.esc(cu) + '">شوف الكارت واطبعه</a>' : '') +
+      '</div>' +
+      '<p class="om-tiny muted center" style="margin-top:16px">' +
+      (waHref ? '<a href="' + OM.esc(waHref) + '" target="_blank" rel="noopener">محتاج مساعدة؟ كلّمنا على واتساب</a>' : '') +
+      '</p>'
+    );
+    OM.$$('.om-copy', document).forEach(function (b) {
+      b.onclick = function () { OM.copy(b.dataset.copy, 'الرقم اتنسخ'); };
+    });
+  }
+
   function renderStep3() {
     setStep(3);
+    var step = OM.pay.step(payCtx());
+    if (step.id !== 'manual') { renderAwaitingPayment(step); return; }
     var p = payNumbers();
     var total = S.order && S.order.price != null ? S.order.price : (S.quote && S.quote.total);
     var hasPay = !!(p.vodafone || p.instapay);
