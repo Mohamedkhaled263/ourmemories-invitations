@@ -22,6 +22,29 @@
     { id: '11-golden-hour', slug: 'golden-hour', n: 'الساعة الذهبية' }
   ];
 
+  /* the covers: one picture per occasion. The id is the file name under
+     assets/om/img/covers/ and the value the document stores in `cover`.
+     Swapping an occasion's keeper for its alternate is this line only. */
+  var COVERS = [
+    { id: 'wedding-02',    occ: 'wedding',    n: 'فرح' },
+    { id: 'katb-ketab-01', occ: 'katb',       n: 'كتب كتاب' },
+    { id: 'aqd-quran-01',  occ: 'aqd',        n: 'عقد قران' },
+    { id: 'khutuba-01',    occ: 'engagement', n: 'خطوبة وشبكة' },
+    { id: 'henna-01',      occ: 'henna',      n: 'حنة' },
+    { id: 'sebou-01',      occ: 'sebou',      n: 'سبوع' },
+    { id: 'birthday-01',   occ: 'birthday',   n: 'عيد ميلاد' },
+    { id: 'graduation-01', occ: 'graduation', n: 'تخرج' },
+    { id: 'opening-02',    occ: 'opening',    n: 'افتتاح' }
+  ];
+  function coverForOccasion(occ) {
+    for (var i = 0; i < COVERS.length; i++) if (COVERS[i].occ === occ) return COVERS[i].id;
+    return null;
+  }
+  function isCoverArt(v) {
+    for (var i = 0; i < COVERS.length; i++) if (COVERS[i].id === v) return true;
+    return false;
+  }
+
   function setSaved(t) {
     var el = $('#ed-saved'); if (el) el.textContent = t;
   }
@@ -184,6 +207,12 @@
   function build() {
     var box = $('#ed-controls'); if (!box) return;
     box.innerHTML = '';
+    /* a document that still carries the old envelope/curtain gets the cover of its
+       own occasion, so the picker always opens on a real picture */
+    if (!isCoverArt(ED.state.doc.cover)) {
+      var def = coverForOccasion(ED.state.doc.occasion);
+      if (def) { ED.state.doc.cover = def; ED.touch(); }
+    }
 
     /* 1. المناسبة */
     var s = sec('المناسبة'); var pills = document.createElement('div'); pills.className = 'ed-pills';
@@ -214,15 +243,19 @@
     });
     s.appendChild(row);
 
-    /* the cover: envelope or rose curtain, independent of the colourway */
+    /* the cover: our own occasion covers, one picture per occasion. The slot for
+       an occasion is its line in COVERS at the top of this file, so swapping the
+       keeper for the alternate is one line and nothing else moves. */
     var cvs = document.createElement('p'); cvs.className = 'ed-label'; cvs.style.marginTop = '16px'; cvs.textContent = 'الغلاف';
     s.appendChild(cvs);
-    var cvRow = document.createElement('div'); cvRow.className = 'ed-pills';
-    var curCover = ED.state.doc.cover === 'curtain' ? 'curtain' : 'envelope';
-    [['envelope', 'ظرف بشمع'], ['curtain', 'ستارة ورد']].forEach(function (c) {
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'ed-pill' + (curCover === c[0] ? ' on' : '');
-      b.textContent = c[1];
-      b.onclick = function () { set('cover', c[0]); build(); };
+    var cvRow = document.createElement('div'); cvRow.className = 'cw-row ed-covers';
+    COVERS.forEach(function (c) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'ed-cover';
+      if (ED.state.doc.cover === c.id) b.classList.add('on');
+      b.innerHTML = '<img src="../assets/om/img/covers/thumbs/' + c.id + '.webp" alt="' + c.n + '" loading="lazy">' +
+        '<span>' + c.n + '</span>';
+      b.title = c.n;
+      b.onclick = function () { set('cover', c.id); build(); };
       cvRow.appendChild(b);
     });
     s.appendChild(cvRow);
@@ -406,6 +439,9 @@
     var d = D.fromOccasion(o, keep);
     d.id = ED.state.doc.id;
     d.template = ED.state.doc.template;
+    /* the cover follows the occasion: each occasion has its own picture */
+    var cc = coverForOccasion(o.id);
+    if (cc) d.cover = cc;
     d.music.labelAr = ED.state.doc.music && ED.state.doc.music.labelAr || d.music.labelAr;
     ED.state.doc = d;
     ED.touch(); markEditing(); build();

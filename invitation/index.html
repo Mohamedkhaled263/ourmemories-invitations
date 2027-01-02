@@ -1227,6 +1227,10 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
   if (music) music.addEventListener('click', function () { playing ? stopMusic() : startMusic(); });
 
   var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* our own occasion covers: the document's `cover` carries one of these ids and
+     the picture is the cover the guest sees */
+  var COVER_ART = { 'wedding-02': 1, 'katb-ketab-01': 1, 'aqd-quran-01': 1, 'khutuba-01': 1,
+    'henna-01': 1, 'sebou-01': 1, 'birthday-01': 1, 'graduation-01': 1, 'opening-02': 1 };
   if (/[?&]env=small/.test(location.search)) gate.classList.remove('gate--full');
   if (/[?&]flow=one/.test(location.search)) document.body.classList.add('flow-one');
   /* preview switch: /invitation/?c=<slug> paints the gate in one of the ten
@@ -1399,7 +1403,12 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
       if (ev.dateAr && wh) wh.textContent = ev.dateAr;
       var ph = (d.photos || []).filter(function (x) { return x && x.src; })[0];
       var img = cover.querySelector('.cv-img');
-      if (img && ph) img.src = photoSrc(ph.src);
+      if (img) {
+        /* the occasion cover is the cover; without one the couple's own first
+           photograph stands in */
+        if (COVER_ART[d.cover]) img.src = '../assets/om/img/covers/' + d.cover + '.webp';
+        else if (ph) img.src = photoSrc(ph.src);
+      }
     }
     if (window.OM_PUB && OM_PUB.ready) OM_PUB.ready.then(paintCover).catch(paintCover);
     else paintCover();
@@ -2161,13 +2170,20 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
     if (ALLOWED_CW.indexOf(cw) > -1) document.documentElement.setAttribute('data-colourway', cw);
 
     /* the cover: the couple's own choice when the document carries one; older
-       documents keep the look they had (Golden Hour's envelope, the rest curtain) */
-    var cover = (d.cover === 'envelope' || d.cover === 'curtain')
-      ? d.cover : (cw === 'golden-hour' ? 'envelope' : 'curtain');
+       documents keep the look they had (Golden Hour's envelope, the rest curtain).
+       A document with one of our occasion covers opens from that cover directly,
+       so the guest does not meet a second cover underneath it. */
     var gateEl = document.getElementById('gate');
     if (gateEl) {
-      gateEl.classList.toggle('gate--curtain', cover === 'curtain');
-      gateEl.classList.toggle('gate--envelope', cover === 'envelope');
+      if (COVER_ART[d.cover]) {
+        gateEl.classList.add('is-gone');
+        gateEl.hidden = true;
+      } else {
+        var cover = (d.cover === 'envelope' || d.cover === 'curtain')
+          ? d.cover : (cw === 'golden-hour' ? 'envelope' : 'curtain');
+        gateEl.classList.toggle('gate--curtain', cover === 'curtain');
+        gateEl.classList.toggle('gate--envelope', cover === 'envelope');
+      }
     }
 
     /* the couple's music: a track from our library, a link to their own song, or
