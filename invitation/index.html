@@ -973,7 +973,7 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
       <h2 id="venue">فندق سميراميس إنتركونتيننتال</h2>
       <p class="addr" id="addr">كورنيش النيل، جاردن سيتي، القاهرة</p>
       <p class="hall">قاعة الأندلس · الاستقبال ٧ مساءً والزفة ٨:٣٠</p>
-      <div class="mapcard"><iframe src="https://maps.google.com/maps?q=30.0439,31.2313&amp;z=15&amp;output=embed" loading="lazy" title="القاعة على الخريطة" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <div class="mapcard"><iframe data-src="https://maps.google.com/maps?q=30.0439,31.2313&amp;z=15&amp;output=embed" loading="lazy" title="القاعة على الخريطة" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
       <div class="acts">
         <a class="act" id="maplink" href="https://maps.google.com/?q=Semiramis+InterContinental+Cairo" target="_blank" rel="noopener">Open in Google Maps
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
@@ -1492,6 +1492,27 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
     if (window.OM_PUB && OM_PUB.ready) OM_PUB.ready.then(paintCover).catch(paintCover);
     else paintCover();
   })();
+  /* the map is a third-party embed that costs about 285KB and nine requests, and it
+     used to load with the page: a guest who never reaches the venue paid for it. It
+     now loads when the card is within a screen of the viewport, and the plain
+     "open in Google Maps" link below it works with no map at all. */
+  (function () {
+    var card = document.querySelector('.mapcard');
+    var fr = card && card.querySelector('iframe');
+    if (!fr) return;
+    function load() {
+      var u = fr.getAttribute('data-src');
+      if (u && !fr.getAttribute('src')) fr.src = u;
+    }
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    var io = new IntersectionObserver(function (es) {
+      for (var i = 0; i < es.length; i++) {
+        if (es[i].isIntersecting) { load(); io.disconnect(); return; }
+      }
+    }, { rootMargin: '400px 0px' });
+    io.observe(fr);
+  })();
+
   document.getElementById('replay').addEventListener('click', function () {
     /* back to the sealed envelope, and it waits for a tap: re-opening by itself
        took the guest straight past the thing they asked to see again */
@@ -2453,7 +2474,12 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
       var lng = ven.lng != null ? ven.lng : (ven.location && ven.location.lng);
       if (lat != null && lng != null) {
         var fr = mapCard.querySelector('iframe');
-        if (fr) fr.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(lat + ',' + lng) + '&z=15&output=embed';
+        if (fr) {
+          var mu2 = 'https://maps.google.com/maps?q=' + encodeURIComponent(lat + ',' + lng) + '&z=15&output=embed';
+          fr.setAttribute('data-src', mu2);
+          /* already on screen and loaded: follow the couple's venue */
+          if (fr.getAttribute('src')) fr.src = mu2;
+        }
       } else hide(mapCard);
     }
 
