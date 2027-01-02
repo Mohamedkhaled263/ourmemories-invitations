@@ -40,6 +40,92 @@
     return path.split('.').reduce(function (o, k) { return o == null ? o : o[k]; }, ED.state.doc);
   }
 
+  /* ---------- one date, every representation ----------
+     The date used to be a free text field that wrote event.dateAr and nothing else, so
+     the Arabic line said one day while the English line, the short date, the countdown
+     and the calendar kept the template's. A couple picks a day now, and every string the
+     page can print is derived from that one value. */
+  var MONTHS_AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  var MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var DAYS_AR = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  var DAYS_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  function arNum(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function toAscii(s) { return String(s == null ? '' : s).replace(/[٠-٩]/g, function (d) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); }); }
+
+  /* a wedding day has no timezone: build it from the parts, never from a UTC parse,
+     which lands on the day before for anyone west of Greenwich */
+  function dateBits(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], da = +m[3];
+    var dt = new Date(y, mo - 1, da);
+    if (isNaN(dt) || dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== da) return null;
+    return {
+      iso: m[1] + '-' + m[2] + '-' + m[3],
+      ar: DAYS_AR[dt.getDay()] + ' ' + arNum(da) + ' ' + MONTHS_AR[mo - 1] + ' ' + arNum(y),
+      en: DAYS_EN[dt.getDay()] + ' · ' + da + ' ' + MONTHS_EN[mo - 1] + ' ' + y,
+      short: pad2(da) + ' · ' + pad2(mo) + ' · ' + y
+    };
+  }
+
+  /* reads a day, a month name and a year out of the Arabic line, so a document
+     whose only real date is the Arabic one keeps the day the couple actually set */
+  function parseArDate(s) {
+    var t = toAscii(s);
+    var y = /(\d{4})/.exec(t);
+    var mon = -1;
+    for (var i = 0; i < MONTHS_AR.length; i++) if (t.indexOf(MONTHS_AR[i]) > -1) { mon = i; break; }
+    if (!y || mon < 0) return null;
+    var day = null, re = /(\d{1,2})/g, m;
+    while ((m = re.exec(t))) { if (m[1] !== y[1]) { day = +m[1]; break; } }
+    if (!day || day < 1 || day > 31) return null;
+    return dateBits(y[1] + '-' + pad2(mon + 1) + '-' + pad2(day));
+  }
+
+  function writeDate(b, alsoEn) {
+    if (!b) return;
+    ED.state.doc.event.dateISO = b.iso;
+    ED.state.doc.event.dateAr = b.ar;
+    if (alsoEn) { ED.state.doc.event.dateEn = b.en; ED.state.doc.event.dateShort = b.short; }
+  }
+
+  /* on open: if the Arabic line holds a real date, every other field is rebuilt from
+     it; if it does not, the ISO day is the source and the strings follow it */
+  function syncDates() {
+    if (!ED.state.doc.event) ED.state.doc.event = {};
+    var b = parseArDate(get('event.dateAr')) || dateBits(get('event.dateISO'));
+    if (!b) return;
+    var changed = get('event.dateISO') !== b.iso || get('event.dateAr') !== b.ar ||
+                  get('event.dateEn') !== b.en || get('event.dateShort') !== b.short;
+    if (!changed) return;
+    writeDate(b, true);
+    ED.touch();
+  }
+
+  function dateField(label, isoPath, arPath, alsoEn) {
+    var w = document.createElement('div'); w.className = 'field';
+    var l = document.createElement('label'); l.textContent = label; w.appendChild(l);
+    var i = document.createElement('input'); i.type = 'date'; i.dir = 'ltr';
+    var note = document.createElement('p'); note.className = 'ed-note';
+    function paintNote() {
+      var b = dateBits(i.value);
+      note.textContent = b ? b.ar : 'اختاري اليوم، والباقي بيتكتب لوحده.';
+    }
+    var start = dateBits(get(isoPath));
+    if (start) i.value = start.iso;
+    paintNote();
+    i.addEventListener('change', function () {
+      var b = dateBits(i.value);
+      if (!b) { set(isoPath, ''); set(arPath, ''); paintNote(); return; }
+      set(isoPath, b.iso); set(arPath, b.ar);
+      if (alsoEn) { set('event.dateEn', b.en); set('event.dateShort', b.short); }
+      paintNote();
+    });
+    w.appendChild(i); w.appendChild(note);
+    return w;
+  }
+
   function sec(label) {
     var d = document.createElement('div'); d.className = 'ed-sec';
     if (label) { var p = document.createElement('p'); p.className = 'ed-label'; p.textContent = label; d.appendChild(p); }
@@ -122,7 +208,11 @@
     two.appendChild(field('الاسم التاني', 'couple.bride.ar'));
     s.appendChild(two);
     two = document.createElement('div'); two.className = 'two';
-    two.appendChild(field('التاريخ', 'event.dateAr'));
+    two.appendChild(field('الاسم الأول بالإنجليزي', 'couple.groom.en', { ltr: true }));
+    two.appendChild(field('الاسم التاني بالإنجليزي', 'couple.bride.en', { ltr: true }));
+    s.appendChild(two);
+    two = document.createElement('div'); two.className = 'two';
+    two.appendChild(dateField('التاريخ', 'event.dateISO', 'event.dateAr', true));
     two.appendChild(field('الساعة', 'event.timeAr'));
     s.appendChild(two);
     s.appendChild(field('القاعة', 'venue.nameAr'));
@@ -275,7 +365,7 @@
       ED.touch(); markEditing(); build();
     };
     s.appendChild(tg);
-    s.appendChild(field('آخر ميعاد للرد', 'rsvp.deadlineAr'));
+    s.appendChild(dateField('آخر ميعاد للرد', 'rsvp.deadlineISO', 'rsvp.deadlineAr', false));
     s.appendChild(field('أقصى عدد مرافقين', 'rsvp.maxGuests', { type: 'number' }));
     box.appendChild(s);
 
@@ -362,7 +452,7 @@
     ED = window.__ed;
     wrapSheet();
     var d = ED.state.doc;
-    if (d && !built) { showEditor(true); build(); wire(); }
+    if (d && !built) { syncDates(); showEditor(true); build(); wire(); }
     if (d && !$('#ed-wrap').hidden === false) showEditor(true);
   }
 
