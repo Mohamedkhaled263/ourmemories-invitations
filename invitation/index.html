@@ -744,15 +744,25 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
     transition:opacity .6s ease}
   #coverTap .cv-type::before{content:"";position:absolute;z-index:-1;inset:-50px -30px;
     background:rgba(22,10,8,.58);border-radius:30px;filter:blur(26px);pointer-events:none}
-  /* wedding-02 is the cover whose ground is a smooth bright sky: a band behind
-     the type shows as an object there, and a shadow cannot lift the glyphs off
-     it, so the ground comes from a full-height gradient feathered over more
-     than 120px instead. No edge to find. */
-  #coverTap[data-cover="wedding-02"] .cv-type::before{display:none}
-  #coverTap[data-cover="wedding-02"] .cv-type{text-shadow:0 1px 4px rgba(12,8,6,.55)}
-  #coverTap[data-cover="wedding-02"] .cv-scrim{background:linear-gradient(180deg,
-    rgba(22,10,8,.10) 0%,rgba(22,10,8,.14) 16%,rgba(22,10,8,.64) 34%,rgba(22,10,8,.64) 68%,
-    rgba(22,10,8,.58) 100%)}
+  /* a band tuned to a phone-width block reads as a shape on a wide screen, so
+     desktop carries no band at all: a full-height gradient feathered over
+     185px, which on sea or stone reads as light, not as an object */
+  /* desktop: the cover is an object, not a video frame. The art keeps its own
+     9:16 shape as a portrait card on the page's warm ground, and the type sits
+     on the card exactly as it does on a phone, so the same band carries it. */
+  @media (min-width:760px){
+    #coverTap{background:radial-gradient(120% 80% at 50% 0%,#F7F0E4 0%,#F1E7D8 60%,#EADFCE 100%)}
+    #coverTap .cv-img,#coverTap .cv-vid{inset:auto;left:50%;top:50%;translate:-50% -50%;
+      width:min(440px,46vw);height:auto;aspect-ratio:9/16;object-fit:cover;
+      box-shadow:0 40px 80px -40px rgba(42,15,22,.55),0 2px 6px rgba(42,15,22,.10)}
+    /* the ground: the band's edges were the defect. Make it card-wide and
+       feather its top and bottom to nothing, so there is no edge to find -
+       the darkness has no start and no stop, only a middle. */
+    #coverTap .cv-type::before{display:none}
+    #coverTap .cv-scrim{display:block;inset:auto;left:50%;top:50%;translate:-50% -50%;
+      width:min(440px,46vw);aspect-ratio:9/16;height:auto;
+      background:linear-gradient(180deg,rgba(22,10,8,0) 0%,rgba(22,10,8,.30) 13%,rgba(22,10,8,.62) 30%,rgba(22,10,8,.66) 48%,rgba(22,10,8,.66) 62%,rgba(22,10,8,.46) 80%,rgba(22,10,8,.16) 92%,rgba(22,10,8,0) 100%)}
+  }
   #coverTap .cv-type{position:relative;z-index:2;color:#FBF4E7;padding:0 24px;will-change:transform,opacity;
     transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .65s ease;
     text-shadow:0 1px 3px rgba(12,8,6,.45)}
