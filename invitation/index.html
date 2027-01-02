@@ -805,7 +805,7 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
 
 <!-- the cover the guest comes in through: image, names, date, one tap -->
 <div id="coverTap" role="button" tabindex="0" aria-label="اضغطي لفتح الدعوة">
-  <img class="cv-img" src="assets/om/img/examples/g1.webp" alt="" fetchpriority="high" decoding="async">
+  <img class="cv-img" src="assets/om/img/examples/g1.webp" alt="" fetchpriority="high" decoding="async" onerror="this.style.display='none'">
   <span class="cv-scrim" aria-hidden="true"></span>
   <div class="cv-type">
     <p class="cv-k">OUR MEMORIES</p>
@@ -1375,9 +1375,11 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
       if (going) return;                 /* a second tap never stacks another beat */
       going = true;
       cover.classList.add('is-going');
+      /* the gate starts opening on the same tap, underneath the cover: the cover's
+         beat and the gate's own opening are one movement, not two in a row */
+      openIt();
       setTimeout(function () {
         cover.hidden = true;
-        openIt();                        /* the gate opens whether or not the beat ran */
       }, REDUCED ? 0 : 950);
     }
     cover.addEventListener('click', enter);
@@ -2427,6 +2429,5 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
   wireAlbum();
 })();
 </script>
-</div>
 </body>
 </html>
