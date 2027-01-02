@@ -478,7 +478,7 @@
       saveDiscount: function (d) {
         var st = load(); needStaff(st);
         d.code = String(d.code || '').trim().toUpperCase();
-        if (!d.code) return Promise.reject(new Error('اكتب الكود'));
+        if (!d.code) return Promise.reject(new Error('اكتبي الكود'));
         var i = -1;
         st.discounts.forEach(function (x, k) { if (x.code === d.code) i = k; });
         if (i > -1) st.discounts[i] = Object.assign({}, st.discounts[i], d);

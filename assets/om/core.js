@@ -179,7 +179,7 @@
   }
   OM.copy = function (text, okMsg) {
     return copyText(text).then(function (ok) {
-      toast(ok ? (okMsg || 'اتنسخ') : 'مقدرتش أنسخ، اضغط مطوّل على الرقم وانسخه');
+      toast(ok ? (okMsg || 'اتنسخ') : 'مقدرتش أنسخ، اضغطي مطوّل على الرقم وانسخيه');
       return ok;
     });
   };

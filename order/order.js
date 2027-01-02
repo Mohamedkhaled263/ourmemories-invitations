@@ -151,9 +151,9 @@
       '</ul>' + priceLine +
       '</div>' +
       '<div class="om-card" style="margin-top:12px">' +
-      '<b style="display:block;margin-bottom:10px">شوف الشكل قبل ما تبدأ</b>' +
+      '<b style="display:block;margin-bottom:10px">شوفي الشكل قبل ما تبدأي</b>' +
       '<div style="display:flex;gap:8px">' + covers + '</div>' +
-      '<a class="om-btn om-btn--solid om-btn--wide" href="../edit/" style="margin-top:14px">افتح المحرر وابدأ دعوتك</a>' +
+      '<a class="om-btn om-btn--solid om-btn--wide" href="../edit/" style="margin-top:14px">افتحي المحرر وابدأي دعوتك</a>' +
       '<a class="om-btn om-btn--ghost om-btn--wide" href="../account/" style="margin-top:10px">عندي طلب — أتابعه بكود</a>' +
       '<p class="om-tiny muted" style="margin:12px 0 0">لو اللينك وصلك ناقص، اطلب من اللي بعتهولك يبعته تاني كامل.</p>' +
       '</div>'
