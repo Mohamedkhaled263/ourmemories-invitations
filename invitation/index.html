@@ -1495,10 +1495,11 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
     if (window.OM_PUB && OM_PUB.ready) OM_PUB.ready.then(paintCover).catch(paintCover);
     else paintCover();
   })();
-  /* the map is a third-party embed that costs about 285KB and nine requests, and it
-     used to load with the page: a guest who never reaches the venue paid for it. It
-     now loads when the card is within a screen of the viewport, and the plain
-     "open in Google Maps" link below it works with no map at all. */
+  /* the map is a third-party embed that costs about 285KB and nine requests. Two
+     gates, both required: the invitation has to be open (the content is laid out
+     behind the cover from the first paint, so "on screen" alone is not enough),
+     and then the card has to be within a screen of the viewport. The plain
+     "open in Google Maps" link under it works with no map at all. */
   (function () {
     var card = document.querySelector('.mapcard');
     var fr = card && card.querySelector('iframe');
@@ -1508,12 +1509,24 @@ html[data-motion="off"] .gate.is-opening{animation:g2Fade .4s linear forwards}
       if (u && !fr.getAttribute('src')) fr.src = u;
     }
     if (!('IntersectionObserver' in window)) { load(); return; }
-    var io = new IntersectionObserver(function (es) {
-      for (var i = 0; i < es.length; i++) {
-        if (es[i].isIntersecting) { load(); io.disconnect(); return; }
-      }
-    }, { rootMargin: '400px 0px' });
-    io.observe(fr);
+    function watch() {
+      var io = new IntersectionObserver(function (es) {
+        for (var i = 0; i < es.length; i++) {
+          if (es[i].isIntersecting) { load(); io.disconnect(); return; }
+        }
+      }, { rootMargin: '400px 0px' });
+      io.observe(fr);
+    }
+    var inv = document.getElementById('inv');
+    if (!inv || inv.classList.contains('is-on')) { watch(); return; }
+    if ('MutationObserver' in window) {
+      var mo = new MutationObserver(function () {
+        if (inv.classList.contains('is-on')) { mo.disconnect(); watch(); }
+      });
+      mo.observe(inv, { attributes: true, attributeFilter: ['class'] });
+      return;
+    }
+    watch();
   })();
 
   document.getElementById('replay').addEventListener('click', function () {
